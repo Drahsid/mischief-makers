@@ -369,7 +369,7 @@ typedef struct {
             union {
                 /* 0x154 */ s32 var_154;
                 /* 0x154 */ FixedCoord coord_154;
-                /* 0x154 */ u16* unk_154;
+                /* 0x154 */ s16* unk_154;
             };
             union {
                 /* 0x158 */ s32 var_158;
