@@ -535,7 +535,7 @@ def create_build_script(linker_entries: List[LinkerEntry]):
     ninja.rule(
         "ld",
         description="link $out",
-        command=f"{CROSS_LD} -T versions/{GAME_VERSION}/undefined_syms_auto.txt -T versions/{GAME_VERSION}/undefined_funcs_auto.txt -T versions/{GAME_VERSION}/undefined_funcs.txt -T versions/{GAME_VERSION}/undefined_syms.txt -Map $mapfile -T $in -o $out",
+        command=f"{CROSS_LD} -T versions/{GAME_VERSION}/undefined_syms.txt -Map $mapfile -T $in -o $out",
     )
 
     ninja.rule(
@@ -593,13 +593,7 @@ def create_build_script(linker_entries: List[LinkerEntry]):
         ELF_PATH,
         "ld",
         LD_PATH,
-        implicit=[str(obj) for obj in sorted(built_objects)]
-        + [
-            f"versions/{GAME_VERSION}/undefined_syms_auto.txt",
-            f"versions/{GAME_VERSION}/undefined_funcs_auto.txt",
-            f"versions/{GAME_VERSION}/undefined_funcs.txt",
-            f"versions/{GAME_VERSION}/undefined_syms.txt",
-        ],
+        implicit=[str(obj) for obj in sorted(built_objects)] + [f"versions/{GAME_VERSION}/undefined_syms.txt"],
         variables={"mapfile": MAP_PATH},
     )
 

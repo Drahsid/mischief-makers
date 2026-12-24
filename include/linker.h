@@ -3,8 +3,6 @@
 
 #include <PR/ultratypes.h>
 
-extern u8 _bssSegmentStart[];
-
 extern u8 overlay_F00D0_ROM_START[];
 extern u8 overlay_F00D0_ROM_END[];
 

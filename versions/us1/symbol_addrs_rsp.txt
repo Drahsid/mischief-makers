@@ -1,5 +1,3 @@
-__ll_lshift = 0x800A4354; // type:func
-sqrtf = 0x800A5710; // type:func
 rspbootTextStart = 0x800BA9E0; // size:0xD0 name_end:rspbootTextEnd defined:True
 gspFast3DTextStart = 0x800BAAB0; // size:0x1400 name_end:gspFast3DTextEnd defined:True
 aspMainTextStart = 0x800BBEB0; // size:0xE20 name_end:aspMainTextEnd defined:True

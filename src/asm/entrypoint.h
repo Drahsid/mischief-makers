@@ -11,6 +11,7 @@
 #elif GAME_VERSION==GAME_VERSION_US0
 #define _bssSegmentSize 0x9C490
 #elif GAME_VERSION==GAME_VERSION_US1
+#define _bssSegmentStart main_BSS_START
 #define _bssSegmentSize 0x9C2D0
 #elif GAME_VERSION==GAME_VERSION_EU
 #define _bssSegmentSize 0x96AD0

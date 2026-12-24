@@ -7,11 +7,11 @@ options:
   base_path: .
   platform: n64
   compiler: IDO
+  add_set_gp_64: false
 
   asm_path: ../../asm
   src_path: ../../src
   asset_path: ../../assets
-  extensions_path: ../../tools/splat_ext
   build_path: ../../build
   create_asm_dependencies: True
   disassemble_all: True
@@ -19,6 +19,7 @@ options:
 
   ld_script_path: mischiefmakers.ld
   ld_dependencies: True
+  ld_wildcard_sections: True
 
   find_file_boundaries: True
   suggestion_rodata_section_start: True
@@ -38,19 +39,11 @@ options:
   # auto_link_sections: [".data", ".rodata", ".bss"]
 
   symbol_addrs_path:
-    - symbol_addrs_libultra.txt
-    - symbol_addrs_functions.txt
-    - symbol_addrs_data.txt
-    - symbol_addrs_ovl0.txt
-    - symbol_addrs_ovl1.txt
-
+    - symbol_addrs_rsp.txt
   reloc_addrs_path:
     - reloc_addrs.txt
 
-  undefined_funcs_auto_path: undefined_funcs_auto.txt
-  undefined_syms_auto_path: undefined_syms_auto.txt
-  #create_undefined_funcs_auto: False
-  #create_undefined_syms_auto: False
+  create_undefined_syms_auto: False
 
   # string_encoding: ASCII
   # data_string_encoding: ASCII
@@ -578,16 +571,19 @@ segments:
     type: bin
     start: 0x4B9990
     vram: 0x4B9990
+    vram_symbol: audio_bank_ctl_ROM_START
     exclusive_ram_id: audio_bank_ctl
   - name: audio/bank_tbl
     type: bin
     start: 0x4CB120
     vram: 0x4CB120
+    vram_symbol: audio_bank_tbl_ROM_START
     exclusive_ram_id: audio_bank_tbl
   - name: audio/seq_bank
     type: bin
     start: 0x6413B0
     vram: 0x6413B0
+    vram_symbol: audio_seq_bank_ROM_START
     exclusive_ram_id: audio_seq_bank
 
   # Actor overlay loader tables D_800CD08C/D_800CD60C/D_800CDB8C/D_800CE10C/D_800CE68C store two ROM ranges per stage and overlay slot.
