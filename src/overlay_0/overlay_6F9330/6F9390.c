@@ -40,7 +40,6 @@ extern s16 D_800D291C;
 extern s16 D_800D2920;
 extern s16 D_800D75D8[];
 extern s8 D_800D76D8[];
-extern u16 D_800D85A8[];
 extern s16 D_800E14C8[];
 extern s16 D_800E151C[];
 extern s16 D_800E15C4[];
@@ -423,8 +422,8 @@ u16 D_801AA87C_711B0C[] = {
 u16* D_801AABAC_711E3C[] = {
     PALETTE_8022D4C8, PALETTE_8022D4C8, PALETTE_8022D4C8, PALETTE_8022D4E8,
     PALETTE_8022D4C8, PALETTE_8022D528, PALETTE_8022D548, PALETTE_8022D568,
-    PALETTE_8022D4C8, D_800D84E8, D_800D8508, D_800D8528,
-    D_800D8548, PALETTE_8022D4C8, PALETTE_8022D4C8, PALETTE_8022D4C8,
+    PALETTE_8022D4C8, &D_800D84E8[EFFECT_PALETTE_ORANGE], &D_800D84E8[EFFECT_PALETTE_GREEN], &D_800D84E8[EFFECT_PALETTE_BLUE],
+    &D_800D84E8[EFFECT_PALETTE_RED], PALETTE_8022D4C8, PALETTE_8022D4C8, PALETTE_8022D4C8,
 };
 
 s16 D_801AABEC_711E7C[] = {
@@ -1342,7 +1341,7 @@ void func_80192490_6F9720(u16 actor_index) {
     gActors[actor_index].posX.whole = 0;
     gActors[actor_index].posY.whole = 0;
     gActors[actor_index].unk_188 = 0;
-    gActors[actor_index].palette_18C = D_800D85A8;
+    gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLACK];
     gActors[actor_index].scaleX = 19.0f;
     gActors[actor_index].scaleY = 13.0f;
 }
@@ -1459,7 +1458,7 @@ void func_80192930_6F9BC0(u16 actor_index) {
     gActors[actor_index].posY.whole = 0;
     gActors[actor_index].posZ.whole = 1280;
     gActors[actor_index].unk_188 = 0;
-    gActors[actor_index].palette_18C = D_800D85A8;
+    gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLACK];
     gActors[actor_index].scaleX = 19.0f;
     gActors[actor_index].scaleY = 13.0f;
 }
@@ -7253,14 +7252,14 @@ void func_801A2FD4_70A264(u16 actor_index) {
             gActors[actor_index].palette_18C = PALETTE_8022D548;
         }
         else {
-            gActors[actor_index].palette_18C = D_800D8528;
+            gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLUE];
         }
     }
     else if (gActiveFrames & 0x10) {
         gActors[actor_index].palette_18C = PALETTE_8022D4E8;
     }
     else {
-        gActors[actor_index].palette_18C = D_800D8548;
+        gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_RED];
     }
 
     gActors[actor_index].colorR = ((gActiveFrames * 3) & 0x3F) + 0x20;

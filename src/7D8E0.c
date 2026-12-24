@@ -8,7 +8,7 @@
 // including the "READY / "FIGHT!  prompts
 // and Japan-only speech bubbles
 
-extern u16 D_800D9A54[];
+extern u16 D_800D9A54[17 * 4];
 
 // an array that stores an unpacked BCD number of up to 8 digits.
 u8 gBCDArray[8] = { 0 };
@@ -272,7 +272,7 @@ u16 SpawnTextBubble2(u16 actor_index, u16* text, s16 pos_x, s16 pos_y, u16 time)
 // @param off_x x-position offset of text.
 // @param off_y y-position offset of text.
 // @param time ticks to display(?) bit 15 is also used.
-// @param palette palette for text to use. uses D_800D9AE4 if NUULL.
+// @param palette defaults to the white glyph palette.
 // @returns index of actor, 0 if failed or English version.
 u16 SpawnTextBubble3(u16 actor_index, u16* text, s16 off_x, s16 off_y, u16 time, u16* palette) {
     u16 actor;
@@ -285,7 +285,7 @@ u16 SpawnTextBubble3(u16 actor_index, u16* text, s16 off_x, s16 off_y, u16 time,
             gActors[actor].palette_18C = palette;
         }
         else {
-            gActors[actor].palette_18C = D_800D9AE4;
+            gActors[actor].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
         }
     }
     return actor;
@@ -348,7 +348,7 @@ void Actor38_ParseString(u16 actor_index) {
     u16 x;
     s16 y;
     u16 graphic_flags;
-    u16 var_s5;
+    u16 palette_offset;
     u16 command;
 
     if (gActors[actor_index].state == 0) {
@@ -365,7 +365,7 @@ void Actor38_ParseString(u16 actor_index) {
             command = vals[0];
             switch (command & ALPHA_CMD_MASK) {
             case ALPHA_CMD_PALETTE:
-                var_s5 = command & 0xFF;
+                palette_offset = command & 0xFF;
                 graphic_flags = ACTOR_GFLAG_PALETTE;
                 break;
             case ALPHA_CMD_KERN:
@@ -384,7 +384,7 @@ void Actor38_ParseString(u16 actor_index) {
         free_actor = func_8007D290(actor_index);
         if (free_actor != 0) {
             gActors[free_actor].graphicFlags |= graphic_flags;
-            gActors[free_actor].palette_18C = &D_800D9A54[var_s5];
+            gActors[free_actor].palette_18C = &D_800D9A54[palette_offset];
             gActors[free_actor].graphicIndex = ALPHA_GLYPH_INDEX(vals[0]);
             gActors[free_actor].posX.whole = gActors[actor_index].posX.whole + (gActors[actor_index].scaleX * x);
             gActors[free_actor].posY.whole = gActors[actor_index].posY.whole + (gActors[actor_index].scaleY * y);

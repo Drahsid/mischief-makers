@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "actor.h"
 #include "1F1E0.h"
@@ -14,9 +15,7 @@
 
 // "overlay 1" code for stage "Merco!!"
 
-extern u16 D_800D82E8[];
-
-u16 D_801A4410_722A30[256];
+u16 D_801A4410_722A30[256] ALIGNED(8);
 u8 D_801A4610_722C30[16];
 
 s8 D_801A3820_721E40[] = {
@@ -2710,7 +2709,7 @@ void func_8019F7F4_71DE14(u16 actor_index) {
         gActors[actor_index].flags |= ACTOR_FLAG_FLIPPED;
 
         if (gStageState < 0x1000) {
-            Palette_AdjustRgb5551Array(D_800D82E8 + 1, D_800D82E8 + 0xC1, 15, 0, -16, -16);
+            Palette_AdjustRgb5551Array(&D_800D82E8[0][1], &D_800D82E8[12][1], 15, 0, -16, -16);
             gActors[actor_index].unk_170 = 0x24;
             gActors[actor_index].colorA = 0;
             gActors[actor_index].var_150 = FIXED_UNIT(160);
@@ -2772,7 +2771,7 @@ void func_8019F7F4_71DE14(u16 actor_index) {
                 }
 
                 sp64[1] = gActors[actor_index].posY.whole + gActors[actor_index].hitboxBY1;
-                sp64[4] = (s32)(D_800D82E8 + 0xC0);
+                sp64[4] = (s32)D_800D82E8[12];
 
                 if (func_8005A7D0(actor_index, sp64, gActors[actor_index].var_110, gActors[actor_index].unk_114) == 0) {
                     break;

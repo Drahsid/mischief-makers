@@ -1545,11 +1545,11 @@ void func_800789C4(u16 actor_index) {
                 gActors[index].palette_18C = PALETTE_8022D4E8;
             }
             else {
-                gActors[index].palette_18C = D_800D84E8;
+                gActors[index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
             }
         }
         else {
-            gActors[index].palette_18C = D_800D8508;
+            gActors[index].palette_18C = &D_800D84E8[EFFECT_PALETTE_GREEN];
         }
     }
 }

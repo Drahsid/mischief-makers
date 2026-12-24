@@ -1595,7 +1595,7 @@ void func_80192394_6A0394(u16 actor_index) {
                 graphic_index = GRAPHIC_FRAME(DISSOLVE, 4);
             }
 
-            palette = D_800D8548;
+            palette = &D_800D84E8[EFFECT_PALETTE_RED];
             gActors[actor_index].var_154--;
             gActors[actor_index].flags &= ~(ACTOR_FLAG_UNK7 | ACTOR_FLAG_UNK9);
         }
@@ -2932,7 +2932,7 @@ void func_8019687C_6A487C(u16 actor_index) {
     gActors[0x33].posX.whole = 0;
     gActors[0x33].posY.whole = 0;
     gActors[0x33].posZ.whole = 128;
-    gActors[0x33].palette_18C = D_800D8588;
+    gActors[0x33].palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     gActors[0x33].scaleX = 20.0f;
     gActors[0x33].scaleY = 20.0f;
 }

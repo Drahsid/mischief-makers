@@ -23,7 +23,6 @@ typedef struct {
     } while (0)
 
 
-extern u8 D_800D9B04[];
 extern s16 D_800E1604[];
 extern s16 D_800E1750[];
 extern s16 D_800E17A4[];
@@ -359,7 +358,7 @@ void func_801B1200_7B48E0(u16 arg0) {
     gActors[actor_index].actorType = ACTORTYPE_OVL2_FEST_8;
     gActors[actor_index].unk_16C = (s32)D_801B4458_7B7B38;
     gActors[actor_index].pfn_190 = ActorUpdate_Type41;
-    gActors[actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
 
     actor_index = 0x6F;
     SpawnActor41(actor_index, 0, 0, 0x60, 0, 3, 0x3E7);
@@ -367,7 +366,7 @@ void func_801B1200_7B48E0(u16 arg0) {
     gActors[actor_index].actorType = ACTORTYPE_OVL2_FEST_8;
     gActors[actor_index].unk_16C = (s32)D_801B4464_7B7B44;
     gActors[actor_index].pfn_190 = ActorUpdate_Type41;
-    gActors[actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
 }
 
 void func_801B147C_7B4B5C(u16 arg0) {
@@ -523,7 +522,7 @@ void func_801B1980_7B5060(u16 arg0) {
         gActors[actor_index].posX.whole = 0;
         gActors[actor_index].posY.whole = 0;
         gActors[actor_index].posZ.whole = 0;
-        gActors[actor_index].palette_18C = (u16*)D_800D9B04;
+        gActors[actor_index].palette_18C = D_800D9AE4[GLYPH_PALETTE_RED];
         gActors[actor_index].var_150 = 0x21;
         gActors[actor_index].unk_174 = (s32)D_801B444C_7B7B2C;
         gActors[actor_index].unk_164 = 4;

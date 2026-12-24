@@ -661,7 +661,7 @@ void func_80065A38(u16 actor_index, s16 pos_x, s16 pos_y) {
         gActors[particle_index].velocityX.raw = gActors[actor_index].unk_148 * FIXED_UNIT(3.5);
         gActors[particle_index].var_154 = -0x18;
         gActors[particle_index].unk_11C = -0.01f;
-        gActors[particle_index].palette_18C = D_800D8508;
+        gActors[particle_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_GREEN];
     }
 }
 
@@ -675,7 +675,7 @@ void func_80065B78(u16 actor_index) {
         gActors[particle_index].scaleX = 0.8f;
         gActors[particle_index].scaleY = 1.0f;
         gActors[particle_index].colorR = 0x7F;
-        gActors[particle_index].palette_18C = D_800D8508;
+        gActors[particle_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_GREEN];
         switch ((u8)(gActors[actor_index].unk_178 & 6)) {
         case 0:
             gActors[particle_index].unk_148 = 18.0f;
@@ -766,7 +766,7 @@ void func_8006605C(u16 actor_index) {
             gActors[particle_index].unk_130 = actor_index;
             gActors[particle_index].unk_14C = gActors[actor_index].actorType;
             gActors[particle_index].colorA = 0x40;
-            gActors[particle_index].palette_18C = D_800D84E8;
+            gActors[particle_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
             gActors[particle_index].var_110 = 0.1f;
             gActors[particle_index].unk_114 = 0.1f;
             gActors[particle_index].unk_13C_f32 = 1.0f;
@@ -779,7 +779,7 @@ void func_8006605C(u16 actor_index) {
             gActors[particle_index].scaleY = gActors[particle_index].scaleX;
             gActors[particle_index].unk_130 = actor_index;
             gActors[particle_index].unk_14C = gActors[actor_index].actorType;
-            gActors[particle_index].palette_18C = D_800D8508;
+            gActors[particle_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_GREEN];
             gActors[particle_index].pfn_17C = func_80030A24;
             gActors[particle_index].unk_104 = -0x10;
             gActors[particle_index].unk_13C_f32 = -1.0f;

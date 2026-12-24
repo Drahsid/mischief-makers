@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "5EA30.h"
 #include "graphics_memory.h"
@@ -20,26 +21,30 @@ s16 D_800D5838[] = {
     0x0108, 0x010A, 0x010C, 0x010E, 0x0110, 0x0112, 0x0114, 0x0116,
     0x0118, 0x011A, 0x011C, 0x011E, 0x0120, 0x0122, 0x0124, 0x0126,
     0x0128, 0x012A, 0x012C, 0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0xB800, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-u8 D_800D5878[32 * 32] = {
+static Gfx D_800D5870[] = { gsSPEndDisplayList() }; // force align?
+
+u8 D_800D5878[32 * 32] ALIGNED(8) = {
 #include "textures/texture_CI8__D_800D5878.inc.c"
 };
 
-u16 D_800D5C78[] = {
+u16 D_800D5C78[] ALIGNED(8) = {
 #include "textures/tlut_RGBA16__D_800D5C78.inc.c"
 };
 
-u8 D_800D5C88[32 * 32] = {
+static Gfx D_800D5C80[] = { gsSPEndDisplayList() }; // force align?
+
+u8 D_800D5C88[32 * 32] ALIGNED(8) = {
 #include "textures/texture_CI8__D_800D5C88.inc.c"
 };
 
-u16 D_800D6088[] = {
+u16 D_800D6088[] ALIGNED(8) = {
 #include "textures/tlut_RGBA16__D_800D6088.inc.c"
 };
 
-u16 D_800D60B8[] = {
+u16 D_800D60B8[] ALIGNED(8) = {
 #include "textures/tlut_RGBA16__D_800D60B8.inc.c"
 };
 

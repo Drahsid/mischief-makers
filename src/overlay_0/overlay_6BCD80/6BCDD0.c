@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 // BUG: incorrect prototype!
 #define func_800283BC_RET DEFAULT_INT
 #include "common.h"
@@ -30,8 +31,6 @@
 extern u16 D_800D4900[];
 extern u16 D_800D4B94[];
 extern u16 D_800D50BC[];
-extern u16 D_800D8F84[];
-extern u16 D_800D90A4[];
 
 u16 D_801A6F20_6D1BF0;
 s16 D_801A6F22_6D1BF2;
@@ -2399,7 +2398,7 @@ u16 D_801A679C_6D146C[] = {
     0x0000,        0x0000,
 };
 
-u16 D_801A67E4_6D14B4[] = {
+u16 D_801A67E4_6D14B4[] ALIGNED(8) = {
     0x0000, 0xFC11, 0xFC11, 0xFFFF, 0x67E1, 0xFC11, 0xFC11, 0xFC11,
     0xFC11, 0xFC11, 0xFC11, 0x0000,
 };
@@ -2724,10 +2723,10 @@ void func_801929DC_6BD6AC(u16 actor_index) {
         }
 
         if (gActiveFrames & 3) {
-            gActors[0x57].palette_18C = D_800D90A4;
+            gActors[0x57].palette_18C = D_800D8E64[RING_PALETTE_YELLOW];
         }
         else {
-            gActors[0x57].palette_18C = D_800D8F84;
+            gActors[0x57].palette_18C = D_800D8E64[RING_PALETTE_RED];
         }
         func_80192698_6BD368(actor_index, 0x57);
         return;
@@ -3083,7 +3082,7 @@ void func_80193EFC_6BEBCC(u16 actor_index, f32 arg1, f32 arg2, s32 arg3) {
         gActors[new_actor_index].colorA = 0x80;
         gActors[new_actor_index].var_154 = -8;
         gActors[new_actor_index].unk_148 = 24.0f;
-        gActors[new_actor_index].palette_18C = D_800D8528;
+        gActors[new_actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLUE];
         gActors[new_actor_index].unk_184 = gActors[new_actor_index].posX.raw;
         gActors[new_actor_index].unk_188 = gActors[new_actor_index].posY.raw - FIXED_UNIT(8.0);
         gActors[new_actor_index].unk_140_f32 = 0.0f;
@@ -3198,7 +3197,7 @@ void func_801946D8_6BF3A8(u16 actor_index) {
         gActors[new_actor_index].graphicFlags = ACTOR_GFLAG_SCALE | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_PALETTE;
         gActors[new_actor_index].var_154 = -0x80;
         Actor_SetColorRgb(new_actor_index, Rand() & 0x7F);
-        gActors[new_actor_index].palette_18C = D_800D84E8;
+        gActors[new_actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
         gActors[new_actor_index].velocityZ.raw = FIXED_UNIT(-2.0);
         gActors[new_actor_index].scaleX = 1.25f;
         gActors[new_actor_index].scaleY = 1.25f;
@@ -4208,14 +4207,23 @@ void func_80197C6C_6C293C(u16 actor_index) {
 }
 
 void func_80197E08_6C2AD8(void) {
-    Palette_AdjustRgb5551Array(D_801A5FD4_6D0CA4, PALETTE_803068D0, 0x100, D_801A6F5E_6D1C2E,
-                               D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A);
-    Palette_AdjustRgb5551Array(D_801A61C4_6D0E94, PALETTE_80347B08, 0x100, D_801A6F5E_6D1C2E,
-                               D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A);
-    Palette_AdjustRgb5551Array(D_801A63C4_6D1094, PALETTE_802EB5B8, 0x100, D_801A6F5E_6D1C2E,
-                               D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A);
-    Palette_AdjustRgb5551Array(D_801A65B4_6D1284, PALETTE_8030FAC0, 0x100, D_801A6F5E_6D1C2E,
-                               D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A);
+    // BUG: overruns first, third and fourth
+    Palette_AdjustRgb5551Array(
+        D_801A5FD4_6D0CA4, PALETTE_803068D0, 256, D_801A6F5E_6D1C2E,
+        D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A
+    );
+    Palette_AdjustRgb5551Array(
+        D_801A61C4_6D0E94, PALETTE_80347B08, 256, D_801A6F5E_6D1C2E,
+        D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A
+    );
+    Palette_AdjustRgb5551Array(
+        D_801A63C4_6D1094, PALETTE_802EB5B8, 256, D_801A6F5E_6D1C2E,
+        D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A
+    );
+    Palette_AdjustRgb5551Array(
+        D_801A65B4_6D1284, PALETTE_8030FAC0, 256, D_801A6F5E_6D1C2E,
+        D_801A6F5C_6D1C2C, D_801A6F5A_6D1C2A
+    );
 }
 
 void func_80197F00_6C2BD0(void) {
@@ -6275,7 +6283,7 @@ void func_8019D970_6C8640(u16 rate) {
     sScreenFadeActor.graphicFlags = (ACTOR_GFLAG_UNK11 | ACTOR_GFLAG_UNK8 |
         ACTOR_GFLAG_PALETTE | ACTOR_GFLAG_UNK4 | ACTOR_GFLAG_SCALE);
     sScreenFadeActor.flags = (ACTOR_FLAG_FREEZE_POS | ACTOR_FLAG_ENABLED);
-    sScreenFadeActor.palette_18C = D_800D8588;
+    sScreenFadeActor.palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     sScreenFadeActor.colorA = 0xFF;
     sScreenFadeActor.var_150 = 0;
     sScreenFadeActor.var_154 = rate;
@@ -6289,7 +6297,7 @@ void func_8019D9D8_6C86A8(u16 rate) {
     sScreenFadeActor.graphicFlags = (ACTOR_GFLAG_UNK11 | ACTOR_GFLAG_UNK8 |
         ACTOR_GFLAG_PALETTE | ACTOR_GFLAG_UNK4 | ACTOR_GFLAG_SCALE);
     sScreenFadeActor.flags = (ACTOR_FLAG_FREEZE_POS | ACTOR_FLAG_ENABLED);
-    sScreenFadeActor.palette_18C = D_800D8588;
+    sScreenFadeActor.palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     sScreenFadeActor.colorA = 0;
     sScreenFadeActor.var_150 = 0;
     sScreenFadeActor.var_154 = rate;
@@ -6304,7 +6312,7 @@ void func_8019DA3C_6C870C(u16 target, u16 rate) {
     sScreenFadeActor.graphicFlags = (ACTOR_GFLAG_UNK11 | ACTOR_GFLAG_UNK8 |
         ACTOR_GFLAG_PALETTE | ACTOR_GFLAG_UNK4 | ACTOR_GFLAG_SCALE);
     sScreenFadeActor.flags = (ACTOR_FLAG_FREEZE_POS | ACTOR_FLAG_ENABLED);
-    sScreenFadeActor.palette_18C = D_800D8588;
+    sScreenFadeActor.palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     sScreenFadeActor.colorA = 0;
     sScreenFadeActor.var_150 = 0;
     sScreenFadeActor.var_154 = rate;

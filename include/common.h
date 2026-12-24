@@ -22,6 +22,26 @@ typedef s32 DEFAULT_INT; // use this to explicitly show when the original progra
 #define FRAMEBUFFER0 ((void*)0x801DA800)
 #define FRAMEBUFFER1 ((void*)0x803DA800)
 
+// Offsets into D_800D84E8
+#define EFFECT_PALETTE_ORANGE  0x00
+#define EFFECT_PALETTE_GREEN   0x10
+#define EFFECT_PALETTE_BLUE    0x20
+#define EFFECT_PALETTE_RED     0x30
+#define EFFECT_PALETTE_MAGENTA 0x40
+#define EFFECT_PALETTE_WHITE   0x50
+#define EFFECT_PALETTE_BLACK   0x60
+#define EFFECT_PALETTE_CYCLING 0x70
+
+// Rows of D_800D9AE4
+#define GLYPH_PALETTE_WHITE   0
+#define GLYPH_PALETTE_GREEN   1
+#define GLYPH_PALETTE_RED     2
+#define GLYPH_PALETTE_BLUE    3
+#define GLYPH_PALETTE_ORANGE  4
+#define GLYPH_PALETTE_MAGENTA 5
+#define GLYPH_PALETTE_CYAN    6
+#define GLYPH_PALETTE_GRAY    7
+
 // hard-coded palette addresses.
 
 #define PALETTE_80202C90 ((u16*)0x80202C90)

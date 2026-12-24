@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "actor.h"
 #include "dma.h"
 #include "game_globals.h"
@@ -15,7 +16,7 @@ void MarinaGraphics_Copy(void) {
     s32 pad[4];
     u32 graphicMask;
     u32 graphicOffset;
-    u32 offsets[2];
+    u32 offsets[2] ALIGNED(16);
     u16 temp_t1;
     u8* device_addr;
 
@@ -33,7 +34,7 @@ void MarinaGraphics_Copy(void) {
             device_addr = &Segment_05_ROM_START[(uintptr_t) sprite_table_4A0918_05095C98 - Segment_05_VRAM];
         }
         // copy start+end offsets from ROM
-        DMA_ReadSync(device_addr, &offsets, 8);
+        DMA_ReadSync(device_addr, offsets, sizeof(offsets));
         // copy ROM data from (ROM_BASE + (SEG_5_OFFSET - SEG_5_BASE)) to  RLE_SCRATCH LOW
         DMA_Read(&Segment_05_ROM_START[offsets[0]] - Segment_05_VRAM, RLE_SCRATCH_LOW, offsets[1] - offsets[0]);
         gCopiedSegment5 = TRUE;

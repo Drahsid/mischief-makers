@@ -2885,7 +2885,7 @@ void func_801AC760_792A50(u16 actor_index) {
         actor_index = 0x42;
         SpawnActor40(0x42, 0, 0x30, 0, 0);
         gActors[actor_index].posZ.whole = 0x80;
-        palette_address = (s32)D_800D9AE4;
+        palette_address = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
         gActors[actor_index].unk_18C = palette_address;
         {
             value = gFestivalTimeToBeat;
@@ -2929,7 +2929,7 @@ void func_801AC760_792A50(u16 actor_index) {
         actor_index = 0x42;
         SpawnActor41(0x42, 0, 0x2B, 0, 0, 3, 0x3E7);
         gActors[actor_index].posZ.whole = 0x80;
-        palette_address = (s32)D_800D9AE4;
+        palette_address = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
         gActors[actor_index].unk_18C = palette_address;
         actor_index = 0x44;
         SpawnActor41(0x44, 0, 0x2B, -0x18, 0, 3, 0x3E7);
@@ -2958,7 +2958,7 @@ void func_801ACB58_792E48(u16 actor_index) {
     actor_index = 0x3E;
     SpawnActor41(0x3E, 0, -0x2C, 0, 0, 3, 0x3E7);
     gActors[actor_index].posZ.whole = 0x80;
-    palette_address = (s32)D_800D9AE4;
+    palette_address = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[actor_index].unk_18C = palette_address;
     gActors[actor_index].var_158 = gFestivalPointsWhite;
     actor_index = 0x3F;
@@ -2981,7 +2981,7 @@ void func_801ACC90_792F80(u16 actor_index) {
     text_actor_index = 0x41;
     func_801AC3C0_7926B0(0x41, 0x27);
     gActors[text_actor_index].posY.whole = 0;
-    gActors[text_actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[text_actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[text_actor_index].unk_164 = 0x800;
     if (func_801AC0F8_7923E8()) {
         gActors[text_actor_index].posX.whole = -0x28;
@@ -3003,7 +3003,7 @@ void func_801ACC90_792F80(u16 actor_index) {
 
     gActors[text_actor_index].posY.whole = -0x18;
     gActors[text_actor_index].scaleX = 0.9f;
-    gActors[text_actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[text_actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[text_actor_index].unk_164 = 0x8040;
     func_801AC760_792A50(actor_index);
 }
@@ -3030,7 +3030,7 @@ void func_801ACD80_793070(u16 actor_index) {
         number_actor_index = index + 0x40;
         SpawnActor41(number_actor_index, 0, 0x10, 4 - index * 32, 0, 2, 0x63);
         gActors[number_actor_index].posZ.whole = 0x80;
-        gActors[number_actor_index].unk_18C = (s32)D_800D9AE4;
+        gActors[number_actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     }
 
     gActors[0x3D].palette_18C = gPaletteGemGreen;

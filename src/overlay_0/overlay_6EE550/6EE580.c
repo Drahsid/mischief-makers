@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "actor.h"
 #include "28EF0.h"
@@ -7,7 +8,6 @@
 #include "marina_effect.h"
 #include "stage_tilemap.h"
 
-extern u16 D_800D82E8[256];
 extern s16 D_800E5C18[];
 extern s16 D_800E5D30[];
 extern s16 D_800E5E48[];
@@ -20,8 +20,8 @@ extern u16 D_800E8EAC[];
 extern u16 D_800E8F4C[];
 extern u16 D_800E8FF8[];
 
-u16 D_80197920_6F3DA0[16];
-u16 D_80197940_6F3DC0[256];
+u16 D_80197920_6F3DA0[16] ALIGNED(8);
+u16 D_80197940_6F3DC0[256] ALIGNED(8);
 u16 D_80197B40_6F3FC0[32];
 u16 D_80197B80_6F4000[32];
 
@@ -349,11 +349,11 @@ void func_80192100_6EE580(u16 actor_index) {
                 break;
             }
 
-            D_800D82E8[0xFE + gActors[actor_index].stateUpper * 0] = GPACK_RGBA5551(255, 255, 255, 1);
-            D_800D82E8[0xCE] = GPACK_RGBA5551(144, 144, 144, 1);
-            D_800D82E8[0xDE] = GPACK_RGBA5551(96, 96, 96, 1);
-            D_800D82E8[0xEE] = GPACK_RGBA5551(224, 224, 224, 1);
-            D_800D82E8[0xFE] = GPACK_RGBA5551(160, 160, 160, 1);
+            D_800D82E8[15][14 + gActors[actor_index].stateUpper * 0] = GPACK_RGBA5551(255, 255, 255, 1);
+            D_800D82E8[12][14] = GPACK_RGBA5551(144, 144, 144, 1);
+            D_800D82E8[13][14] = GPACK_RGBA5551(96, 96, 96, 1);
+            D_800D82E8[14][14] = GPACK_RGBA5551(224, 224, 224, 1);
+            D_800D82E8[15][14] = GPACK_RGBA5551(160, 160, 160, 1);
             gActors[actor_index].var_150 = 40;
             gActors[actor_index].stateUpper = 2;
             gActors[actor_index].unk_11C = 0.0f;
@@ -388,7 +388,7 @@ void func_80192100_6EE580(u16 actor_index) {
 
         gActors[new_actor_index].graphicIndex = GINDEX_LINE;
         gActors[new_actor_index].var_160 = FIXED_UNIT(768);
-        gActors[new_actor_index].palette_18C = D_800D82E8 + 0xC0;
+        gActors[new_actor_index].palette_18C = D_800D82E8[12];
         gActors[new_actor_index].scaleX = gActors[actor_index].var_110;
         gActors[new_actor_index].scaleY = (448 - gActors[new_actor_index].posZ.whole) / 448;
         gActors[new_actor_index].posY.raw += FIXED_UNIT(-8) * gActors[new_actor_index].scaleX;
@@ -405,7 +405,7 @@ void func_80192100_6EE580(u16 actor_index) {
 
         gActors[new_actor_index].graphicIndex = GINDEX_LINE;
         gActors[new_actor_index].var_160 = FIXED_UNIT(768);
-        gActors[new_actor_index].palette_18C = D_800D82E8 + 0xD0;
+        gActors[new_actor_index].palette_18C = D_800D82E8[13];
         gActors[new_actor_index].scaleX = gActors[actor_index].unk_114;
         gActors[new_actor_index].scaleY = 1.43f;
         gActors[new_actor_index].posY.raw += FIXED_UNIT(-8) * gActors[new_actor_index].scaleX;
@@ -422,7 +422,7 @@ void func_80192100_6EE580(u16 actor_index) {
 
         gActors[new_actor_index].graphicIndex = GINDEX_LINE;
         gActors[new_actor_index].var_160 = FIXED_UNIT(768);
-        gActors[new_actor_index].palette_18C = D_800D82E8 + 0xE0;
+        gActors[new_actor_index].palette_18C = D_800D82E8[14];
         gActors[new_actor_index].scaleX = gActors[actor_index].unk_118;
         gActors[new_actor_index].scaleY = 1.43f;
         gActors[new_actor_index].posY.raw += FIXED_UNIT(-8) * gActors[new_actor_index].scaleX;
@@ -439,7 +439,7 @@ void func_80192100_6EE580(u16 actor_index) {
 
         gActors[new_actor_index].graphicIndex = GINDEX_LINE;
         gActors[new_actor_index].var_160 = FIXED_UNIT(768);
-        gActors[new_actor_index].palette_18C = D_800D82E8 + 0xF0;
+        gActors[new_actor_index].palette_18C = D_800D82E8[15];
         gActors[new_actor_index].scaleX = gActors[actor_index].unk_11C;
         gActors[new_actor_index].scaleY = 1.43f;
         gActors[new_actor_index].posY.raw += FIXED_UNIT(-8) * gActors[new_actor_index].scaleX;

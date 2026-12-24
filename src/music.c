@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "actor.h"
 #include "assert.h"
@@ -80,7 +81,7 @@ s16 gMusicFadeVolume;
 s16 gSfxFadeVolumes[4];
 u32 gAudioUpdateCounter;
 u8 D_80137DA4[4];
-u8 gAudioHeapBuffer[AUDIO_HEAP_SIZE];
+u8 gAudioHeapBuffer[AUDIO_HEAP_SIZE] ALIGNED(16);
 DMAState gAudioDmaState;
 u8 D_8016D9B4[4];
 DMABuffer gAudioDmaBuffers[AUDIO_DMA_BUFFER_COUNT];
@@ -353,7 +354,7 @@ void Sound_InitPlayers(void) {
         gSfxPlayerFlags[index] = 0;
     }
 
-    alHeapInit(&gAudioHeap, gAudioHeapBuffer, AUDIO_HEAP_SIZE);
+    alHeapInit(&gAudioHeap, gAudioHeapBuffer, sizeof(gAudioHeapBuffer));
     gAudioCommandLists[0] = alHeapDBAlloc(NULL, 0, &gAudioHeap, 1, AUDIO_COMMAND_LIST_SIZE);
     gAudioCommandLists[1] = alHeapDBAlloc(NULL, 0, &gAudioHeap, 1, AUDIO_COMMAND_LIST_SIZE);
     gAudioTaskLists[0] = alHeapDBAlloc(NULL, 0, &gAudioHeap, 1, AUDIO_TASK_LIST_SIZE);
@@ -364,15 +365,15 @@ void Sound_InitPlayers(void) {
 
     gAudioDmaLength = (s32)audio_bank_ctl_ROM_END - (s32)audio_bank_ctl_ROM_START;
     gAudioBankFile = alHeapDBAlloc(NULL, 0, &gAudioHeap, 1, gAudioDmaLength);
-    Sound_DmaReadSync(audio_bank_ctl_ROM_START, gAudioBankFile, gAudioDmaLength);
+    Sound_DmaReadSync((u32)audio_bank_ctl_ROM_START, gAudioBankFile, gAudioDmaLength);
 
     gAudioDmaLength = 4;
     gSeqFile = alHeapDBAlloc(NULL, 0, &gAudioHeap, 1, gAudioDmaLength);
-    Sound_DmaReadSync(audio_seq_bank_DATA_START, gSeqFile, gAudioDmaLength);
+    Sound_DmaReadSync((u32)audio_seq_bank_DATA_START, gSeqFile, gAudioDmaLength);
 
     gAudioDmaLength = gSeqFile->seqCount * sizeof(ALSeqData) + 4;
     gSeqFile = alHeapDBAlloc(NULL, 0, &gAudioHeap, 1, gAudioDmaLength);
-    Sound_DmaReadSync(audio_seq_bank_ROM_START, gSeqFile, gAudioDmaLength);
+    Sound_DmaReadSync((u32)audio_seq_bank_ROM_START, gSeqFile, gAudioDmaLength);
     alSeqFileNew(gSeqFile, audio_seq_bank_ROM_START);
 
     gAudioSynthConfig.outputRate = osAiSetFrequency(AUDIO_OUTPUT_RATE);

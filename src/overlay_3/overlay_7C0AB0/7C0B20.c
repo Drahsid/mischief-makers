@@ -2146,7 +2146,7 @@ void func_801B583C_7C5A5C(u16 arg0) {
         if (particle_index != 0) {
             gActors[particle_index].graphicFlags = ACTOR_GFLAG_SCALE | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_PALETTE;
             gActors[particle_index].var_154 = -0x20;
-            gActors[particle_index].palette_18C = D_800D84E8;
+            gActors[particle_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
             gActors[particle_index].velocityX.raw = FIXED_UNIT(11.0);
             gActors[particle_index].var_158 = FIXED_UNIT(-64.0 / 256);
             gActors[particle_index].velocityZ.raw = FIXED_UNIT(1.0);

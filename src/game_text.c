@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "game_text.h"
 
@@ -52,7 +53,7 @@ u16 gASCIIAlphaIndecies[] = {
 };
 
 
-u16 gTextPalettes[][4] = {
+u16 gTextPalettes[][4] ALIGNED(8) = {
     {0,0,0,1},{0,0,0,1},{0,0,0,1},{0,0,0,1},{0,0,0,1},{0,0,0,1},{0,0,0,1},{0,0,0,1}
 };
 
@@ -67,7 +68,7 @@ u8 gEngTextKerning[] = {
 };
 
 //              RGB vals: 0,0,0 7,7,7  15,15,15                         
-u16 gTextPaletteBase[] = { 0, 0x001, 0x39cf, 0x7bdf }; // text palette
+u16 gTextPaletteBase[] ALIGNED(8) = { 0, 0x001, 0x39cf, 0x7bdf }; // text palette
 
 // set a text character actor.
 // @param actor_index index of actor.

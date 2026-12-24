@@ -3,7 +3,11 @@
 
 #include <PR/ultratypes.h>
 
-extern u16 D_800D90A4[];
+#define RING_PALETTE_GREEN  0
+#define RING_PALETTE_RED    1
+#define RING_PALETTE_YELLOW 2
+
+extern u16 D_800D8E64[3][144];
 
 #ifndef func_800283BC_RET
 #define func_800283BC_RET void

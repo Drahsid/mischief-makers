@@ -21,7 +21,6 @@ enum ActorGraphicsTableFlags {
     ACTOR_GFX_TABLE_ROTZ = 0x8000
 };
 
-extern u16 D_800D8F84[];
 extern u16 D_800D91C4[];
 extern u16 D_800D9204[];
 extern s16 D_800E14E8[];
@@ -1528,8 +1527,8 @@ u16* D_801A7240_69F240[6] = {
     PALETTE_8022D4C8,
     PALETTE_8022D508,
     PALETTE_8022D568,
-    D_800D8528,
-    D_800D8528,
+    &D_800D84E8[EFFECT_PALETTE_BLUE],
+    &D_800D84E8[EFFECT_PALETTE_BLUE],
 };
 
 s16 D_801A7258_69F258 = 0x0000;
@@ -1925,7 +1924,7 @@ void func_801922A0_68A2A0(u16 actor_index) {
     gActors[0xC1].posX.whole = 0;
     gActors[0xC1].posY.whole = 0;
     gActors[0xC1].posZ.whole = 0x80;
-    gActors[0xC1].palette_18C = D_800D8588;
+    gActors[0xC1].palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     gActors[0xC1].scaleX = 20.0f;
     gActors[0xC1].scaleY = 20.0f;
 }
@@ -2181,7 +2180,7 @@ u16 func_80192D4C_68AD4C(s32 arg0) {
             gActors[actor_index].flags = ACTOR_FLAG_ENABLED | ACTOR_FLAG_UNK9 | ACTOR_FLAG_UNK10;
             gActors[actor_index].graphicIndex = GINDEX_01EE;
             gActors[actor_index].rotateX = Rand();
-            gActors[actor_index].palette_18C = D_800D8528;
+            gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLUE];
             gActors[actor_index].colorB = 0x7F;
         }
         else if (D_801A80D0_6A00D0 > 50.0f) {
@@ -2284,7 +2283,7 @@ void func_801932FC_68B2FC(void) {
     gActors[0x48].graphicFlags = ACTOR_GFLAG_PALETTE | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_UNK4 | ACTOR_GFLAG_ROTZ | ACTOR_GFLAG_SCALE;
     gActors[0x48].flags = ACTOR_FLAG_ACTIVE;
     gActors[0x48].graphicIndex = GINDEX_GRADIENTA;
-    gActors[0x48].palette_18C = D_800D8588;
+    gActors[0x48].palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     gActors[0x48].colorA = 0xC0;
     gActors[0x48].unk_114 = 576.0f;
 }
@@ -3008,7 +3007,7 @@ void func_80195AD4_68DAD4(u16 arg0) {
     if (actor_index != 0) {
         gActors[actor_index].graphicFlags = ACTOR_GFLAG_SCALE | ACTOR_GFLAG_ROTZ | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_PALETTE;
         gActors[actor_index].flags |= ACTOR_FLAG_FLIPPED;
-        gActors[actor_index].palette_18C = D_800D8528;
+        gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLUE];
         Actor_SetColorRgb(actor_index, 0x7F);
         gActors[actor_index].colorA = 0x40;
         gActors[actor_index].rotateZ = D_801A3D30_69BD30;
@@ -4893,7 +4892,7 @@ void func_8019AE34_692E34(u16 actor_index, f32 arg1, u16 arg2) {
         gActors[new_actor_index].scaleY = gActors[new_actor_index].scaleX;
         gActors[new_actor_index].colorR = 0x7F;\
         gActors[new_actor_index].colorG = 0x40;
-        gActors[new_actor_index].palette_18C = D_800D8F84;
+        gActors[new_actor_index].palette_18C = D_800D8E64[RING_PALETTE_RED];
         gActors[new_actor_index].unk_148 = 0;
         if (arg2) {
             func_8019A864_692864(actor_index, new_actor_index);
@@ -6981,7 +6980,7 @@ void func_801A04B4_6984B4(u16 actor_index) {
             gActors[new_actor_index].graphicFlags = ACTOR_GFLAG_SCALE | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_PALETTE;
             Actor_SetColorRgb(new_actor_index, 0x7F);
             gActors[new_actor_index].var_154 = -16;
-            gActors[new_actor_index].palette_18C = D_800D84E8;
+            gActors[new_actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
             gActors[new_actor_index].velocityX.raw = FIXED_UNIT(11.0);
             gActors[new_actor_index].velocityZ.raw = FIXED_UNIT(2.0);
             gActors[new_actor_index].scaleX = 1.0f;
@@ -7077,7 +7076,7 @@ void func_801A04B4_6984B4(u16 actor_index) {
             if (gActiveFrames & 2) {
                 gActors[new_actor_index].graphicIndex = GINDEX_BLASTA;
                 gActors[new_actor_index].colorA = 0x20;
-                gActors[new_actor_index].palette_18C = D_800D84E8;
+                gActors[new_actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
                 gActors[new_actor_index].unk_134 = COS(var_v0) * -28.0f;
                 gActors[new_actor_index].unk_138 = SIN(var_v0) * -28.0f;
                 gActors[new_actor_index].unk_13C_f32 = 1.0f;
@@ -7325,7 +7324,7 @@ void func_801A1178_699178(u16 actor_index) {
         if (new_actor_index != 0) {
             gActors[new_actor_index].graphicFlags = ACTOR_GFLAG_SCALE | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_PALETTE;
             gActors[new_actor_index].var_154 = -32;
-            gActors[new_actor_index].palette_18C = D_800D84E8;
+            gActors[new_actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
             gActors[new_actor_index].velocityX.raw = FIXED_UNIT(11.0);
             gActors[new_actor_index].var_158 = -FIXED_UNIT(0.25);
             gActors[new_actor_index].velocityZ.raw = FIXED_UNIT(1.0);

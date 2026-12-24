@@ -22,7 +22,7 @@ typedef enum {
 } AssetPaletteTableIndex;
 
 extern u16 D_800CBF54;
-extern u8 D_800DE348[];
+extern u16 D_800DE348[];
 
 // used by code outside this file
 u32 D_800CD080[] = {

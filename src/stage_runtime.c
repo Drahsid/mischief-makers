@@ -21,19 +21,10 @@ extern u16* D_800D19A8[];
 extern u16* D_800D19B8[];
 
 extern u16 D_800D82DC[];
-extern u16 gPaletteGemBlue[];
-extern u16 D_800D8750[];
-extern u16 D_800D87C8[];
-extern u16 D_800D8840[];
-extern u16 D_800D8930[];
-extern u16 D_800D89A8[];
-extern u16 D_800D8A20[];
-extern u16 D_800D8B10[];
-extern u16 D_800D8B88[];
-extern u16 D_800D8C00[];
-extern u16 D_800D8CF0[];
-extern u16 D_800D8D68[];
-extern u16 D_800D8DE0[];
+extern u16 D_800D87C8[120];
+extern u16 D_800D89A8[120];
+extern u16 D_800D8B88[120];
+extern u16 D_800D8D68[120];
 extern u16 D_800D9B7C[];
 extern u16 D_800D9C7C[];
 extern u16 D_800D9D7C[];
@@ -62,22 +53,8 @@ extern u16 D_800DDC48[];
 extern u16 D_800DDE08[];
 extern u16 D_800DDFC8[];
 extern u16 D_800DE188[];
-extern u16 D_800DE1C0[];
-extern u16 D_800DE1F8[];
-extern u16 D_800DE230[];
-extern u16 D_800DE268[];
-extern u16 D_800DE2A0[];
-extern u16 D_800DE2D8[];
-extern u16 D_800DE310[];
 extern u16 D_800DE348[];
 extern u16 D_800DE508[];
-extern u16 D_800DE540[];
-extern u16 D_800DE578[];
-extern u16 D_800DE5B0[];
-extern u16 D_800DE5E8[];
-extern u16 D_800DE620[];
-extern u16 D_800DE658[];
-extern u16 D_800DE690[];
 extern u16 D_800DE6C8[];
 extern u16 D_800DE888[];
 extern u16 D_800DEA48[];
@@ -1067,7 +1044,7 @@ void func_80045758(void) {
     u16 src_index;
 
     src_index = (D_801782B8 / 8) % 24;
-    for (dst_index = 0x71; dst_index < 0x80; dst_index++) {
+    for (dst_index = EFFECT_PALETTE_CYCLING + 1; dst_index < ARRAYLENGTH(D_800D84E8); dst_index++) {
         D_800D84E8[dst_index] = D_800D3888[src_index];
     }
 }
@@ -1090,39 +1067,39 @@ void func_800457C8(void) {
         Palette_AdjustRgb5551Array(D_800DE508, D_800DE188, 0x1C, 0, 0, color);
         break;
     case 1:
-        Palette_AdjustRgb5551Array(D_800D8DE0, D_800D8CF0, 0x3B, color, color, color);
-        Palette_AdjustRgb5551Array(D_800DE540, D_800DE1C0, 0x1C, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800D8D68[0x3C], &gPaletteGemYellow[0x3C], 0x3B, color, color, color);
+        Palette_AdjustRgb5551Array(&D_800DE508[0x1C], &D_800DE188[0x1C], 0x1C, 0, 0, color);
         break;
     case 2:
         Palette_AdjustRgb5551Array(D_800D89A8, gPaletteGemRed, 0x3C, 0, 0, color);
-        Palette_AdjustRgb5551Array(D_800DE578, D_800DE1F8, 0x1C, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800DE508[0x1C * 2], &D_800DE188[0x1C * 2], 0x1C, 0, 0, color);
         break;
     case 3:
-        Palette_AdjustRgb5551Array(D_800D8A20, D_800D8930, 0x3B, 0, 0, color);
-        Palette_AdjustRgb5551Array(D_800DE5B0, D_800DE230, 0x1C, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800D89A8[0x3C], &gPaletteGemRed[0x3C], 0x3B, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800DE508[0x1C * 3], &D_800DE188[0x1C * 3], 0x1C, 0, 0, color);
         break;
     case 4:
         Palette_AdjustRgb5551Array(D_800D8B88, gPaletteGemGreen, 0x3C, 0, color, 0);
-        Palette_AdjustRgb5551Array(D_800DE5E8, D_800DE268, 0x1C, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800DE508[0x1C * 4], &D_800DE188[0x1C * 4], 0x1C, 0, 0, color);
         break;
     case 5:
-        Palette_AdjustRgb5551Array(D_800D8C00, D_800D8B10, 0x3B, 0, color, 0);
-        Palette_AdjustRgb5551Array(D_800DE620, D_800DE2A0, 0x1C, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800D8B88[0x3C], &gPaletteGemGreen[0x3C], 0x3B, 0, color, 0);
+        Palette_AdjustRgb5551Array(&D_800DE508[0x1C * 5], &D_800DE188[0x1C * 5], 0x1C, 0, 0, color);
         break;
     case 6:
         Palette_AdjustRgb5551Array(D_800D87C8, gPaletteGemBlue, 0x3C, color, 0, 0);
-        Palette_AdjustRgb5551Array(D_800DE658, D_800DE2D8, 0x1C, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800DE508[0x1C * 6], &D_800DE188[0x1C * 6], 0x1C, 0, 0, color);
         break;
     case 7:
-        Palette_AdjustRgb5551Array(D_800D8840, D_800D8750, 0x3B, color, 0, 0);
-        Palette_AdjustRgb5551Array(D_800DE690, D_800DE310, 0x1C, 0, 0, color);
+        Palette_AdjustRgb5551Array(&D_800D87C8[0x3C], &gPaletteGemBlue[0x3C], 0x3B, color, 0, 0);
+        Palette_AdjustRgb5551Array(&D_800DE508[0x1C * 7], &D_800DE188[0x1C * 7], 0x1C, 0, 0, color);
         break;
     }
     color_0 = func_800456DC();
     color_1 = Palette_AdjustRgb5551(0x6001, 0, color_0, 0);
     color_2 = Palette_AdjustRgb5551(0x6001, 0, 0, color_0 / 2);
     color_0 = Palette_AdjustRgb5551(0x8001, 0, 0, color_0);
-    D_800DE1C0[0x0B] = color_0;
+    D_800DE188[0x27] = color_0;
     D_800D9F7C[0x24] = color_0;
     D_800D9C7C[0x24] = color_0;
     D_800D9D7C[0x24] = color_0;

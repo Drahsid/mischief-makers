@@ -18,19 +18,16 @@ extern s32 gTransitionState;
 extern u16 D_800D294C;
 extern u16 gGuestActorIndex;
 extern s16 gNoHit; // set to current HP at start of stage. set to -1 when hit
-extern u16 D_800D84E8[]; // palette
-extern u16 D_800D8508[]; // palette
-extern u16 D_800D8528[]; // palette
-extern u16 D_800D8548[]; // palette
-extern u16 D_800D8588[]; // all-white palette
+extern u16 D_800D82E8[16][16];
+extern u16 D_800D84E8[8 * 16];
 extern u16 D_800D8608[]; // palette
 extern u16 D_800D8628[]; // palette
-extern u16 D_800D86A0[]; // palette
+extern u16 D_800D86A0[28];
 extern u16 D_800D9284[]; // palette
 extern u16 D_800D9474[]; // palette
 extern u16 D_800D98F4[]; // palette
 extern u16 D_800D99A4[]; // palette
-extern u16 D_800D9AE4[];
+extern u16 D_800D9AE4[8][8];
 extern s16 D_800E13FC[]; // icon for head menus
 extern u16 D_800E3570; // actor flag storage?
 extern u16 D_800E3574; // actor flag storage?
@@ -163,9 +160,10 @@ extern u16 D_800D5828;
 extern u16 D_800D582C;
 extern s16 D_800D5830;
 extern s16 D_800D5834;
-extern u16 gPaletteGemRed[];
-extern u16 gPaletteGemGreen[];
-extern u16 gPaletteGemYellow[];
+extern u16 gPaletteGemBlue[120];
+extern u16 gPaletteGemRed[120];
+extern u16 gPaletteGemGreen[120];
+extern u16 gPaletteGemYellow[120];
 extern s16 D_800E0648[];
 extern s16 D_800E1180[];
 extern s16 gGraphicListBlank[]; // default graphics list. contains {0,0}

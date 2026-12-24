@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 
 // start of .bss
@@ -40,9 +41,9 @@ s16 gPlatforms0Y0[144];
 s16 gPlatforms1Y0[144];
 s16 gPlatforms0Y1[144];
 s16 gPlatforms1Y1[144];
-u64 gDramStack[DRAM_STACK_SIZE / sizeof(u64)];
+u64 gDramStack[DRAM_STACK_SIZE / sizeof(u64)] ALIGNED(16);
 u16 gButtonPressHistory[64];
-u64 gYieldData[OS_YIELD_DATA_SIZE];
+u64 gYieldData[OS_YIELD_DATA_SIZE] ALIGNED(16);
 u16 gButtonHoldHistory[64];
 
 // initial values of global data near start of .data

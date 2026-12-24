@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "actor.h"
 #include "5D120.h"
@@ -5,7 +6,7 @@
 #include "marina_anim.h"
 #include "marina_effect.h"
 
-u16 D_80193900_6F9330[16];
+u16 D_80193900_6F9330[16] ALIGNED(8);
 
 s16 D_801937C0_6F91F0[] = {
 //  graphic timer

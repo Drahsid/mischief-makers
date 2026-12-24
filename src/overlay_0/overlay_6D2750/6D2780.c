@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "actor.h"
 #include "SFX.h"
@@ -39,14 +40,13 @@ typedef struct {
 
 extern u8 D_800BE70C;
 extern uintptr_t D_800D74A0[];
-extern u16 D_800D85A8[];
 extern s16 D_800E1604[];
 extern s16 D_800E5D30[];
 extern s16 D_800E5E48[];
 extern u16* D_800E8820[];
 extern s16 D_800E8EAC[];
 
-u16 D_80199930_6D9FB0[256];
+u16 D_80199930_6D9FB0[256] ALIGNED(8);
 s16 D_80199B30_6DA1B0;
 
 IntroBoulderInit D_80198DE0_6D9460[] = {
@@ -1090,7 +1090,7 @@ void func_8019429C_6D491C(u16 actor_index) {
     gActors[actor_index].posY.whole = 0;
     gActors[actor_index].posZ.whole = -0x100;
     gActors[actor_index].unk_188 = 0;
-    gActors[actor_index].palette_18C = D_800D85A8;
+    gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLACK];
     gActors[actor_index].scaleX = 19.0f;
     gActors[actor_index].scaleY = 13.0f;
 }

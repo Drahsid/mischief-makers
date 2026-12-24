@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 // BUG: incorrect prototype!
 #define Actor_Initialize_RET void
 #include "common.h"
@@ -754,12 +755,12 @@ char gStrPressStart[] = "PRESS START";
 char gStrCopyright[] = "@1997 TREASURE/ENIX";
 char gStrLicence[] = "LICENSED TO NINTENDO"; // not in Japanese version
 
-u16 gIntroPalette1[] = {
+u16 gIntroPalette1[] ALIGNED(8) = {
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001
 };
 
-u16 gIntroPalette2[] = {
+u16 gIntroPalette2[] ALIGNED(8) = {
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
@@ -775,7 +776,7 @@ u16 gIntroPalette2[] = {
 };
 
 // used for N64 logo splashscreen. not in Japanese version.
-u16 gIntroPalette3[] = {
+u16 gIntroPalette3[] ALIGNED(8) = {
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
@@ -965,7 +966,7 @@ s16 gGraphicListWMic[] = {
     -0xC, 0
 };
 
-u16 gWorldMapNamePalette[] = { // Excluded in Japanese version
+u16 gWorldMapNamePalette[] ALIGNED(8) = { // Excluded in Japanese version
     0x0000, 0xFFC1, 0xC601, 0x8401
 };
 
@@ -1121,7 +1122,7 @@ void GameState_Intro(void) {
         gActors[actor_index_30].hitboxBY0 = 0x10;
         gActors[actor_index_30].hitboxBY1 = 8;
         gActors[actor_index_30].unk_17C = (intptr_t)PALETTE_8034E4C8;
-        gActors[actor_index_30].unk_180 = (intptr_t) gIntroPalette3;
+        gActors[actor_index_30].palette_180 = gIntroPalette3;
         gActors[actor_index_30].var_154 = -0x1F;
         color = gActors[actor_index_30].var_154;
         Palette_AdjustRgb5551Array(PALETTE_803524C8, gIntroPalette3, 0xFF, color, color, color);
@@ -1155,7 +1156,7 @@ void GameState_Intro(void) {
                 gActors[actor_index_30].hitboxBY0 = 0x18;
                 gActors[actor_index_30].hitboxBY1 = 4;
                 gActors[actor_index_30].unk_17C = (intptr_t) PALETTE_80340240;
-                gActors[actor_index_30].unk_180 = (intptr_t) gIntroPalette1;
+                gActors[actor_index_30].palette_180 = gIntroPalette1;
                 gActors[actor_index_30].var_154 = -0x1F;
                 color = gActors[actor_index_30].var_154;
                 Palette_AdjustRgb5551Array(PALETTE_80342040, gIntroPalette1, 0xF, color, color, color);
@@ -1192,7 +1193,7 @@ void GameState_Intro(void) {
                 gActors[actor_index_31].hitboxBY0 = 0x18;
                 gActors[actor_index_31].hitboxBY1 = 4;
                 gActors[actor_index_31].unk_17C = (intptr_t)PALETTE_80342068;
-                gActors[actor_index_31].unk_180 = (intptr_t) gIntroPalette2;
+                gActors[actor_index_31].palette_180 = gIntroPalette2;
                 gActors[actor_index_31].var_154 = -0x1F;
                 color = gActors[actor_index_31].var_154;
                 Palette_AdjustRgb5551Array(PALETTE_80343B68, gIntroPalette2, 0x5F, color, color, color);
@@ -1795,7 +1796,7 @@ void WorldMap_SetTransitionState(void) {
 }
 
 void WorldMap_LoadGraphics(void) {
-    D_80137714 = D_80137718 = (uintptr_t)ASSET_DEST5;
+    D_80137714 = (Gfx**)(D_80137718 = (uintptr_t)ASSET_DEST5);
     D_800CBF50 = 0;
     DMA_ReadSync(
         (void*)((uintptr_t)rle_0047_3FAB30_011B1BF0 + (uintptr_t)Segment_01_ROM_START - (uintptr_t)Segment_01_DATA_START),
@@ -1804,7 +1805,7 @@ void WorldMap_LoadGraphics(void) {
     );
     
     D_80137718 = Trouble_RLE_Type1(RLE_SCRATCH_LOW, ASSET_DEST5) + (uintptr_t)ASSET_DEST5;
-    D_801376D4 = (uintptr_t)ASSET_DEST5_TABLE;
+    D_801376D4 = (u16**)ASSET_DEST5_TABLE;
 }
 
 void WorldMap_Reset(void) {

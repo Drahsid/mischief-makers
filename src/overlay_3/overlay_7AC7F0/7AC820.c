@@ -19,13 +19,6 @@ typedef struct {
     /* 0x04 */ s32 unk_04;
 } UnkStruct_7AC820__func_801B2CAC_7AEBCC; /* sizeof = 0x08 */
 
-extern u16 D_800D9AF4[];
-extern u16 D_800D9B04[];
-extern u16 D_800D9B14[];
-extern u16 D_800D9B24[];
-extern u16 D_800D9B34[];
-extern u16 D_800D9B44[];
-extern u16 D_800D9B54[];
 extern u16 D_800D9B64[];
 
 extern s16 D_800E1700[];
@@ -399,10 +392,10 @@ void func_801B0900_7AC820(u16 actor_index) {
                 gActors[new_actor_index].posZ.whole = gActors[actor_index].posZ.whole;
                 gActors[new_actor_index].var_0D8 = gActors[actor_index].var_110;
                 if (gActors[actor_index].var_0D8 == 1) {
-                    gActors[new_actor_index].palette_18C = D_800D9B04;
+                    gActors[new_actor_index].palette_18C = D_800D9AE4[GLYPH_PALETTE_RED];
                 }
                 else {
-                    gActors[new_actor_index].palette_18C = D_800D9AE4;
+                    gActors[new_actor_index].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
                 }
             }
         }
@@ -568,7 +561,7 @@ s32 func_801B10D8_7ACFF8(u16 actor_index, s16 position_x, s16 position_y) {
     gActors[index].actorType = ACTORTYPE_OVL2_FEST_8;
     gActors[index].unk_16C = (s32)D_801B7340_7B3260;
     gActors[index].pfn_190 = ActorUpdate_Type41;
-    gActors[index].palette_18C = D_800D9AE4;
+    gActors[index].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
     return index;
 }
 
@@ -600,7 +593,7 @@ void func_801B1194_7AD0B4(u16 actor_index) {
     gActors[fixed_actor_index].unk_16C = (s32)D_801B7340_7B3260;
     gActors[fixed_actor_index].pfn_190 = ActorUpdate_Type41;
     gActors[fixed_actor_index].var_158 = gFestivalRecords[gFestivalCurrentEvent];
-    gActors[fixed_actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[fixed_actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[fixed_actor_index].posZ.whole = 0x78;
 
     fixed_actor_index = 0x6F;
@@ -610,7 +603,7 @@ void func_801B1194_7AD0B4(u16 actor_index) {
     gActors[fixed_actor_index].flags = ACTOR_FLAG_ACTIVE | ACTOR_FLAG_FREEZE_POS;
     gActors[fixed_actor_index].posX.whole = 0x40;
     gActors[fixed_actor_index].posY.whole = 0x8C;
-    gActors[fixed_actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[fixed_actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[fixed_actor_index].posZ.whole = 0x78;
     gActors[fixed_actor_index].var_150 = 0x11;
     gActors[fixed_actor_index].unk_174 = (s32)D_801B7340_7B3260;
@@ -645,7 +638,7 @@ void func_801B14FC_7AD41C(u16 actor_index) {
     gActors[new_actor_index].posX.whole = 0;
     gActors[new_actor_index].posY.whole = 0;
     gActors[new_actor_index].posZ.whole = 0;
-    gActors[new_actor_index].palette_18C = D_800D9AE4;
+    gActors[new_actor_index].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[new_actor_index].var_150 = 3;
     gActors[new_actor_index].unk_174 = (s32)&D_801B734C_7B326C;
     gActors[new_actor_index].unk_164 = 0x902C;
@@ -751,35 +744,35 @@ void func_801B1850_7AD770(u16 actor_index) {
         frame_index = gActiveFrames & 7;
         switch (frame_index) {
         case 0:
-            gActors[0x6F].palette_18C = D_800D9AE4;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
             return;
         case 1:
-            gActors[0x6F].palette_18C = D_800D9AF4;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_GREEN];
             return;
         case 2:
-            gActors[0x6F].palette_18C = D_800D9B04;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_RED];
             return;
         case 3:
-            gActors[0x6F].palette_18C = D_800D9AE4;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
             return;
         case 4:
-            gActors[0x6F].palette_18C = D_800D9B14;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_BLUE];
             return;
         case 5:
-            gActors[0x6F].palette_18C = D_800D9B24;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_ORANGE];
             return;
         case 6:
-            gActors[0x6F].palette_18C = D_800D9B34;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_MAGENTA];
             return;
         case 7:
-            gActors[0x6F].palette_18C = D_800D9B44;
+            gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_CYAN];
             break;
         }
     }
 }
 
 void func_801B195C_7AD87C(u16 actor_index) {
-    gActors[0x6F].palette_18C = D_800D9AE4;
+    gActors[0x6F].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
 }
 
 void func_801B1974_7AD894(u16 actor_index) {
@@ -799,7 +792,7 @@ void func_801B1974_7AD894(u16 actor_index) {
         competitor_actor_index = 0x6C;
         break;
     }
-    gActors[competitor_actor_index].palette_18C = D_800D9AE4;
+    gActors[competitor_actor_index].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
 }
 
 void func_801B1A18_7AD938(u16 actor_index) {
@@ -821,7 +814,7 @@ void func_801B1A18_7AD938(u16 actor_index) {
     }
 
     if (gActiveFrames & 0x10) {
-        gActors[competitor_actor_index].palette_18C = D_800D9B54;
+        gActors[competitor_actor_index].palette_18C = D_800D9AE4[GLYPH_PALETTE_GRAY];
     }
     else {
         gActors[competitor_actor_index].palette_18C = NULL;
@@ -1260,7 +1253,7 @@ void func_801B2720_7AE640(u16 actor_index) {
         func_801B1850_7AD770(actor_index);
         if (--gActors[actor_index].var_150 < 0) {
             gActors[actor_index].unk_164 = 0;
-            gActors[0x6E].palette_18C = D_800D9AE4;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
             gActors[actor_index].state = 3;
             func_801B0F8C_7ACEAC(actor_index, 0);
             func_801B195C_7AD87C(actor_index);
@@ -1585,7 +1578,7 @@ void func_801B3874_7AF794(u16 actor_index) {
                 gActors[new_actor_index].palette_18C = D_800D9B64;
             }
             else {
-                gActors[new_actor_index].palette_18C = D_800D9AE4;
+                gActors[new_actor_index].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
             }
         }
     }
@@ -1635,7 +1628,7 @@ void func_801B3B84_7AFAA4(u16 actor_index) {
         gActors[new_actor_index].graphicFlags = ACTOR_GFLAG_PALETTE;
         gActors[new_actor_index].flags = ACTOR_FLAG_ACTIVE;
         gActors[new_actor_index].graphicIndex = ALPHA_GLYPH(0);
-        gActors[new_actor_index].unk_18C = (s32)D_800D9AE4;
+        gActors[new_actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
         gActors[new_actor_index].posX.whole = (position_x - gScreenPosCurrentX.whole) + 0x20C;
         gActors[new_actor_index].posY.whole = 0x150 - gScreenPosCurrentY.whole;
         gActors[new_actor_index].posZ.whole = 0;
@@ -1652,7 +1645,7 @@ void func_801B3B84_7AFAA4(u16 actor_index) {
         gActors[new_actor_index].graphicFlags = ACTOR_GFLAG_PALETTE;
         gActors[new_actor_index].flags = ACTOR_FLAG_ACTIVE;
         gActors[new_actor_index].graphicIndex = ALPHA_GLYPH(0);
-        gActors[new_actor_index].unk_18C = (s32)D_800D9AE4;
+        gActors[new_actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
         gActors[new_actor_index].posX.whole = (position_x - gScreenPosCurrentX.whole) + 0x28C;
         gActors[new_actor_index].posY.whole = 0x150 - gScreenPosCurrentY.whole;
         gActors[new_actor_index].posZ.whole = 0;

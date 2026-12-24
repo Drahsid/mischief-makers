@@ -2076,7 +2076,7 @@ void func_801946DC_6AD0CC(u16 actor_index) {
     gActors[free_actor].scaleY = 0.5f;
     gActors[free_actor].rotateZ = gActiveFrames * 15;
     gActors[free_actor].colorA = 0xE0;
-    gActors[free_actor].palette_18C = D_800D90A4;
+    gActors[free_actor].palette_18C = D_800D8E64[RING_PALETTE_YELLOW];
     gActors[free_actor].posX.raw = gActors[0x50].posX.raw;
     gActors[free_actor].posY.raw = gActors[0x50].posY.raw;
     gActors[free_actor].posZ.raw = gActors[0x50].posZ.raw;
@@ -4019,7 +4019,7 @@ void func_8019AB1C_6B350C(u16 arg0) {
     gActors[0x8A].posX.whole = 0;
     gActors[0x8A].posY.whole = 0;
     gActors[0x8A].posZ.whole = 512;
-    gActors[0x8A].palette_18C = D_800D8588;
+    gActors[0x8A].palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     gActors[0x8A].scaleX = 20.0f;
     gActors[0x8A].scaleY = 20.0f;
 }

@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "actor.h"
 #include "5D120.h"
@@ -15,7 +16,7 @@ extern u16 D_800E8A48[];
 extern u16 D_800E8C40[];
 extern u16 D_800E8EAC[];
 
-u16 D_80195E50_6F7B20[16];
+u16 D_80195E50_6F7B20[16] ALIGNED(8);
 u16 D_80195E70_6F7B40[32];
 u16 D_80195EB0_6F7B80[32];
 

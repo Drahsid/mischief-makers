@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 #include "common.h"
 #include "actor.h"
 #include "28EF0.h"
@@ -248,7 +249,7 @@ u16 D_801ABFC4_784924[] = {
     0x0000,
 };
 
-u16 D_801ABFDC_78493C[] = {
+u16 D_801ABFDC_78493C[128] ALIGNED(8) = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -267,7 +268,7 @@ u16 D_801ABFDC_78493C[] = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-u16 D_801AC0DC_784A3C[] = {
+u16 D_801AC0DC_784A3C[256] ALIGNED(8) = {
     0x0000, 0x0843, 0x1085, 0x2109, 0x6B5B, 0x4211, 0x5295, 0x4A53,
     0x294B, 0x18C7, 0x7BDF, 0xFFFF, 0xEF7B, 0xBDEF, 0x39CF, 0x318D,
     0x9CE7, 0x94A5, 0xB5AD, 0x8C63, 0xFFFF, 0xD6B5, 0xA529, 0x8421,
@@ -302,7 +303,7 @@ u16 D_801AC0DC_784A3C[] = {
     0x0000, 0x6B5B, 0x7BDF, 0x9CE7, 0xB5AD, 0x4211, 0x8421, 0x0000,
 };
 
-u16 D_801AC2DC_784C3C[] = {
+u16 D_801AC2DC_784C3C[256] ALIGNED(8) = {
     0x0000, 0x0801, 0x1001, 0x2001, 0x6801, 0x4001, 0x5001, 0x4801,
     0x2801, 0x1801, 0x7801, 0xF801, 0xE801, 0xB801, 0x3801, 0x3001,
     0x9801, 0x9001, 0xB001, 0x8801, 0xF843, 0xD001, 0xA001, 0x8001,
@@ -337,7 +338,7 @@ u16 D_801AC2DC_784C3C[] = {
     0x0000, 0x6BDF, 0x7CA5, 0x9DAD, 0xB631, 0x4295, 0x8529, 0x0000,
 };
 
-u16 D_801AC4DC_784E3C[] = {
+u16 D_801AC4DC_784E3C[256] ALIGNED(8) = {
     0x0000, 0x0003, 0x0005, 0x0009, 0x001B, 0x0011, 0x0015, 0x0013,
     0x000B, 0x0007, 0x001F, 0x003F, 0x003B, 0x002F, 0x000F, 0x000D,
     0x0027, 0x0025, 0x002D, 0x0023, 0x087F, 0x0035, 0x0029, 0x0021,
@@ -617,14 +618,14 @@ void func_801A6D0C_77F66C(u16 actor_index) {
     var_a1 = func_800456DC();
     for (index = 0; D_801ABF34_784894[index + 0] != 0; index += 2) {
         color = Palette_AdjustRgb5551(D_801ABF34_784894[index + 1], var_a1, var_a1, var_a1);
-        ((u16*)0x8036CBE0)[D_801ABF34_784894[index + 0]] = color;
+        PALETTE_8036CBE0[D_801ABF34_784894[index + 0]] = color;
         D_801ABFDC_78493C[D_801ABF34_784894[index + 0]] = color;
     }
 
     var_a1 = -(func_800456DC() * 2);
     for (index = 0; D_801ABFC4_784924[index + 0] != 0; index += 2) {
         color = Palette_AdjustRgb5551(D_801ABFC4_784924[index + 1], var_a1, var_a1, var_a1);
-        ((u16*)0x8036CBE0)[D_801ABFC4_784924[index + 0]] = color;
+        PALETTE_8036CBE0[D_801ABFC4_784924[index + 0]] = color;
         D_801ABFDC_78493C[D_801ABFC4_784924[index + 0]] = color;
     }
 }
@@ -744,7 +745,7 @@ void func_801A7538_77FE98(u16 actor_index) {
             gActors[new_actor_index].unk_11C = -0.02f;
             gActors[new_actor_index].colorA = 0x80;
             gActors[new_actor_index].var_154 = -0x11;
-            gActors[new_actor_index].palette_18C = D_800D84E8;
+            gActors[new_actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
             gActors[new_actor_index].unk_13C_f32 = FIXED_UNIT(4);
         }
     }
@@ -871,7 +872,7 @@ void func_801A7948_7802A8(u16 actor_index) {
                     SpawnParticle_RingWaveBlue(0.5f, gActors[actor_index].posX.whole, gActors[actor_index].posY.whole, 0);
                     gActors[actor_index].damage = 0x100;
                     Sound_PlaySfx(SFX_BLING);
-                    gActors[actor_index].palette_18C = D_800D84E8;
+                    gActors[actor_index].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
                 }
             }
 
@@ -1071,7 +1072,7 @@ void func_801A866C_780FCC(u16 actor_index) {
     gActors[0x8F].state = 1;
     gActors[0x8F].graphicFlags = ACTOR_GFLAG_UNK11 | ACTOR_GFLAG_PALETTE | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_UNK4 | ACTOR_GFLAG_SCALE;
     gActors[0x8F].flags = ACTOR_FLAG_FREEZE_POS | ACTOR_FLAG_ENABLED;
-    gActors[0x8F].palette_18C = D_800D8588;
+    gActors[0x8F].palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     gActors[0x8F].colorA = 0xFF;
     gActors[0x8F].var_150 = 0;
     gActors[0x8F].var_154 = actor_index;
@@ -1083,7 +1084,7 @@ void func_801A86D4_781034(u16 actor_index) {
     gActors[0x8F].state = 2;
     gActors[0x8F].graphicFlags = ACTOR_GFLAG_UNK11 | ACTOR_GFLAG_PALETTE | ACTOR_GFLAG_UNK8 | ACTOR_GFLAG_UNK4 | ACTOR_GFLAG_SCALE;
     gActors[0x8F].flags = ACTOR_FLAG_FREEZE_POS | ACTOR_FLAG_ENABLED;
-    gActors[0x8F].palette_18C = D_800D8588;
+    gActors[0x8F].palette_18C = &D_800D84E8[EFFECT_PALETTE_WHITE];
     gActors[0x8F].colorA = 0;
     gActors[0x8F].var_150 = 0;
     gActors[0x8F].var_154 = actor_index;

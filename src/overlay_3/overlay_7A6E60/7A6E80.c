@@ -7,12 +7,6 @@ typedef struct Overlay_7A6E60_Graphic_Index_Table {
 } Overlay_7A6E60_Graphic_Index_Table; /* sizeof = 0x08 */
 
 extern u16* D_800D1968[];
-extern u8 D_800D9AF4[];
-extern u8 D_800D9B04[];
-extern u8 D_800D9B14[];
-extern u8 D_800D9B24[];
-extern u8 D_800D9B34[];
-extern u8 D_800D9B44[];
 extern s16 D_800E1750[];
 extern s16 D_800E176C[];
 extern s16 D_800E17A4[];
@@ -620,7 +614,7 @@ void func_801B11E0_7A7760(u16 actor_index) {
     gActors[index].actorType = ACTORTYPE_OVL2_FEST_8;
     gActors[index].unk_16C = (s32)D_801B501C_7AB59C;
     gActors[index].pfn_190 = ActorUpdate_Type40;
-    gActors[index].unk_18C = (s32)D_800D9AE4;
+    gActors[index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[index].posZ.whole = 2;
 
     func_801B10A8_7A7628(actor_index);
@@ -634,7 +628,7 @@ void func_801B11E0_7A7760(u16 actor_index) {
     gActors[index].posX.whole = -6;
     gActors[index].posY.whole = 84;
     gActors[index].posZ.whole = 2;
-    gActors[index].unk_18C = (s32)D_800D9AE4;
+    gActors[index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[index].var_150 = 0x27;
     gActors[index].unk_164 |= 0x8001;
 }
@@ -647,7 +641,7 @@ s32 func_801B12F0_7A7870(u16 unused_actor_index) {
     gActors[actor_index].actorType = ACTORTYPE_OVL2_FEST_8;
     gActors[actor_index].unk_16C = (s32)D_801B501C_7AB59C;
     gActors[actor_index].pfn_190 = ActorUpdate_Type40;
-    gActors[actor_index].unk_18C = (intptr_t)D_800D9AE4;
+    gActors[actor_index].unk_18C = (intptr_t)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[actor_index].posZ.whole = 2;
 
     actor_index = 0x6C;
@@ -659,7 +653,7 @@ s32 func_801B12F0_7A7870(u16 unused_actor_index) {
     gActors[actor_index].posX.whole = -13;
     gActors[actor_index].posY.whole = 68;
     gActors[actor_index].posZ.whole = 2;
-    gActors[actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[actor_index].var_150 = 0x28;
     gActors[actor_index].unk_164 |= 0x401;
 }
@@ -694,7 +688,7 @@ void func_801B14A4_7A7A24(u16 unused_actor_index) {
     gActors[actor_index].posY.whole = -72;
     gActors[actor_index].posZ.whole = 512;
     gActors[actor_index].unk_188 = 0;
-    gActors[actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
     gActors[actor_index].var_150 = 0x18;
     gActors[actor_index].unk_164 |= 0x8001;
 
@@ -703,7 +697,7 @@ void func_801B14A4_7A7A24(u16 unused_actor_index) {
     gActors[actor_index].graphicFlags = ACTOR_GFLAG_UNK11;
     gActors[actor_index].posZ.whole = 512;
     gActors[actor_index].unk_188 = 0;
-    gActors[actor_index].unk_18C = (s32)D_800D9AE4;
+    gActors[actor_index].unk_18C = (s32)D_800D9AE4[GLYPH_PALETTE_WHITE];
 }
 
 void func_801B159C_7A7B1C(u16 actor_index) {
@@ -1106,41 +1100,41 @@ void func_801B2738_7A8CB8(u16 actor_index) {
 
     switch (frame) {
         case 0:
-            gActors[0x6E].unk_18C = (s32)D_800D9AE4;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
             break;
 
         case 1:
-            gActors[0x6E].unk_18C = (s32)D_800D9AF4;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_GREEN];
             break;
 
         case 2:
-            gActors[0x6E].unk_18C = (s32)D_800D9B04;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_RED];
             break;
 
         case 3:
-            gActors[0x6E].unk_18C = (s32)D_800D9AE4;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
             break;
 
         case 4:
-            gActors[0x6E].unk_18C = (s32)D_800D9B14;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_BLUE];
             break;
 
         case 5:
-            gActors[0x6E].unk_18C = (s32)D_800D9B24;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_ORANGE];
             break;
 
         case 6:
-            gActors[0x6E].unk_18C = (s32)D_800D9B34;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_MAGENTA];
             break;
 
         case 7:
-            gActors[0x6E].unk_18C = (s32)D_800D9B44;
+            gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_CYAN];
             break;
     }
 }
 
 void func_801B2854_7A8DD4(u16 actor_index) {
-    gActors[0x6E].unk_18C = (s32)D_800D9AE4;
+    gActors[0x6E].palette_18C = D_800D9AE4[GLYPH_PALETTE_WHITE];
 }
 
 s32 func_801B286C_7A8DEC(u16 actor_index) {

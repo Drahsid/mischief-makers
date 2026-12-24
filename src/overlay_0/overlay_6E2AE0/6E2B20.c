@@ -1,3 +1,4 @@
+#include <PRinternal/macros.h>
 // BUG: incorrect prototype!
 #define Palette_AdjustRgb5551Array_ARGS
 #define Sound_PlaySfxAtActorPanning_RET s32 // DEFAULT_INT ?
@@ -12,10 +13,10 @@
 
 extern s8* D_800D410C[];
 
-u16 D_8019DB30_6EE550[0x100];
-u16 D_8019DD30_6EE750[0x100];
-u16 D_8019DF30_6EE950[0x100];
-u16 D_8019E130_6EEB50[0x100];
+u16 D_8019DB30_6EE550[0x100] ALIGNED(8);
+u16 D_8019DD30_6EE750[0x100] ALIGNED(8);
+u16 D_8019DF30_6EE950[0x100] ALIGNED(8);
+u16 D_8019E130_6EEB50[0x100] ALIGNED(8);
 
 s16 D_8019D190_6EDBB0[] = {
 //  graphic timer

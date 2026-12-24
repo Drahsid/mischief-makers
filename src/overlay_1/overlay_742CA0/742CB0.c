@@ -7,8 +7,6 @@
 #include "28EF0.h"
 #include "80D90.h"
 
-extern u16 D_800D85A8[];
-
 s16 D_801A20E0_749C90;
 s16 D_801A20E2_749C92;
 s32 D_801A20E4_749C94;
@@ -447,7 +445,7 @@ void func_8019B100_742CB0(u16 arg0) {
     gActors[0x30].posY.whole = 0;
     gActors[0x30].posZ.whole = -16;
     gActors[0x30].unk_188 = 0;
-    gActors[0x30].palette_18C = D_800D85A8;
+    gActors[0x30].palette_18C = &D_800D84E8[EFFECT_PALETTE_BLACK];
     gActors[0x30].colorA = 0x80;
     gActors[0x30].scaleX = 19.0f;
     gActors[0x30].scaleY = 13.0f;
@@ -841,7 +839,7 @@ void func_8019C6DC_74428C(u16 actor_index) {
         if (temp_v0) {
             gActors[temp_v0].graphicFlags = ACTOR_GFLAG_SCALE | ACTOR_GFLAG_ROTZ | ACTOR_GFLAG_PALETTE;
             gActors[temp_v0].flags = (gActors[temp_t0].flags & ACTOR_FLAG_FLIPPED) + ACTOR_FLAG_ENABLED;
-            gActors[temp_v0].palette_18C = D_800D84E8;
+            gActors[temp_v0].palette_18C = &D_800D84E8[EFFECT_PALETTE_ORANGE];
             gActors[temp_v0].colorA = 0xC8;
             gActors[temp_v0].scaleX = 1.0f;
             gActors[temp_v0].scaleY = 1.0f;

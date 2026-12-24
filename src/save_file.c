@@ -1059,7 +1059,7 @@ void FileSelect_Init(u16 actor_index) {
     }
     Text_InitActorGraphic(actor_index + 0xAA, 0x1A8, 0xFF80, 0xFFAE, 0);
     gActors[actor_index + 0xAA].graphicFlags |= ACTOR_GFLAG_PALETTE | ACTOR_GFLAG_SCALE;
-    gActors[actor_index + 0xAA].palette_18C = D_800D8548;
+    gActors[actor_index + 0xAA].palette_18C = &D_800D84E8[EFFECT_PALETTE_RED];
     gActors[actor_index + 0xAA].scaleX = gActors[actor_index + 0xAA].scaleY = 0.6f;
     Text_PrintStringRGB(actor_index + 0x99, gErase, 0xFF96, 0xFFAE, 0, 0, 0, 0);
 }
