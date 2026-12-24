@@ -218,6 +218,8 @@
 #define ALPHA_PERIOD            0x00BE // .
 #define ALPHA_PLUS              0x00BF // +
 #define ALPHA_DASH              0x00C0 // "-" (EN) "ー" (JP)
+#define ALPHA_TIMES             0x00C1 // ×
+#define ALPHA_DIVIDE            0x00C2 // ÷
 #define ALPHA_EQUALS            0x00C3 // =
 #define ALPHA_HEART             0x00C5 // ♥
 #define ALPHA_NOTE              0x00C6 // ♪
@@ -484,6 +486,9 @@
 #define ALPHA_JP_KANJI_U52C7 0x0167 // 勇
 #define ALPHA_JP_KANJI_U8005 0x0168 // 者
 #define ALPHA_JP_KANJI_U4E0A 0x0183 // 上
+#define ALPHA_JP_KANJI_U795E 0x01C7 // 神
+#define ALPHA_JP_KANJI_U53EC 0x01D2 // 召
+#define ALPHA_JP_KANJI_U559A 0x01D3 // 喚
 #define ALPHA_JP_KANJI_U4FFA 0x01F6 // 俺
 #define ALPHA_JP_KANJI_U9802 0x0251 // 頂
 #define ALPHA_JP_KANJI_U56DE 0x0269 // 回

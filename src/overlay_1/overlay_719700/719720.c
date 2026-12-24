@@ -15,21 +15,632 @@
 // "overlay 1" code for stage "Merco!!"
 
 extern u16 D_800D82E8[];
-extern s8 D_801A3820_721E40[];
-extern s16 D_801A382C_721E4C[];
-extern s32 D_801A38C0_721EE0[];
-extern s16* D_801A3AEC_72210C[]; // graphic lists for Merco
-extern ActorFunc D_801A3B90_7221B0[];
-extern s16 D_801A3BD8_7221F8[];
-extern s16 D_801A3EA8_7224C8[];
-extern s16 D_801A3F2C_72254C[];
-extern s16 D_801A41FC_72281C[];
-extern s32 D_801A4280_7228A0[];
-extern f32 D_801A42B0_7228D0;
-extern f64 D_801A42B8_7228D8;
 
 u16 D_801A4410_722A30[256];
 u8 D_801A4610_722C30[16];
+
+s8 D_801A3820_721E40[] = {
+//  BX0  BX1 BY0 BY1
+    -16, 16, 16, -40,
+    -24, 24, 12, -16,
+    -16, 16, 4,  -24,
+};
+
+s16 D_801A382C_721E4C[] = {
+//  graphic                 timer
+    GINDEX_1822,            4,
+    GRAPHIC_FRAME(1822, 1), 4,
+    GINDEX_1826,            4,
+    GRAPHIC_FRAME(1822, 3), 4,
+    GRAPHIC_FRAME(1822, 4), 4,
+    0,                      0,
+};
+
+s16 D_801A3844_721E64[] = {
+//  graphic      timer
+    GINDEX_6400, 8,
+    0x6401,      8,
+    0x6402,      8,
+    0x6401,      8,
+    -4,          0,
+};
+
+s16 D_801A3858_721E78[] = {
+//  graphic      timer
+    GINDEX_6000, 2,
+    0x6001,      2,
+    0x6002,      4,
+    0x6003,      4,
+    0x6004,      1,
+    0x6005,      1,
+    0,           0,
+};
+
+s16 D_801A3874_721E94[] = {
+//  graphic      timer
+    0x6005,      3,
+    0x6004,      3,
+    0x6003,      3,
+    0x6002,      3,
+    0x6001,      3,
+    GINDEX_6000, 3,
+    0,           0,
+};
+
+s16 D_801A3890_721EB0[] = {
+//  graphic      timer
+    GINDEX_6006, 1,
+    0,           0,
+};
+
+s16 D_801A3898_721EB8[] = {
+//  graphic      timer
+    GINDEX_6009, 4,
+    GINDEX_6006, 4,
+    0x6007,      4,
+    0x6008,      4,
+    0,           0,
+};
+
+s16 D_801A38AC_721ECC[] = {
+//  graphic      timer
+    0x6007,      4,
+    GINDEX_6006, 4,
+    GINDEX_6009, 4,
+    GINDEX_600A, 4,
+    0,           0,
+};
+
+s32 D_801A38C0_721EE0[] = {
+    FIXED_UNIT(1.25), FIXED_UNIT(1.5), FIXED_UNIT(0.5), FIXED_UNIT(1), FIXED_UNIT(1.25), FIXED_UNIT(1.5), FIXED_UNIT(0.5), FIXED_UNIT(1),
+};
+
+s16 D_801A38E0_721F00[] = {
+//  graphic timer
+    0x6403, 3,
+    0x6404, 2,
+    0x6404, 4,
+    0x6403, 3,
+    0,      0,
+};
+
+s16 D_801A38F4_721F14[] = {
+//  graphic timer
+    0x600B, 8,
+    0x600C, 6,
+    0x600D, 6,
+    0,      0,
+};
+
+s16 D_801A3904_721F24[] = {
+//  graphic timer
+    0x600E, 8,
+    0x600F, 8,
+    0,      0,
+};
+
+s16 D_801A3910_721F30[] = {
+//  graphic      timer
+    0x6010,      6,
+    0x6011,      32,
+    GINDEX_6012, 12,
+    GINDEX_6013, 1,
+    0,           0,
+};
+
+s16 D_801A3924_721F44[] = {
+//  graphic      timer
+    GINDEX_6014, 12,
+    0,           0,
+};
+
+s16 D_801A392C_721F4C[] = {
+//  graphic      timer
+    GINDEX_6015, 2,
+    GINDEX_6016, 2,
+    GINDEX_6017, 0,
+    0,           0,
+};
+
+s16 D_801A393C_721F5C[] = {
+//  graphic      timer
+    GINDEX_6016, 5,
+    GINDEX_6015, 5,
+    0,           0,
+};
+
+s16 D_801A3948_721F68[] = {
+//  graphic timer
+    0x6018, 2,
+    0x6018, 2,
+    0x6019, 0,
+    0,      0,
+};
+
+s16 D_801A3958_721F78[] = {
+//  graphic timer
+    0x6018, 5,
+    0x6018, 5,
+    0,      0,
+};
+
+s16 D_801A3964_721F84[] = {
+//  graphic timer
+    0x601A, 2,
+    0x601A, 2,
+    0x601B, 0,
+    0,      0,
+};
+
+s16 D_801A3974_721F94[] = {
+//  graphic timer
+    0x601A, 5,
+    0x601A, 5,
+    0,      0,
+};
+
+s16 D_801A3980_721FA0[] = {
+//  graphic      timer
+    GINDEX_601C, 8,
+    GINDEX_601D, 32,
+    GINDEX_601E, 1,
+    0,           0,
+};
+
+s16 D_801A3990_721FB0[] = {
+//  graphic      timer
+    GINDEX_601F, 6,
+    0,           0,
+};
+
+s16 D_801A3998_721FB8[] = {
+//  graphic      timer
+    0x6020,      4,
+    0x6021,      4,
+    GINDEX_6022, 1,
+    0,           0,
+};
+
+s16 D_801A39A8_721FC8[] = {
+//  graphic timer
+    0x6021, 8,
+    0x6020, 8,
+    0,      0,
+};
+
+s16 D_801A39B4_721FD4[] = {
+//  graphic      timer
+    GINDEX_6023, 4,
+    GINDEX_6024, 4,
+    GINDEX_6025, 1,
+    0,           0,
+};
+
+s16 D_801A39C4_721FE4[] = {
+//  graphic      timer
+    GINDEX_6024, 8,
+    GINDEX_6023, 8,
+    0,           0,
+};
+
+s16 D_801A39D0_721FF0[] = {
+//  graphic      timer
+    GINDEX_6026, 4,
+    GINDEX_6027, 4,
+    GINDEX_6028, 1,
+    0,           0,
+};
+
+s16 D_801A39E0_722000[] = {
+//  graphic      timer
+    GINDEX_6027, 8,
+    GINDEX_6026, 8,
+    0,           0,
+};
+
+s16 D_801A39EC_72200C[] = {
+//  graphic      timer
+    GINDEX_6029, 3,
+    0x602A,      2,
+    0x602A,      4,
+    GINDEX_6029, 3,
+    0,           0,
+};
+
+s16 D_801A3A00_722020[] = {
+//  graphic timer
+    0x602B, 4,
+    0x602C, 4,
+    0x602D, 8,
+    0x602E, 1,
+    0,      0,
+};
+
+s16 D_801A3A14_722034[] = {
+//  graphic timer
+    0x602C, 16,
+    0x602B, 8,
+    0,      0,
+};
+
+s16 D_801A3A20_722040[] = {
+//  graphic timer
+    0x602B, 6,
+    0x602C, 1,
+    0,      0,
+};
+
+s16 D_801A3A2C_72204C[] = {
+//  graphic      timer
+    GINDEX_602F, 4,
+    GINDEX_6030, 4,
+    GINDEX_6031, 8,
+    GINDEX_6032, 1,
+    0,           0,
+};
+
+s16 D_801A3A40_722060[] = {
+//  graphic      timer
+    GINDEX_6030, 16,
+    GINDEX_602F, 8,
+    0,           0,
+};
+
+s16 D_801A3A4C_72206C[] = {
+//  graphic      timer
+    GINDEX_602F, 6,
+    GINDEX_6030, 1,
+    0,           0,
+};
+
+s16 D_801A3A58_722078[] = {
+//  graphic timer
+    0x6405, 8,
+    0x6406, 8,
+    0x6407, 8,
+    0x6408, 8,
+    0x6409, 8,
+    0x640A, 8,
+    0x640B, 8,
+    0x640C, 8,
+    -8,     0,
+};
+
+s16 D_801A3A7C_72209C[] = {
+//  graphic      timer
+    GINDEX_6033, 8,
+    0x6034,      6,
+    0x6035,      6,
+    0,           0,
+};
+
+s16 D_801A3A8C_7220AC[] = {
+//  graphic timer
+    0x6036, 2,
+    0x6037, 2,
+    0x6038, 2,
+    0x6039, 2,
+    0x603A, 2,
+    0x603B, 2,
+    0x603C, 2,
+    0,      0,
+};
+
+s16 D_801A3AAC_7220CC[] = {
+//  graphic      timer
+    GINDEX_603D, 1,
+    0,           0,
+};
+
+s16 D_801A3AB4_7220D4[] = {
+//  graphic      timer
+    GINDEX_603E, 6,
+    GINDEX_603F, 6,
+    GINDEX_6040, 6,
+    0,           0,
+};
+
+s16 D_801A3AC4_7220E4[] = {
+//  graphic timer
+    0x6041, 4,
+    0,      0,
+};
+
+s16 D_801A3ACC_7220EC[] = {
+//  graphic timer
+    0x6042, 4,
+    0x6043, 4,
+    0x6044, 4,
+    0,      0,
+};
+
+s16 D_801A3ADC_7220FC[] = {
+//  graphic      timer
+    GINDEX_6045, 4,
+    GINDEX_6046, 4,
+    GINDEX_6047, 4,
+    0,           0,
+};
+
+s16* D_801A3AEC_72210C[] = {
+    NULL,
+    D_801A3844_721E64,
+    D_801A3858_721E78,
+    D_801A3874_721E94,
+    D_801A3890_721EB0,
+    D_801A3898_721EB8,
+    D_801A38AC_721ECC,
+    D_801A38E0_721F00,
+    D_801A38F4_721F14,
+    D_801A3904_721F24,
+    D_801A3910_721F30,
+    D_801A3924_721F44,
+    D_801A392C_721F4C,
+    D_801A393C_721F5C,
+    D_801A3964_721F84,
+    D_801A3974_721F94,
+    D_801A3948_721F68,
+    D_801A3958_721F78,
+    D_801A3980_721FA0,
+    D_801A3990_721FB0,
+    D_801A39D0_721FF0,
+    D_801A39E0_722000,
+    D_801A3998_721FB8,
+    D_801A39A8_721FC8,
+    D_801A39B4_721FD4,
+    D_801A39C4_721FE4,
+    D_801A39EC_72200C,
+    D_801A3A00_722020,
+    D_801A3A14_722034,
+    D_801A3A20_722040,
+    D_801A3A2C_72204C,
+    D_801A3A40_722060,
+    D_801A3A4C_72206C,
+    D_801A3A58_722078,
+    D_801A3A7C_72209C,
+    D_801A3A8C_7220AC,
+    D_801A3AAC_7220CC,
+    D_801A3AB4_7220D4,
+    D_801A3AC4_7220E4,
+    D_801A3ACC_7220EC,
+    D_801A3ADC_7220FC,
+};
+
+void func_8019BD70_71A390(s32 arg0);
+void func_8019BDE8_71A408(u16 actor_index);
+void func_8019C11C_71A73C(u16 actor_index);
+void func_8019C340_71A960(u16 actor_index);
+void func_8019C5A8_71ABC8(u16 actor_index);
+void func_8019C8B8_71AED8(u16 actor_index);
+void func_8019C9E0_71B000(u16 actor_index);
+void func_8019CC14_71B234(u16 actor_index);
+void func_8019D1FC_71B81C(u16 actor_index);
+void func_8019D6E4_71BD04(u16 actor_index);
+void func_8019DB38_71C158(u16 actor_index);
+void func_8019DE94_71C4B4(u16 actor_index);
+void func_8019E78C_71CDAC(u16 actor_index);
+void func_8019E85C_71CE7C(u16 actor_index);
+void func_8019E988_71CFA8(u16 actor_index);
+void func_8019EE78_71D498(u16 actor_index);
+void func_8019F08C_71D6AC(u16 actor_index);
+void func_8019F3DC_71D9FC(u16 actor_index);
+
+ActorFunc D_801A3B90_7221B0[] = {
+    (ActorFunc)func_8019BD70_71A390,
+    func_8019BDE8_71A408,
+    func_8019C11C_71A73C,
+    func_8019C340_71A960,
+    func_8019C5A8_71ABC8,
+    func_8019C8B8_71AED8,
+    func_8019C9E0_71B000,
+    func_8019CC14_71B234,
+    func_8019D1FC_71B81C,
+    func_8019D6E4_71BD04,
+    func_8019DB38_71C158,
+    func_8019DE94_71C4B4,
+    func_8019E78C_71CDAC,
+    func_8019E85C_71CE7C,
+    func_8019E988_71CFA8,
+    func_8019EE78_71D498,
+    func_8019F08C_71D6AC,
+    func_8019F3DC_71D9FC,
+};
+
+s16 D_801A3BD8_7221F8[] = {
+//  x    y    z   rotation graphic
+    -2,  -16, -1, 0,       GINDEX_181C,
+    -4,  -20, -1, 0,       GINDEX_181C,
+    -4,  -20, -1, 0,       GINDEX_181C,
+    -4,  -20, -1, 0,       GINDEX_181C,
+    -2,  -16, -1, 0,       GINDEX_181C,
+    2,   -8,  -1, -1,      GINDEX_181C,
+    6,   -2,  -1, -2,      GINDEX_181C,
+    6,   -1,  -1, 0,       GINDEX_181C,
+    7,   -2,  -1, 0,       GINDEX_181C,
+    -8,  -10, -1, 0,       GINDEX_181C,
+    -10, -14, -1, 0,       GINDEX_181C,
+    16,  -6,  -1, 40,      GINDEX_181C,
+    21,  -12, -1, 30,      GINDEX_181C,
+    10,  -14, -1, 20,      GINDEX_181C,
+    16,  0,   -1, 20,      GINDEX_181C,
+    16,  -12, -1, 0,       GINDEX_181C,
+    5,   -18, 0,  30,      GINDEX_1820,
+    5,   -16, 0,  120,     GINDEX_1820,
+    -3,  -14, 1,  130,     GINDEX_181E,
+    -8,  -10, 1,  160,     GINDEX_181E,
+    -1,  -16, 1,  150,     GINDEX_1820,
+    23,  -10, -1, 0,       GINDEX_181C,
+    35,  -5,  -1, 0,       GINDEX_181C,
+    46,  -4,  -1, 0,       GINDEX_181C,
+    32,  -2,  -1, 7,       GINDEX_181C,
+    40,  10,  -1, 15,      GINDEX_181C,
+    19,  -9,  -1, -30,     GINDEX_181C,
+    45,  -13, -1, -30,     GINDEX_181C,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    14,  -11, -1, -10,     GINDEX_181C,
+    22,  -6,  -1, -23,     GINDEX_181C,
+    43,  -35, -1, -36,     GINDEX_181C,
+    20,  -3,  -1, -10,     GINDEX_181C,
+    24,  -14, -1, -50,     GINDEX_181C,
+    30,  -43, -1, -50,     GINDEX_181C,
+    14,  -11, -1, -10,     GINDEX_181C,
+    24,  -6,  -1, -23,     GINDEX_181C,
+    48,  -21, -1, -25,     GINDEX_181C,
+    8,   -6,  -1, 10,      GINDEX_181E,
+    19,  -2,  0,  10,      GINDEX_1820,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    24,  -4,  0,  20,      GINDEX_181E,
+    24,  -12, 0,  16,      GINDEX_181E,
+    15,  -9,  -1, 12,      GINDEX_181E,
+    1,   -14, -1, 0,       GINDEX_181C,
+    1,   -14, -1, 0,       GINDEX_181C,
+    1,   -14, -1, 0,       GINDEX_181C,
+    0,   -4,  -1, -10,     GINDEX_181C,
+    0,   3,   -1, -20,     GINDEX_181C,
+    0,   4,   -1, -20,     GINDEX_181C,
+    -1,  6,   -1, -10,     GINDEX_181C,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    -12, -6,  -1, 0,       GINDEX_181C,
+    0,   -4,  -1, -10,     GINDEX_181C,
+    1,   -5,  -1, -2,      GINDEX_181C,
+    2,   -6,  -1, 10,      GINDEX_181C,
+    0,   -4,  -1, -10,     GINDEX_181C,
+    1,   -5,  -1, -2,      GINDEX_181C,
+    2,   -6,  -1, 10,      GINDEX_181C,
+};
+
+s16 D_801A3EA8_7224C8[] = {
+//  x   y    z   rotation graphic
+    0,  -10, -1, 0,       GINDEX_181C,
+    -1, -11, -1, -1,      GINDEX_181C,
+    -1, -12, -1, -2,      GINDEX_181C,
+    4,  -11, -1, 0,       GINDEX_181E,
+    16, -12, 0,  -20,     GINDEX_1820,
+    10, -14, 0,  3,       GINDEX_181E,
+    10, -12, 0,  8,       GINDEX_181E,
+    12, -12, 0,  14,      GINDEX_181E,
+    14, -14, 0,  19,      GINDEX_181E,
+    15, -14, 0,  25,      GINDEX_181E,
+    15, -12, 0,  19,      GINDEX_181E,
+    12, -12, 0,  14,      GINDEX_181E,
+    12, -13, 0,  8,       GINDEX_181E,
+    0,
+};
+
+s16 D_801A3F2C_72254C[] = {
+//  x    y    z   rotation graphic
+    -19, -6,  0,  -60,     GINDEX_180E,
+    -18, -8,  0,  -82,     GINDEX_180E,
+    -18, -7,  0,  -93,     GINDEX_180E,
+    -18, -6,  0,  -99,     GINDEX_180E,
+    -16, -4,  0,  -86,     GINDEX_180E,
+    -14, -2,  0,  -55,     GINDEX_180E,
+    -11, 1,   0,  -24,     GINDEX_180E,
+    -8,  3,   0,  -50,     GINDEX_180E,
+    -5,  5,   0,  -70,     GINDEX_180E,
+    -12, 1,   0,  10,      GINDEX_180E,
+    -13, -2,  0,  30,      GINDEX_180E,
+    -14, -9,  0,  30,      GINDEX_180E,
+    -10, -10, 0,  20,      GINDEX_180E,
+    -18, -10, 0,  -18,     GINDEX_180C,
+    -4,  -12, 0,  -82,     GINDEX_180E,
+    -4,  -15, 0,  -90,     GINDEX_180E,
+    -24, -11, 0,  -45,     GINDEX_180E,
+    -27, -11, 0,  -47,     GINDEX_180E,
+    -29, -4,  0,  -60,     GINDEX_180E,
+    -26, 5,   0,  -76,     GINDEX_180E,
+    -25, 0,   0,  -60,     GINDEX_180E,
+    -19, -1,  0,  -45,     GINDEX_180E,
+    -19, 2,   0,  -47,     GINDEX_180E,
+    -14, 0,   0,  -53,     GINDEX_180E,
+    -24, 2,   0,  -60,     GINDEX_180E,
+    -20, 4,   0,  -70,     GINDEX_1810,
+    -23, 3,   0,  -40,     GINDEX_1810,
+    -12, 1,   0,  -48,     GINDEX_1810,
+    -16, -4,  -1, 45,      GINDEX_1814,
+    -16, -4,  -1, 45,      GINDEX_1816,
+    8,   -4,  0,  -45,     GINDEX_1808,
+    -3,  -8,  0,  -10,     GINDEX_180A,
+    -14, -2,  0,  -45,     GINDEX_180E,
+    -13, -1,  0,  -42,     GINDEX_1810,
+    -8,  -8,  0,  -50,     GINDEX_1810,
+    -14, -2,  0,  -45,     GINDEX_180E,
+    -12, 3,   0,  -40,     GINDEX_1810,
+    0,   -6,  -1, 45,      GINDEX_1812,
+    -14, -2,  0,  -45,     GINDEX_180E,
+    -14, 1,   0,  -40,     GINDEX_1810,
+    -12, -1,  0,  -45,     GINDEX_1810,
+    -14, 3,   0,  -60,     GINDEX_180E,
+    -16, 5,   0,  -45,     GINDEX_1810,
+    2,   -8,  0,  -8,      GINDEX_180A,
+    14,  -8,  0,  0,       GINDEX_1808,
+    12,  -4,  0,  20,      GINDEX_1808,
+    10,  -4,  0,  35,      GINDEX_1808,
+    16,  -8,  0,  -8,      GINDEX_180A,
+    24,  -8,  0,  14,      GINDEX_1808,
+    24,  -4,  0,  35,      GINDEX_1808,
+    20,  0,   0,  45,      GINDEX_1808,
+    -2,  -4,  0,  70,      GINDEX_180C,
+    3,   -5,  0,  56,      GINDEX_180C,
+    -9,  -6,  0,  -10,     GINDEX_180E,
+    3,   -11, 0,  -100,    GINDEX_180E,
+    3,   -11, 0,  -100,    GINDEX_180E,
+    3,   -11, 0,  -100,    GINDEX_180E,
+    6,   -14, 0,  -50,     GINDEX_180C,
+    4,   -16, 0,  -48,     GINDEX_180C,
+    3,   -12, 0,  -27,     GINDEX_180C,
+    2,   -8,  0,  -20,     GINDEX_180C,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    0,   0,   0,  0,       0,
+    1,   -16, 0,  -10,     GINDEX_1810,
+    -24, 0,   0,  -45,     GINDEX_180E,
+    -20, 0,   0,  -40,     GINDEX_180E,
+    -17, -1,  0,  -30,     GINDEX_180E,
+    -16, 2,   0,  -74,     GINDEX_180E,
+    -12, 1,   0,  -55,     GINDEX_180E,
+    -8,  -1,  0,  -45,     GINDEX_180E,
+};
+
+s16 D_801A41FC_72281C[] = {
+//  x    y   z  rotation graphic
+    -20, -4, 0, -31,     GINDEX_180E,
+    -19, -4, 0, -38,     GINDEX_180E,
+    -18, -5, 0, -45,     GINDEX_180E,
+    -21, -1, 0, -30,     GINDEX_1810,
+    -20, -2, 0, -40,     GINDEX_1810,
+    -10, -8, 0, 0,       GINDEX_180E,
+    -10, -5, 0, -1,      GINDEX_180E,
+    -11, -5, 0, -9,      GINDEX_180E,
+    -12, -7, 0, -12,     GINDEX_180E,
+    -13, -7, 0, -15,     GINDEX_180E,
+    -13, -6, 0, -13,     GINDEX_180E,
+    -12, -6, 0, -10,     GINDEX_180E,
+    -12, -7, 0, -2,      GINDEX_180E,
+    0,
+};
+
+s32 D_801A4280_7228A0[] = {
+    0, FIXED_UNIT(4), 2, FIXED_UNIT(3), 4, FIXED_UNIT(2), 6, FIXED_UNIT(-4),
+    8, FIXED_UNIT(-6.5), 0, 0,
+};
+
+f32 D_801A42B0_7228D0 = 1.8f;
+f64 D_801A42B8_7228D8 = 0.01;
 
 void func_8019B100_719720(u16 actor_index, s32 arg1);
 void func_8019F7F4_71DE14(u16 actor_index);

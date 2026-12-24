@@ -144,8 +144,8 @@ u16 D_801B53F4_7AB974[16] = {
     0x21, 0x20, 0x24, 0x22,
     0x23, 0x26, 0x28, 0x1F, 0x1F, 0x1F, 0x1F, 0x32,
 };
-Overlay_7A6E60_Graphic_Index_Table D_801B5414_7AB994 = {
-    { 0x013E, 0x0146, 0x0138, 0x0143 },
+Overlay_7A6E60_Graphic_Index_Table gGoalLetters = {
+    { ALPHA_EN3_UPPER_G, ALPHA_EN3_UPPER_O, ALPHA_EN3_UPPER_A, ALPHA_EN3_UPPER_L },
 };
 
 Festival_Actor_Spawn D_801B541C_7AB99C[14] = {
@@ -804,7 +804,7 @@ void func_801B195C_7A7EDC(u16 actor_index) {
     u16 index;
     u16 new_actor_index;
 
-    graphic_data = D_801B5414_7AB994;
+    graphic_data = gGoalLetters;
 
     for (index = 0; index < 4; index++) {
         new_actor_index = Actor_RangeFindInactive(0x40, 0x50);

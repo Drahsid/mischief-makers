@@ -650,7 +650,7 @@ segments:
       - [0x6A0100, c, overlay_0/overlay_6A00C0/6A0100] # object segment 6A0100->6AAA80 (0xA980)
       - [0x6A7C00, .data, overlay_0/overlay_6A00C0/6A0100]
       - [0x6AA570, .rodata, overlay_0/overlay_6A00C0/6A0100]
-      - { name: overlay_0/overlay_6A00C0/6A0100, type: bss, vram: 0x8019CA80 }
+      - { name: overlay_0/overlay_6A00C0/6A0100, type: .bss, vram: 0x8019CA80 }
 
   - name: overlay_6AAA80_dispatch_table # blackgamma7: PhoenixGamma
     exclusive_ram_id: overlay_6AAA80_dispatch_table
@@ -688,7 +688,7 @@ segments:
       - [0x6BCDD0, c, overlay_0/overlay_6BCD80/6BCDD0] # object segment 6BCDD0->6D1BF0 (0x14E20)
       - [0x6CBC50, .data, overlay_0/overlay_6BCD80/6BCDD0]
       - [0x6D15E0, .rodata, overlay_0/overlay_6BCD80/6BCDD0]
-      - { name: overlay_6BCD80/6BCDD0, type: bss, vram: 0x801A6F20 }
+      - { name: overlay_0/overlay_6BCD80/6BCDD0, type: .bss, vram: 0x801A6F20 }
 
   - name: overlay_6D1BF0_dispatch_table # Clancer Commander mech
     exclusive_ram_id: overlay_6D1BF0_dispatch_table
@@ -872,7 +872,7 @@ segments:
     bss_size: 0x210
     subsegments:
       - [0x719720, c, overlay_1/overlay_719700/719720] # object segment 719720->722A30 (0x9310)
-      - [0x721E40, data, overlay_1/overlay_719700/719720]
+      - [0x721E40, .data, overlay_1/overlay_719700/719720]
       - [0x7228E0, .rodata, overlay_1/overlay_719700/719720]
       - { name: overlay_1/overlay_719700/719720, type: .bss, vram: 0x801A4410 }
 
@@ -924,7 +924,7 @@ segments:
     start: 0x731E60
     subsegments:
       - [0x731E60, c, overlay_1/overlay_731DD0/731E60] # object segment 731E60->73D070 (0xB210)
-      - [0x73B4D0, data, overlay_1/overlay_731DD0/731E60]
+      - [0x73B4D0, .data, overlay_1/overlay_731DD0/731E60]
       - [0x73C940, .rodata, overlay_1/overlay_731DD0/731E60]
 
   - name: overlay_73D070_dispatch_table # blackgamma7: WorminUp
@@ -978,8 +978,7 @@ segments:
     start: 0x749CB0
     subsegments:
       - [0x749CB0, c, overlay_1/overlay_749C90/749CB0] # object segment 749CB0->753860 (0x9BB0)
-      - [0x751950, data, overlay_749C90/749CB0]
-      - [0x7532C0, .data, overlay_1/overlay_749C90/749CB0]
+      - [0x751950, .data, overlay_1/overlay_749C90/749CB0]
       - [0x753420, .rodata, overlay_1/overlay_749C90/749CB0]
 
   - name: overlay_753860_dispatch_table # blackgamma7: Festival
@@ -1016,7 +1015,7 @@ segments:
       - [0x7545A0, c, overlay_1/overlay_754570/7545A0] # object segment 7545A0->75D630 (0x9090)
       - [0x75C6F0, .data, overlay_1/overlay_754570/7545A0]
       - [0x75D290, .rodata, overlay_1/overlay_754570/7545A0]
-      - { name: overlay_1/overlay_754570/7545A0_bss, type: bss, vram: 0x801A4190 }
+      - { name: overlay_1/overlay_754570/7545A0, type: .bss, vram: 0x801A4190 }
 
   - name: overlay_75D630_dispatch_table # blackgamma7: MoleyCow
     exclusive_ram_id: overlay_75D630_dispatch_table

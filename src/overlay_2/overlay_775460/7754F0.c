@@ -1,6 +1,7 @@
 #define Actor_SetHitboxA_RET DEFAULT_INT
 #include "common.h"
 #include "actor.h"
+#include "Alphabet.h"
 #include "28EF0.h"
 #include "74A50.h"
 #include "66250.h"
@@ -40,10 +41,11 @@ extern u16 D_800E8F7C[];
 extern u16 D_800E9034[];
 extern s16 gGuestActorHP;
 
-u16 D_801AFE70_77EA60[] = {
-    0x0051, 0x0074, 0x005C, 0x0052,
-    0x00B2,
-    0x8FFF,
+// "あやしい!!" / "Suspicious!!"
+u16 gStrSuspicious[] = {
+    ALPHA_JP_HIRA_A, ALPHA_JP_HIRA_YA, ALPHA_JP_HIRA_SHI, ALPHA_JP_HIRA_I,
+    ALPHA_2EXCLAMATION,
+    ALPHA_NULL,
     0x000E,
     0x8001,
 };
@@ -1673,7 +1675,7 @@ void func_801AA778_779368(u16 actor_index) {
 
         if ((gActors[actor_index].unk_174 == 0) && (func_80029B00(160, 96, -96))) {
             gActors[actor_index].unk_174++;
-            SpawnTextBubble(actor_index, D_801AFE70_77EA60, 0, 32, 30);
+            SpawnTextBubble(actor_index, gStrSuspicious, 0, 32, 30);
             ACTOR_GFX_INIT(actor_index, D_800E1C00);
         }
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "Alphabet.h"
 #include "actor.h"
 #include "boot.h"
 #include "80D90.h"
@@ -52,115 +53,126 @@ s32 D_8019E578_68A098;
 s32 D_8019E57C_68A09C;
 s16 D_8019E580_68A0A0;
 
-u16 D_8019B090_686BB0[4] = {
-    0x0051, 0x007A,
-    0x00B3, 0x8FFF,
+// "あれ?" / "Huh?"
+u16 gStrMigenHuh[] = {
+    ALPHA_JP_HIRA_A, ALPHA_JP_HIRA_RE, ALPHA_QUESTION,
+    ALPHA_NULL,
 };
 
-u16 D_8019B098_686BB8[4] = {
-    0x0065, 0x0066,
-    0x00B3, 0x8FFF,
+// "なに?" / "What?"
+u16 gStrMigenWhat[] = {
+    ALPHA_JP_HIRA_NA, ALPHA_JP_HIRA_NI, ALPHA_QUESTION,
+    ALPHA_NULL,
 };
 
-u16 D_8019B0A0_686BC0[6] = {
-    0x0065, 0x007E,
-    0x0089, 0x00B3,
-    0x8FFF, 0x0000,
+// "なんだ?" / "What is it?"
+u16 gStrMigenWhatIsIt[] = {
+    ALPHA_JP_HIRA_NA, ALPHA_JP_HIRA_N, ALPHA_JP_HIRA_DA, ALPHA_QUESTION,
+    ALPHA_NULL, 0,
 };
 
-u16 D_8019B0AC_686BCC[14] = {
-    0x0065, 0x0066,
-    0x00AB, 0x005A,
-    0x0069, 0xC004,
-    0x0055, 0x009D,
-    0x0061, 0x009E,
-    0x007E, 0x00B3,
-    0x8FFF, 0x0000,
+// "なに,この おっちゃん?" / "What's with this old guy?"
+u16 gStrMigenOldGuy[] = {
+    ALPHA_JP_HIRA_NA, ALPHA_JP_HIRA_NI, ALPHA_THIN_COMMA, ALPHA_JP_HIRA_KO,
+    ALPHA_JP_HIRA_NO, ALPHA_BOLD_SPACE | 4, ALPHA_JP_HIRA_O, ALPHA_JP_HIRA_SMALL_TSU,
+    ALPHA_JP_HIRA_CHI, ALPHA_JP_HIRA_SMALL_YA, ALPHA_JP_HIRA_N, ALPHA_QUESTION,
+    ALPHA_NULL, 0,
 };
 
-u16 D_8019B0C8_686BE8[8] = {
-    0x0054, 0x005B,
-    0x008C, 0xC004,
-    0x00FE, 0x00D9,
-    0x8FFF, 0x0000,
+// "えさで ゲス" / "It's food."
+u16 gStrMigenItsFood[] = {
+    ALPHA_JP_HIRA_E, ALPHA_JP_HIRA_SA, ALPHA_JP_HIRA_DE, ALPHA_BOLD_SPACE | 4,
+    ALPHA_JP_KATA_GE, ALPHA_JP_KATA_SU,
+    ALPHA_NULL, 0,
 };
 
-u16 D_8019B0D8_686BF8[6] = {
-    0x0083, 0x006A,
-    0x007E, 0xC004,
-    0x00B0, 0x8FFF,
+// "ごはん ..." / "Food..."
+u16 gStrMigenFood[] = {
+    ALPHA_JP_HIRA_GO, ALPHA_JP_HIRA_HA, ALPHA_JP_HIRA_N, ALPHA_BOLD_SPACE | 4,
+    ALPHA_ELLIPSIS,
+    ALPHA_NULL,
 };
 
-u16 D_8019B0E4_686C04[28] = {
-    0x0083, 0x006A,
-    0x007E, 0x00B1,
-    0xC004, 0x0083,
-    0x006A, 0x007E,
-    0x00B1, 0xC004,
-    0x0083, 0x006A,
-    0x007E, 0x00BA,
-    0x00B2, 0x8FFF,
-    0x0053, 0x009A,
-    0x00BA, 0x007E,
-    0x00B0, 0x8FFF,
-    0x0053, 0x006F,
-    0x0052, 0x009D,
-    0x00B2, 0x8FFF,
+// "ごはん! ごはん! ごはん~!!" / "Food! Food! Fooood!!"
+u16 gStrMigenFoodChant[] = {
+    ALPHA_JP_HIRA_GO, ALPHA_JP_HIRA_HA, ALPHA_JP_HIRA_N, ALPHA_EXCLAMATION,
+    ALPHA_BOLD_SPACE | 4, ALPHA_JP_HIRA_GO, ALPHA_JP_HIRA_HA, ALPHA_JP_HIRA_N,
+    ALPHA_EXCLAMATION, ALPHA_BOLD_SPACE | 4, ALPHA_JP_HIRA_GO, ALPHA_JP_HIRA_HA,
+    ALPHA_JP_HIRA_N, ALPHA_TILDE, ALPHA_2EXCLAMATION,
+    ALPHA_NULL,
 };
 
-u16 D_8019B11C_686C3C[8] = {
-    0x00E8, 0x0114,
-    0x00CE, 0x00F0,
-    0x0119, 0x00B2,
-    0x8FFF, 0x0000,
+// "うぅ~ん..." / "Mmm..."
+u16 gStrMigenMmm[] = {
+    ALPHA_JP_HIRA_U, ALPHA_JP_HIRA_SMALL_U, ALPHA_TILDE, ALPHA_JP_HIRA_N,
+    ALPHA_ELLIPSIS,
+    ALPHA_NULL,
 };
 
-u16 D_8019B12C_686C4C[6] = {
-    0x0053, 0x005F,
-    0x009D, 0x00B2,
-    0x8FFF, 0x0000,
+// "うまいっ!!" / "Delicious!!"
+u16 gStrMigenDelicious[] = {
+    ALPHA_JP_HIRA_U, ALPHA_JP_HIRA_MA, ALPHA_JP_HIRA_I, ALPHA_JP_HIRA_SMALL_TSU,
+    ALPHA_2EXCLAMATION,
+    ALPHA_NULL,
 };
 
-u16 D_8019B138_686C58[6] = {
-    0x0074, 0x0072,
-    0x0060, 0x009D,
-    0x8FFF, 0x0000,
+// "ファイヤッ!!" / "Fire!!"
+u16 gStrMigenFire[] = {
+    ALPHA_JP_KATA_FU, ALPHA_JP_KATA_SMALL_A, ALPHA_JP_KATA_I, ALPHA_JP_KATA_YA,
+    ALPHA_JP_KATA_SMALL_TSU, ALPHA_2EXCLAMATION,
+    ALPHA_NULL, 0,
 };
 
-u16 D_8019B144_686C64[6] = {
-    0x010F, 0x0114,
-    0x00FA, 0x00DD,
-    0x00B2, 0x8FFF,
+// "うそっ!!" / "No way!!"
+u16 gStrMigenNoWay[] = {
+    ALPHA_JP_HIRA_U, ALPHA_JP_HIRA_SO, ALPHA_JP_HIRA_SMALL_TSU, ALPHA_2EXCLAMATION,
+    ALPHA_NULL, 0,
 };
 
-u16 D_8019B150_686C70[6] = {
-    0x0090, 0x0062,
-    0x0088, 0x009C,
-    0x00BA, 0x8FFF,
+// "やめたっ" / "I quit!"
+u16 gStrMigenIQuit[] = {
+    ALPHA_JP_HIRA_YA, ALPHA_JP_HIRA_ME, ALPHA_JP_HIRA_TA, ALPHA_JP_HIRA_SMALL_TSU,
+    ALPHA_NULL, 0,
 };
 
-u16 D_8019B15C_686C7C[4] = {
-    0x005A, 0x0069,
-    0x00B2, 0x8FFF,
+// "パァンチ!!" / "Puuunch!!"
+u16 gStrMigenPunch[] = {
+    ALPHA_JP_KATA_PA, ALPHA_JP_KATA_SMALL_A, ALPHA_JP_KATA_N, ALPHA_JP_KATA_CHI,
+    ALPHA_2EXCLAMATION,
+    ALPHA_NULL,
 };
 
-u16 D_8019B164_686C84[6] = {
-    0x0053, 0x0078,
-    0x009E, 0x009D,
-    0x8FFF, 0x0000,
+// "ぶつぞぉ~" / "I'll hit you!"
+u16 gStrMigenHitYou[] = {
+    ALPHA_JP_HIRA_BU, ALPHA_JP_HIRA_TSU, ALPHA_JP_HIRA_ZO, ALPHA_JP_HIRA_SMALL_O,
+    ALPHA_TILDE,
+    ALPHA_NULL,
 };
 
-u16 D_8019B170_686C90[6] = {
-    0x00DE, 0x00D2,
-    0x007A, 0x0060,
-    0x00B0, 0x8FFF,
+// "この!!" / "You!!"
+u16 gStrMigenYou[] = {
+    ALPHA_JP_HIRA_KO, ALPHA_JP_HIRA_NO, ALPHA_2EXCLAMATION,
+    ALPHA_NULL,
 };
 
-u16 D_8019B17C_686C9C[8] = {
-    0x006C, 0x009D,
-    0x0056, 0x0098,
-    0x0062, 0x00B2,
-    0x8FFF, 0x0000,
+// "うりゃっ" / "Hiyah!"
+u16 gStrMigenHiyah[] = {
+    ALPHA_JP_HIRA_U, ALPHA_JP_HIRA_RI, ALPHA_JP_HIRA_SMALL_YA, ALPHA_JP_HIRA_SMALL_TSU,
+    ALPHA_NULL, 0,
+};
+
+// "ツカれた..." / "I'm tired..."
+u16 gStrMigenTired[] = {
+    ALPHA_JP_KATA_TSU, ALPHA_JP_KATA_KA, ALPHA_JP_HIRA_RE, ALPHA_JP_HIRA_TA,
+    ALPHA_ELLIPSIS,
+    ALPHA_NULL,
+};
+
+// "ふっかぁつ!!" / "I'm back!!"
+u16 gStrMigenImBack[] = {
+    ALPHA_JP_HIRA_FU, ALPHA_JP_HIRA_SMALL_TSU, ALPHA_JP_HIRA_KA, ALPHA_JP_HIRA_SMALL_A,
+    ALPHA_JP_HIRA_TSU, ALPHA_2EXCLAMATION,
+    ALPHA_NULL, 0,
 };
 
 s16 D_8019B18C_686CAC[4] = {
@@ -3065,13 +3077,13 @@ void func_80194F8C_680AAC(u16 actor_index) {
             else {
                 switch (gActors[(u32)actor_index].var_150) {
                 case 32:
-                    SpawnTextBubble(0x4EU, D_8019B090_686BB0, 0, 0x20, 0x1E);
+                    SpawnTextBubble(0x4EU, gStrMigenHuh, 0, 0x20, 0x1E);
                     break;
                 case 33:
-                    SpawnTextBubble(0x4EU, D_8019B098_686BB8, 0, 0x20, 0x1E);
+                    SpawnTextBubble(0x4EU, gStrMigenWhat, 0, 0x20, 0x1E);
                     break;
                 case 34:
-                    SpawnTextBubble(0x4EU, D_8019B0A0_686BC0, 0, 0x20, 0x1E);
+                    SpawnTextBubble(0x4EU, gStrMigenWhatIsIt, 0, 0x20, 0x1E);
                     break;
                 }
             }
@@ -3081,7 +3093,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
     case 0x16:
         if (--gActors[(u32)actor_index].var_150 < 0) {
             gActors[(u32)actor_index].state += 1;
-            SpawnTextBubble(0x4EU, D_8019B0AC_686BCC, 0, 0x20, 0x37);
+            SpawnTextBubble(0x4EU, gStrMigenOldGuy, 0, 0x20, 0x37);
             func_80081790(0x4DU, D_8019D42C_688F4C);
             gActors[0x4D].unk_138 = 0.0f;
             gActors[(u32)actor_index].var_150 = 0x41;
@@ -3091,7 +3103,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
     case 0x17:
         if (--gActors[(u32)actor_index].var_150 < 0) {
             gActors[(u32)actor_index].state += 1;
-            SpawnTextBubble(MIGEN_SR_INDEX, D_8019B0C8_686BE8, -0x18, 0x10, 0x32);
+            SpawnTextBubble(MIGEN_SR_INDEX, gStrMigenItsFood, -0x18, 0x10, 0x32);
             gActors[(u32)actor_index].var_150 = 0x50;
         }
         func_80193F9C_67FABC(actor_index);
@@ -3099,7 +3111,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
     case 0x18:
         if (--gActors[(u32)actor_index].var_150 < 0) {
             gActors[(u32)actor_index].state += 1;
-            SpawnTextBubble(0x4EU, D_8019B0D8_686BF8, 0, 0x1A, 0x41);
+            SpawnTextBubble(0x4EU, gStrMigenFood, 0, 0x1A, 0x41);
             gActors[(u32)actor_index].var_150 = 0xF0;
         }
         func_80193F9C_67FABC(actor_index);
@@ -3108,7 +3120,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
     case 0x19:
         if (--gActors[(u32)actor_index].var_150 < 0) {
             gActors[(u32)actor_index].state += 1;
-            SpawnTextBubble(0x4EU, D_8019B0E4_686C04, 0, 0x10, 0x34);
+            SpawnTextBubble(0x4EU, gStrMigenFoodChant, 0, 0x10, 0x34);
             Sound_PlaySfx(SFX_ROAR_0047);
             CameraShake(-8, 0x1E);
             func_80193DF0_67F910(actor_index, 0x16U);
@@ -3347,7 +3359,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
             func_80193DF0_67F910(actor_index, 0x1CU);
             Sound_PlaySfxAtActor2(SFX_ROAR_0047, 0x4DU);
             Sound_PlaySfxAtActor2(SFX_GEM_GREEN, 0x4DU);
-            SpawnTextBubble(0x4EU, D_8019B17C_686C9C, 0, 0x20, 0x78);
+            SpawnTextBubble(0x4EU, gStrMigenImBack, 0, 0x20, 0x78);
             gActors[0x3F].colorG = 0x80U;
             gActors[0x3F].colorB = 0x80U;
         }
@@ -3385,7 +3397,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
         gActors[0x3F].unk_138 = 0.0f;
         Sound_PlaySfxAtActor2(SFX_002B, 0x31U);
         D_8019E580_68A0A0 = 8;
-        SpawnTextBubble(0x4EU, D_8019B170_686C90, 0, 0x20, 0x32);
+        SpawnTextBubble(0x4EU, gStrMigenTired, 0, 0x20, 0x32);
         // fallthrough
     case 0x55:
         func_80193F9C_67FABC(actor_index);
@@ -3483,7 +3495,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
         }
 
         gActors[(u32)actor_index].var_150 = (Rand() & 1) + (D_800BE668 / 30) + 1;
-        SpawnTextBubble(0x4EU, D_8019B150_686C70, 0, 0x20, 0x32);
+        SpawnTextBubble(0x4EU, gStrMigenHitYou, 0, 0x20, 0x32);
         func_80193600_67F120(0x37U);
         D_8019E580_68A0A0 = 4;
         gActors[0x4D].unk_138 = 0.0f;
@@ -3528,7 +3540,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
             if (--gActors[(u32)actor_index].var_150 > 0) {
                 gActors[MIGEN_FIST_A_INDEX].flags &= ~(ACTOR_FLAG_UNK9 | ACTOR_FLAG_UNK12);
                 func_80193DF0_67F910(actor_index, 0x14U);
-                SpawnTextBubble(0x4EU, D_8019B15C_686C7C, 0, 0x20, 0x16);
+                SpawnTextBubble(0x4EU, gStrMigenYou, 0, 0x20, 0x16);
             }
         }
 
@@ -3551,7 +3563,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
         gActors[0x3F].unk_138 = 0.0f;
         func_80193694_67F1B4(0x37U);
         Sound_PlaySfxAtActor2(SFX_002B, 0x31U);
-        SpawnTextBubble(0x4EU, D_8019B164_686C84, 0, 0x20, 0x32);
+        SpawnTextBubble(0x4EU, gStrMigenHiyah, 0, 0x20, 0x32);
         gActors[0x3F].unk_120 = 1.3f;
         D_8019E580_68A0A0 = 4;
         // fallthrough
@@ -3624,7 +3636,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
         func_80193600_67F120(0x37U);
         gActors[0x4D].unk_138 = 0.0f;
         gActors[0x3F].unk_138 = 0.0f;
-        SpawnTextBubble(0x4EU, D_8019B144_686C64, 0, 0x20, 0x32);
+        SpawnTextBubble(0x4EU, gStrMigenPunch, 0, 0x20, 0x32);
         Sound_PlaySfxAtActor2(SFX_002B, 0x31U);
         D_8019E580_68A0A0 = 4;
         // fallthrough
@@ -3753,7 +3765,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
         gActors[(u32)actor_index].state += 1;
         func_80193DF0_67F910(actor_index, 0x15U);
         gActors[0x41].unk_180 += 1;
-        SpawnTextBubble(0x4EU, D_8019B11C_686C3C, 0, 0x20, 0x37);
+        SpawnTextBubble(0x4EU, gStrMigenFire, 0, 0x20, 0x37);
         gActors[0x3F].unk_138 = 0.0f;
         // fallthrough
     case 0x4D:
@@ -3786,7 +3798,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
     case 0x52:
         gActors[(u32)actor_index].state += 1;
         gActors[0x41].unk_180 += 1;
-        SpawnTextBubble(0x4EU, D_8019B11C_686C3C, 0, 0x20, 0x37);
+        SpawnTextBubble(0x4EU, gStrMigenFire, 0, 0x20, 0x37);
         func_80193DF0_67F910(actor_index, 0x20U);
         gActors[0x3F].unk_138 = 0.0f;
         // fallthrough
@@ -3862,7 +3874,7 @@ void func_80194F8C_680AAC(u16 actor_index) {
                 switch (Rand() & 3) {
                 case 0:
                     gActors[(u32)actor_index].var_110 = 20.0f;
-                    SpawnTextBubble(0x4EU, D_8019B150_686C70, 0, 0x20, 0x16);
+                    SpawnTextBubble(0x4EU, gStrMigenHitYou, 0, 0x20, 0x16);
                     func_80193DF0_67F910(actor_index, 0x11U);
                     SpawnCrosshair(0, MIGEN_FIST_A_INDEX);
                     break;
@@ -3870,13 +3882,13 @@ void func_80194F8C_680AAC(u16 actor_index) {
                     // fallthrough
                 case 3:
                     gActors[(u32)actor_index].var_110 = 28.0f;
-                    SpawnTextBubble(0x4EU, D_8019B144_686C64, 0, 0x20, 0x1A);
+                    SpawnTextBubble(0x4EU, gStrMigenPunch, 0, 0x20, 0x1A);
                     func_80193DF0_67F910(actor_index, 0x1EU);
                     SpawnCrosshair(0, MIGEN_FIST_A_INDEX);
                     break;
                 case 2:
                     gActors[(u32)actor_index].var_110 = 24.0f;
-                    SpawnTextBubble(0x4EU, D_8019B11C_686C3C, 0, 0x20, 0x16);
+                    SpawnTextBubble(0x4EU, gStrMigenFire, 0, 0x20, 0x16);
                     func_80193DF0_67F910(actor_index, 0x20U);
                     break;
                 }
@@ -3893,11 +3905,11 @@ void func_80194F8C_680AAC(u16 actor_index) {
             gActors[(u32)actor_index].var_110 = 24.0f;
             if (Rand() & 1) {
                 func_80193DF0_67F910(actor_index, 0x17U);
-                SpawnTextBubble(0x4EU, D_8019B12C_686C4C, 0, 0x20, 0x16);
+                SpawnTextBubble(0x4EU, gStrMigenNoWay, 0, 0x20, 0x16);
             }
             else {
                 func_80193DF0_67F910(actor_index, 0U);
-                SpawnTextBubble(0x4EU, D_8019B138_686C58, 0, 0x20, 0x16);
+                SpawnTextBubble(0x4EU, gStrMigenIQuit, 0, 0x20, 0x16);
             }
         }
         break;

@@ -525,41 +525,49 @@ ActorFunc D_800D7F00[] = {
     func_80072A28, func_80072DD4,
 };
 
-u16 D_800D8028[] = {
-    0x006F, 0x007C, 0x005C, 0x0063, 0x00B1, 0x8FFF,
+// "まわして!" / "Turn me!"
+u16 gStrTurnMe[] = {
+    ALPHA_JP_HIRA_MA, ALPHA_JP_HIRA_WA, ALPHA_JP_HIRA_SHI, ALPHA_JP_HIRA_TE, ALPHA_EXCLAMATION, ALPHA_NULL,
 };
 
-u16 D_800D8034[] = {
-    0x0057, 0x009E, 0x00BA, 0x00B1, 0x8FFF, 0x0000,
+// "きゃ～!" / "Aah!"
+u16 gStrScream[] = {
+    ALPHA_JP_HIRA_KI, ALPHA_JP_HIRA_SMALL_YA, ALPHA_TILDE, ALPHA_EXCLAMATION, ALPHA_NULL, 0,
 };
 
-u16 D_800D8040[] = {
-    0x0074, 0x00BA, 0x007E, 0x00B1, 0x8FFF, 0x0000,
+// "や～ん!" / "Oh no!"
+u16 gStrOhNo[] = {
+    ALPHA_JP_HIRA_YA, ALPHA_TILDE, ALPHA_JP_HIRA_N, ALPHA_EXCLAMATION, ALPHA_NULL, 0,
 };
 
-u16 D_800D804C[] = {
-    0x00E8, 0x00F4, 0x00E8, 0x00F4, 0x00B1, 0x8FFF,
+// "フリフリ!" / "Shake, shake!"
+u16 gStrShakeShake[] = {
+    ALPHA_JP_KATA_FU, ALPHA_JP_KATA_RI, ALPHA_JP_KATA_FU, ALPHA_JP_KATA_RI, ALPHA_EXCLAMATION, ALPHA_NULL,
 };
 
-u16 D_800D8058[] = {
-    0x0061, 0x008A, 0x0072, 0x0063, 0x00B1, 0x8FFF,
+// "ちぢめて!" / "Shrink me!"
+u16 gStrShrinkMe[] = {
+    ALPHA_JP_HIRA_CHI, ALPHA_JP_HIRA_DI, ALPHA_JP_HIRA_ME, ALPHA_JP_HIRA_TE, ALPHA_EXCLAMATION, ALPHA_NULL,
 };
 
-u16 D_800D8064[] = {
-    0x0066, 0x0082, 0x007B, 0x00BA, 0x00B1, 0x8FFF,
+// "にげろ～!" / "Run away!"
+u16 gStrRunAway[] = {
+    ALPHA_JP_HIRA_NI, ALPHA_JP_HIRA_GE, ALPHA_JP_HIRA_RO, ALPHA_TILDE, ALPHA_EXCLAMATION, ALPHA_NULL,
 };
 
-u16 D_800D8070[] = {
-    0x0069, 0x008E, 0x005C, 0x0063, 0x00B1, 0x8FFF,
+// "のばして!" / "Stretch me!"
+u16 gStrStretchMe[] = {
+    ALPHA_JP_HIRA_NO, ALPHA_JP_HIRA_BA, ALPHA_JP_HIRA_SHI, ALPHA_JP_HIRA_TE, ALPHA_EXCLAMATION, ALPHA_NULL,
 };
 
-u16 D_800D807C[] = {
-    0x006A, 0x0074, 0x0058, 0x00BA, 0x8FFF, 0x0000,
+// "はやく～" / "Hurry!"
+u16 gStrHurry[] = {
+    ALPHA_JP_HIRA_HA, ALPHA_JP_HIRA_YA, ALPHA_JP_HIRA_KU, ALPHA_TILDE, ALPHA_NULL, 0,
 };
 
-u16* D_800D8088[] = {
-    D_800D8028, D_800D8034, D_800D8040, D_800D804C,
-    D_800D8058, D_800D8064, D_800D8070, D_800D807C,
+u16* gClancerBubbleStrings[] = {
+    gStrTurnMe, gStrScream, gStrOhNo, gStrShakeShake,
+    gStrShrinkMe, gStrRunAway, gStrStretchMe, gStrHurry,
 };
 
 u16 D_800D80A8[] = { // list of SFX IDs
@@ -5076,7 +5084,7 @@ void func_80073A60(u16 actor_update) {
                             gActors[actor_update].graphicList = D_800E2274; \
                             gActors[actor_update].graphicTimer = 1;
                             Sound_PlaySfxAtActor2(D_800D80A8[gActors[actor_update].var_0D8 & 0xF], actor_update);
-                            SpawnTextBubble(actor_update, D_800D8088[gActors[actor_update].var_0D8 & 0xF], 0, 0x20, 0x23);
+                            SpawnTextBubble(actor_update, gClancerBubbleStrings[gActors[actor_update].var_0D8 & 0xF], 0, 0x20, 0x23);
                         }
                     }
                 }
@@ -5125,7 +5133,7 @@ void func_80073CE8(u16 actor_index) {
                 else if (gActors[actor_index].var_158 > 120) {
                     gActors[actor_index].graphicList = D_800E2274; \
                     gActors[actor_index].graphicTimer = 1;
-                    SpawnTextBubble(actor_index, D_800D8088[gActors[actor_index].var_0D8 & 0xF], 0, 32, 35);
+                    SpawnTextBubble(actor_index, gClancerBubbleStrings[gActors[actor_index].var_0D8 & 0xF], 0, 32, 35);
                     Sound_PlaySfxAtActor2(D_800D80A8[gActors[actor_index].var_0D8 & 0xF], actor_index);
                     gActors[actor_index].var_158 = 0;
                 }

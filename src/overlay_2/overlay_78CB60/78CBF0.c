@@ -1516,7 +1516,7 @@ void func_801A8800_78EAF0(u16 actor_index, u8 spacing) {
     entry_index = 0;
     entry_count = 0;
     display_count = 0;
-    for (; string[entry_index] != 0x8FFF; entry_index++) {
+    for (; string[entry_index] != ALPHA_NULL; entry_index++) {
         if (string[entry_index] & 0x8000) {
             if (string[entry_index] == ALPHA_SPACE) {
                 display_count++;
@@ -1537,7 +1537,7 @@ void func_801A8800_78EAF0(u16 actor_index, u8 spacing) {
     }
     else {
         display_count = 0;
-        for (entry_index = 0; string[entry_index] != 0x8FFF; entry_index++) {
+        for (entry_index = 0; string[entry_index] != ALPHA_NULL; entry_index++) {
             if (string[entry_index] & 0x8000) {
                 if (string[entry_index] == ALPHA_SPACE) {
                     display_count++;
@@ -2404,6 +2404,7 @@ void func_801AB474_791764(u16 actor_index_argument) {
         gActors[actor_index].colorR = 0xFF;
         gActors[actor_index].colorA = 200;
         gActors[actor_index].posX.whole = 0;
+        // BUG: can read past the array
         gActors[actor_index].posY.whole = D_801AF798_795A88[index * 3 + 1];
     }
 }

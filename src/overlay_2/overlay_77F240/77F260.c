@@ -1,6 +1,7 @@
 #include "common.h"
 #include "actor.h"
 #include "28EF0.h"
+#include "Alphabet.h"
 #include "8D0A0.h"
 
 extern u16 D_800D4350[];
@@ -19,159 +20,180 @@ extern s16 D_800E149C[];
 
 u8 D_801ABDB0_784710 = 0;
 
-u16 D_801ABDB4_784714[] = {
-    0x013C, 0x0133, 0x0126, 0x0129,
-    0x8FFF,
+// "Evil"
+u16 gStrLithCloudEvil[] = {
+    ALPHA_EN3_UPPER_E, ALPHA_EN3_LOWER_V, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_L,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABDC0_784720[] = {
-    0x0149, 0x011E, 0x0124, 0x0122,
-    0x8FFF,
+// "Rage"
+u16 gStrLithCloudRage[] = {
+    ALPHA_EN3_UPPER_R, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_G, ALPHA_EN3_LOWER_E,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABDCC_78472C[] = {
-    0x013C, 0x012B, 0x0122, 0x012A, 0x0136,
-    0x8FFF,
+// "Enemy"
+u16 gStrLithCloudEnemy[] = {
+    ALPHA_EN3_UPPER_E, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_M, ALPHA_EN3_LOWER_Y,
+    ALPHA_NULL,
 };
 
-u16 D_801ABDD8_784738[] = {
-    0x0139, 0x0129, 0x012C, 0x012C, 0x0121,
-    0x8FFF,
+// "Blood"
+u16 gStrLithCloudBlood[] = {
+    ALPHA_EN3_UPPER_B, ALPHA_EN3_LOWER_L, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_D,
+    ALPHA_NULL,
 };
 
-u16 D_801ABDE4_784744[] = {
-    0x0147, 0x011E, 0x0126, 0x012B,
-    0x8FFF,
+// "Pain"
+u16 gStrLithCloudPain[] = {
+    ALPHA_EN3_UPPER_P, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_N,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABDF0_784750[] = {
-    0x013F, 0x0132, 0x012F, 0x0131,
-    0x8FFF,
+// "Hurt"
+u16 gStrLithCloudHurt[] = {
+    ALPHA_EN3_UPPER_H, ALPHA_EN3_LOWER_U, ALPHA_EN3_LOWER_R, ALPHA_EN3_LOWER_T,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABDFC_78475C[] = {
-    0x0138, 0x012B, 0x0124, 0x0122, 0x012F,
-    0x8FFF,
+// "Anger"
+u16 gStrLithCloudAnger[] = {
+    ALPHA_EN3_UPPER_A, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_G, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_R,
+    ALPHA_NULL,
 };
 
-u16 D_801ABE08_784768[] = {
-    0x014A, 0x011E, 0x0121,
-    0x8FFF,
+// "Sad"
+u16 gStrLithCloudSad[] = {
+    ALPHA_EN3_UPPER_S, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_D,
+    ALPHA_NULL,
 };
 
-u16 D_801ABE10_784770[] = {
-    0x013B, 0x0122, 0x011E, 0x0131, 0x0125,
-    0x8FFF,
+// "Death"
+u16 gStrLithCloudDeath[] = {
+    ALPHA_EN3_UPPER_D, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_T, ALPHA_EN3_LOWER_H,
+    ALPHA_NULL,
 };
 
-u16 D_801ABE1C_78477C[] = {
-    0x013B, 0x0126, 0x012F, 0x0122,
-    0x8FFF,
+// "Dire"
+u16 gStrLithCloudDire[] = {
+    ALPHA_EN3_UPPER_D, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_R, ALPHA_EN3_LOWER_E,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABE28_784788[] = {
-    0x013E, 0x012C, 0x012C, 0x0121,
-    0x8FFF,
+// "Good"
+u16 gStrLithCloudGood[] = {
+    ALPHA_EN3_UPPER_G, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_D,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABE34_784794[] = {
-    0x0147, 0x0122, 0x011E, 0x0120, 0x0122,
-    0x8FFF,
+// "Peace"
+u16 gStrLithCloudPeace[] = {
+    ALPHA_EN3_UPPER_P, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_C, ALPHA_EN3_LOWER_E,
+    ALPHA_NULL,
 };
 
-u16 D_801ABE40_7847A0[] = {
-    0x0138, 0x0129, 0x0129, 0x0136,
-    0x8FFF,
+// "Ally"
+u16 gStrLithCloudAlly[] = {
+    ALPHA_EN3_UPPER_A, ALPHA_EN3_LOWER_L, ALPHA_EN3_LOWER_L, ALPHA_EN3_LOWER_Y,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABE4C_7847AC[] = {
-    0x013A, 0x0132, 0x012F, 0x0122,
-    0x8FFF,
+// "Cure"
+u16 gStrLithCloudCure[] = {
+    ALPHA_EN3_UPPER_C, ALPHA_EN3_LOWER_U, ALPHA_EN3_LOWER_R, ALPHA_EN3_LOWER_E,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABE58_7847B8[] = {
-    0x013E, 0x0129, 0x0122, 0x0122,
-    0x8FFF,
+// "Glee"
+u16 gStrLithCloudGlee[] = {
+    ALPHA_EN3_UPPER_G, ALPHA_EN3_LOWER_L, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_E,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABE64_7847C4[] = {
-    0x014A, 0x0131, 0x012C, 0x012D,
-    0x8FFF,
+// "Stop"
+u16 gStrLithCloudStop[] = {
+    ALPHA_EN3_UPPER_S, ALPHA_EN3_LOWER_T, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_P,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABE70_7847D0[] = {
-    0x0141, 0x012C, 0x0136,
-    0x8FFF,
+// "Joy"
+u16 gStrLithCloudJoy[] = {
+    ALPHA_EN3_UPPER_J, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_Y,
+    ALPHA_NULL,
 };
 
-u16 D_801ABE78_7847D8[] = {
-    0x013F, 0x011E, 0x012D, 0x012D, 0x0136,
-    0x8FFF,
+// "Happy"
+u16 gStrLithCloudHappy[] = {
+    ALPHA_EN3_UPPER_H, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_P, ALPHA_EN3_LOWER_P, ALPHA_EN3_LOWER_Y,
+    ALPHA_NULL,
 };
 
-u16 D_801ABE84_7847E4[] = {
-    0x0143, 0x0126, 0x0123, 0x0122,
-    0x8FFF,
+// "Life"
+u16 gStrLithCloudLife[] = {
+    ALPHA_EN3_UPPER_L, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_F, ALPHA_EN3_LOWER_E,
+    ALPHA_NULL,
     0x0000,
 };
 
-u16 D_801ABE90_7847F0[] = {
-    0x0143, 0x0132, 0x0120, 0x0128, 0x0136,
-    0x8FFF,
+// "Lucky"
+u16 gStrLithCloudLucky[] = {
+    ALPHA_EN3_UPPER_L, ALPHA_EN3_LOWER_U, ALPHA_EN3_LOWER_C, ALPHA_EN3_LOWER_K, ALPHA_EN3_LOWER_Y,
+    ALPHA_NULL,
 };
 
-u16 D_801ABE9C_7847FC[] = {
-    0x00B4, 0x00B4, 0x00B4,
-    0x8FFF,
+// "??????"
+u16 gStrQuestionMarks[] = {
+    ALPHA_2QUESTION, ALPHA_2QUESTION, ALPHA_2QUESTION,
+    ALPHA_NULL,
 };
 
-u16* D_801ABEA4_784804[] = {
-    D_801ABDB4_784714,
-    D_801ABE28_784788,
-    D_801ABDC0_784720,
-    D_801ABE34_784794,
-    D_801ABDCC_78472C,
-    D_801ABE40_7847A0,
-    D_801ABDD8_784738,
-    D_801ABE4C_7847AC,
-    D_801ABDE4_784744,
-    D_801ABE58_7847B8,
-    D_801ABDFC_78475C,
-    D_801ABE70_7847D0,
-    D_801ABE08_784768,
-    D_801ABE78_7847D8,
-    D_801ABDF0_784750,
-    D_801ABE64_7847C4,
-    D_801ABDB4_784714,
-    D_801ABE28_784788,
-    D_801ABDC0_784720,
-    D_801ABE34_784794,
-    D_801ABDCC_78472C,
-    D_801ABE40_7847A0,
-    D_801ABDD8_784738,
-    D_801ABE4C_7847AC,
-    D_801ABDE4_784744,
-    D_801ABE58_7847B8,
-    D_801ABDFC_78475C,
-    D_801ABE70_7847D0,
-    D_801ABE08_784768,
-    D_801ABE78_7847D8,
-    D_801ABDF0_784750,
-    D_801ABE64_7847C4,
-    D_801ABE10_784770,
-    D_801ABE84_7847E4,
-    D_801ABE1C_78477C,
-    D_801ABE90_7847F0,
+u16* gLithCloudWordStrings[] = {
+    gStrLithCloudEvil,
+    gStrLithCloudGood,
+    gStrLithCloudRage,
+    gStrLithCloudPeace,
+    gStrLithCloudEnemy,
+    gStrLithCloudAlly,
+    gStrLithCloudBlood,
+    gStrLithCloudCure,
+    gStrLithCloudPain,
+    gStrLithCloudGlee,
+    gStrLithCloudAnger,
+    gStrLithCloudJoy,
+    gStrLithCloudSad,
+    gStrLithCloudHappy,
+    gStrLithCloudHurt,
+    gStrLithCloudStop,
+    gStrLithCloudEvil,
+    gStrLithCloudGood,
+    gStrLithCloudRage,
+    gStrLithCloudPeace,
+    gStrLithCloudEnemy,
+    gStrLithCloudAlly,
+    gStrLithCloudBlood,
+    gStrLithCloudCure,
+    gStrLithCloudPain,
+    gStrLithCloudGlee,
+    gStrLithCloudAnger,
+    gStrLithCloudJoy,
+    gStrLithCloudSad,
+    gStrLithCloudHappy,
+    gStrLithCloudHurt,
+    gStrLithCloudStop,
+    gStrLithCloudDeath,
+    gStrLithCloudLife,
+    gStrLithCloudDire,
+    gStrLithCloudLucky,
 };
 
 u16 D_801ABF34_784894[] = {
@@ -676,7 +698,7 @@ void func_801A7230_77FB90(u16 actor_index) {
     f32 position_x;
 
     Actor_SetColorRgb(actor_index, (u16)(0x7F - (gActors[actor_index].posY.whole & 0x3F)));
-    text = D_801ABEA4_784804[gActors[actor_index].var_0D8];
+    text = gLithCloudWordStrings[gActors[actor_index].var_0D8];
     gActors[actor_index].scaleX = gActors[actor_index].scaleY;
     position_x = gActors[actor_index].posX.whole + gActors[actor_index].scaleY * 8.0f;
     for (; *text != ALPHA_NULL; text++) {
@@ -684,7 +706,7 @@ void func_801A7230_77FB90(u16 actor_index) {
         position_x -= (gActors[actor_index].scaleY * Text_GetWidth2(text)) / 1.5;
     }
 
-    text = D_801ABEA4_784804[gActors[actor_index].var_0D8];
+    text = gLithCloudWordStrings[gActors[actor_index].var_0D8];
     for (; *text != ALPHA_NULL; text++) {
         new_actor_index = SpawnParticle_Image_90C0_16((u16)(ALPHA_GLYPH_INDEX(*text)), (s32)position_x, gActors[actor_index].posY.whole, 0);
         if (new_actor_index != 0) {
@@ -2255,7 +2277,7 @@ void func_801AB4CC_783E2C(u16 actor_index) {
             gActors[actor_index].var_160 += 1;
             gActors[actor_index].palette_18C = D_800D50BC;
             gActors[actor_index].unk_118 = 1.0f;
-            SpawnTextBubble(actor_index, D_801ABE9C_7847FC, 0, 0x20, 0x32);
+            SpawnTextBubble(actor_index, gStrQuestionMarks, 0, 0x20, 0x32);
             D_801376BC[0] = 0;
             gEnvColorsAlpha[0] = 0xFF;
             gEnvColorsRed[0] = 0;

@@ -1574,52 +1574,69 @@ u16 D_800E9224[] = {
     GINDEX_182E, GRAPHIC_FRAME(182E, 1), GRAPHIC_FRAME(182E, 2), GRAPHIC_FRAME(182E, 3),
 };
 
-u16 D_800E922C[] = {
-    0x0144, 0x0136, 0xC000, 0x0130, 0x0131, 0x012F, 0x0122, 0x012B,
-    0x0124, 0x0131, 0x0125, 0x00B1, 0x8FFF, 0x0000,
+// "My strength!"
+u16 gStrMyStrength[] = {
+    ALPHA_EN3_UPPER_M, ALPHA_EN3_LOWER_Y, ALPHA_BOLD_SPACE, ALPHA_EN3_LOWER_S, ALPHA_EN3_LOWER_T, ALPHA_EN3_LOWER_R,
+    ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_G, ALPHA_EN3_LOWER_T, ALPHA_EN3_LOWER_H, ALPHA_EXCLAMATION,
+    ALPHA_NULL, 0,
 };
 
-u16 D_800E9248[] = {
-    0x0144, 0x0136, 0xC000, 0x0120, 0x012C, 0x0132, 0x012F, 0x011E,
-    0x0124, 0x0122, 0x00B1, 0x8FFF,
+// "My courage!"
+u16 gStrMyCourage[] = {
+    ALPHA_EN3_UPPER_M, ALPHA_EN3_LOWER_Y, ALPHA_BOLD_SPACE, ALPHA_EN3_LOWER_C, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_U,
+    ALPHA_EN3_LOWER_R, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_G, ALPHA_EN3_LOWER_E, ALPHA_EXCLAMATION, ALPHA_NULL,
 };
 
-u16 D_800E9260[] = {
-    0x0144, 0x0136, 0xC000, 0x011E, 0x012A, 0x011F, 0x0126, 0x0131,
-    0x0126, 0x012C, 0x012B, 0x00B1, 0x8FFF, 0x0000,
+// "My ambition!"
+u16 gStrMyAmbition[] = {
+    ALPHA_EN3_UPPER_M, ALPHA_EN3_LOWER_Y, ALPHA_BOLD_SPACE, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_M, ALPHA_EN3_LOWER_B,
+    ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_T, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_N, ALPHA_EXCLAMATION,
+    ALPHA_NULL, 0,
 };
 
-u16 D_800E927C[] = {
-    0x0144, 0x0126, 0x012F, 0x011E, 0x0120, 0x0129, 0x0122, 0x8FFF,
+// "Miracle"
+u16 gStrMiracle[] = {
+    ALPHA_EN3_UPPER_M, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_R, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_C, ALPHA_EN3_LOWER_L,
+    ALPHA_EN3_LOWER_E, ALPHA_NULL,
 };
 
-u16 D_800E928C[] = {
-    0x0146, 0x0132, 0x0131, 0x0122, 0x012F, 0xC000, 0x013E, 0x011E,
-    0x0129, 0x011E, 0x0120, 0x0131, 0x0126, 0x0120, 0x8FFF, 0x0000,
+// "Outer Galactic"
+u16 gStrOuterGalactic[] = {
+    ALPHA_EN3_UPPER_O, ALPHA_EN3_LOWER_U, ALPHA_EN3_LOWER_T, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_R, ALPHA_BOLD_SPACE,
+    ALPHA_EN3_UPPER_G, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_L, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_C, ALPHA_EN3_LOWER_T,
+    ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_C, ALPHA_NULL, 0,
 };
 
-u16 D_800E92AC[] = {
-    0x0138, 0x012B, 0x0121, 0x012F, 0x012C, 0x0126, 0x0121, 0xC000,
-    0x0151, 0x00B2, 0x8FFF, 0x0000,
+// "Android Z!!"
+u16 gStrAndroidZ[] = {
+    ALPHA_EN3_UPPER_A, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_D, ALPHA_EN3_LOWER_R, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_I,
+    ALPHA_EN3_LOWER_D, ALPHA_BOLD_SPACE, ALPHA_EN3_UPPER_Z, ALPHA_2EXCLAMATION, ALPHA_NULL, 0,
 };
 
-u16 D_800E92C4[] = {
-    0x013F, 0x0122, 0x0122, 0x00BC, 0x013F, 0x0122, 0x0122, 0x00BC,
-    0x013F, 0x0122, 0x0122, 0x00BC, 0x8FFF, 0x0000,
+// "Hee,Hee,Hee,"
+u16 gStrHeeHeeHee[] = {
+    ALPHA_EN3_UPPER_H, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_E, ALPHA_COMMA, ALPHA_EN3_UPPER_H, ALPHA_EN3_LOWER_E,
+    ALPHA_EN3_LOWER_E, ALPHA_COMMA, ALPHA_EN3_UPPER_H, ALPHA_EN3_LOWER_E, ALPHA_EN3_LOWER_E, ALPHA_COMMA,
+    ALPHA_NULL, 0,
 };
 
-u16 D_800E92E0[] = {
-    0x0138, 0x8FFF,
+// "A"
+u16 gStrA[] = {
+    ALPHA_EN3_UPPER_A, ALPHA_NULL,
 };
 
-u16 D_800E92E4[] = {
-    0x0144, 0x011E, 0x012F, 0x0126, 0x012B, 0x011E, 0xC000, 0x013A,
-    0x0129, 0x012C, 0x012B, 0x0122, 0x00B2, 0x8FFF,
+// "Marina Clone!!"
+u16 gStrMarinaClone[] = {
+    ALPHA_EN3_UPPER_M, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_R, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_A,
+    ALPHA_BOLD_SPACE, ALPHA_EN3_UPPER_C, ALPHA_EN3_LOWER_L, ALPHA_EN3_LOWER_O, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_E,
+    ALPHA_2EXCLAMATION, ALPHA_NULL,
 };
 
-u16 D_800E9300[] = {
-    0x013A, 0x011E, 0x0129, 0x0126, 0x012B, 0x011E, 0xC000, 0x013A,
-    0x0125, 0x011E, 0x012B, 0x0124, 0x0122, 0x00B2, 0x8FFF, 0x0000,
+// "Calina Change!!"
+u16 gStrCalinaChange[] = {
+    ALPHA_EN3_UPPER_C, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_L, ALPHA_EN3_LOWER_I, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_A,
+    ALPHA_BOLD_SPACE, ALPHA_EN3_UPPER_C, ALPHA_EN3_LOWER_H, ALPHA_EN3_LOWER_A, ALPHA_EN3_LOWER_N, ALPHA_EN3_LOWER_G,
+    ALPHA_EN3_LOWER_E, ALPHA_2EXCLAMATION, ALPHA_NULL, 0,
 };
 
 ActorFunc D_800E9320[] = {
@@ -3079,15 +3096,15 @@ void func_800931CC(u16 actor_index) {
     switch (gActors[actor_index].state) {
     case 0xE3:
     case 0xE4:
-        func_800930EC(actor_index, D_800E922C);
+        func_800930EC(actor_index, gStrMyStrength);
         break;
     case 0xE7:
     case 0xE8:
-        func_800930EC(actor_index, D_800E9248);
+        func_800930EC(actor_index, gStrMyCourage);
         break;
     case 0xEB:
     case 0xED:
-        func_800930EC(actor_index, D_800E9260);
+        func_800930EC(actor_index, gStrMyAmbition);
         break;
     }
 }
@@ -3095,20 +3112,20 @@ void func_800931CC(u16 actor_index) {
 void func_80093274(u16 actor_index, u16 arg1) {
     switch (arg1) {
     case 0:
-        func_800930EC(actor_index, D_800E9300);
+        func_800930EC(actor_index, gStrCalinaChange);
         break;
     case 1:
         switch (gActors[actor_index].var_0D8) {
         case 5:
-            func_800930EC(actor_index, D_800E92E0);
+            func_800930EC(actor_index, gStrA);
             break;
         case 2:
-            func_800930EC(actor_index, D_800E92E4);
+            func_800930EC(actor_index, gStrMarinaClone);
             break;
         }
         break;
     case 2:
-        func_800930EC(actor_index, D_800E92C4);
+        func_800930EC(actor_index, gStrHeeHeeHee);
         break;
     }
 }
@@ -3447,7 +3464,7 @@ void func_80093D38(u16 actor_index) {
             else {
                 D_801826B0 += 0x20;
             }
-            func_800930EC(actor_index, D_800E927C);
+            func_800930EC(actor_index, gStrMiracle);
             Sound_PlaySfx(SFX_SPARKLE_013E);
         }
         if ((gActors[actor_index + 9].unk_180 >= 0x78) && (gActors[actor_index + 9].unk_180 < 0xB4)) {
@@ -3457,11 +3474,11 @@ void func_80093D38(u16 actor_index) {
             else {
                 D_801826B0 += 0x20;
             }
-            func_800930EC(actor_index, D_800E928C);
+            func_800930EC(actor_index, gStrOuterGalactic);
         }
         if (gActors[actor_index + 9].unk_180 >= 0xB4) {
             D_801826B0 += 0x20;
-            func_800930EC(actor_index, D_800E92AC);
+            func_800930EC(actor_index, gStrAndroidZ);
         }
         if (gActors[actor_index + 9].unk_180 == 0xF0) {
             gActors[actor_index].state++;
@@ -3495,7 +3512,7 @@ void func_80093D38(u16 actor_index) {
         // fallthrough
     case 0xF3:
         D_801826B0 -= 0x10;
-        func_800930EC(actor_index, D_800E92AC);
+        func_800930EC(actor_index, gStrAndroidZ);
         if (gActors[actor_index].state == 0xF3) {
             D_801826B2 = Math_ApproachS32(D_801826B2, 0xA0, 4);
         }

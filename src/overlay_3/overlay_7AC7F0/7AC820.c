@@ -1926,17 +1926,17 @@ void func_801B4600_7B0520(u16 actor_index) {
 s32 func_801B469C_7B05BC(u16 index, u8 value) {
     if (value >= 100) {
         ToBCD(value);
-        D_801B80B0_7B3FD0[index++] = gBCDArray[5] + 0xA1;
-        D_801B80B0_7B3FD0[index++] = gBCDArray[6] + 0xA1;
-        D_801B80B0_7B3FD0[index++] = gBCDArray[7] + 0xA1;
+        D_801B80B0_7B3FD0[index++] = gBCDArray[5] + ALPHA_THIN_0;
+        D_801B80B0_7B3FD0[index++] = gBCDArray[6] + ALPHA_THIN_0;
+        D_801B80B0_7B3FD0[index++] = gBCDArray[7] + ALPHA_THIN_0;
     }
     else if (value >= 10) {
         ToBCD(value);
-        D_801B80B0_7B3FD0[index++] = gBCDArray[6] + 0xA1;
-        D_801B80B0_7B3FD0[index++] = gBCDArray[7] + 0xA1;
+        D_801B80B0_7B3FD0[index++] = gBCDArray[6] + ALPHA_THIN_0;
+        D_801B80B0_7B3FD0[index++] = gBCDArray[7] + ALPHA_THIN_0;
     }
     else {
-        D_801B80B0_7B3FD0[index++] = value + 0xA1;
+        D_801B80B0_7B3FD0[index++] = value + ALPHA_THIN_0;
     }
 
     return index;
@@ -1975,13 +1975,13 @@ void func_801B4818_7B0738(u16 actor_index) {
 
     D_801B80B0_7B3FD0[0] = 0xFF7F;
     index = func_801B469C_7B05BC(1, temp0);
-    D_801B80B0_7B3FD0[index++] = 0xBF;
+    D_801B80B0_7B3FD0[index++] = ALPHA_PLUS;
     index = func_801B469C_7B05BC(index, temp1);
-    D_801B80B0_7B3FD0[index++] = 0xBF;
+    D_801B80B0_7B3FD0[index++] = ALPHA_PLUS;
     index = func_801B469C_7B05BC(index, temp2);
-    D_801B80B0_7B3FD0[index++] = 0xC3;
-    D_801B80B0_7B3FD0[index++] = 0xB3;
-    D_801B80B0_7B3FD0[index] = 0x8FFF;
+    D_801B80B0_7B3FD0[index++] = ALPHA_EQUALS;
+    D_801B80B0_7B3FD0[index++] = ALPHA_QUESTION;
+    D_801B80B0_7B3FD0[index] = ALPHA_NULL;
 
     // fakematch
     if (temp0) {
@@ -2040,11 +2040,11 @@ void func_801B49B8_7B08D8(u16 actor_index) {
 
     D_801B80B0_7B3FD0[0] = 0xFF7F;
     index = func_801B469C_7B05BC(1, temp0);
-    D_801B80B0_7B3FD0[index++] = random + 0xC1;
+    D_801B80B0_7B3FD0[index++] = random + ALPHA_TIMES;
     index = func_801B469C_7B05BC(index, temp1);
-    D_801B80B0_7B3FD0[index++] = 0xC3;
-    D_801B80B0_7B3FD0[index++] = 0xB3;
-    D_801B80B0_7B3FD0[index] = 0x8FFF;
+    D_801B80B0_7B3FD0[index++] = ALPHA_EQUALS;
+    D_801B80B0_7B3FD0[index++] = ALPHA_QUESTION;
+    D_801B80B0_7B3FD0[index] = ALPHA_NULL;
 
     ToBCD(answer);
     func_801B47DC_7B06FC(D_801B80E0_7B4000, gBCDArray, 8);
@@ -2074,17 +2074,17 @@ void func_801B4B80_7B0AA0(u16 actor_index) {
 
         D_801B80B0_7B3FD0[0] = 0xFF7F;
         index = func_801B469C_7B05BC(1, temp0);
-        D_801B80B0_7B3FD0[index++] = 0xBF;
+        D_801B80B0_7B3FD0[index++] = ALPHA_PLUS;
         index = func_801B469C_7B05BC(index, temp1);
-        D_801B80B0_7B3FD0[index++] = 0xC3;
-        D_801B80B0_7B3FD0[index++] = 0xB3;
+        D_801B80B0_7B3FD0[index++] = ALPHA_EQUALS;
+        D_801B80B0_7B3FD0[index++] = ALPHA_QUESTION;
 
         // fakematch
         if (temp1 && temp1) {
         }
         {
             sum = temp1;
-            D_801B80B0_7B3FD0[index] = 0x8FFF;
+            D_801B80B0_7B3FD0[index] = ALPHA_NULL;
 
             if (temp0) {
             }
