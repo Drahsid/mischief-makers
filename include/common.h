@@ -117,12 +117,6 @@ typedef s32 DEFAULT_INT; // use this to explicitly show when the original progra
 #define ABS(x) ((x) > 0 ? (x) : -(x))
 #define SQ(x) ((x) * (x))
 
-#ifndef osInitialize
-#define osInitialize __osInitialize_common
-#endif
-
-
-
 extern u32 gFramesInPlayTime;
 
 #endif

@@ -15,5 +15,5 @@
 	url = https://github.com/matt-kempster/m2c.git
 [submodule "ultralib"]
 	path = ultralib
-	url = https://github.com/decompals/ultralib.git
-	branch = main
+	url = https://github.com/Drahsid/ultralib.git
+	branch = mischief-makers

@@ -122,8 +122,8 @@ tools:
             - "8F080"
             - stage_end_screen
             - asm/rle_type2
+            - libultra_
             - ultralib/
-            - libc/
             - rsp/
             - header
             - assets/

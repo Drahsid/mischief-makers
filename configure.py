@@ -7,11 +7,10 @@ import shutil
 import sys
 import subprocess
 from pathlib import Path
-from typing import Dict, List, Set, Union
+from typing import Dict, List, Set
 
 import ninja_syntax
 import requests
-import splat
 import splat.scripts.split as split
 from splat.segtypes.common.codesubsegment import CommonSegCodeSubsegment
 from splat.segtypes.linker_entry import LinkerEntry
@@ -95,27 +94,12 @@ OK_PATH = f"build/{BASENAME}.ok"
 
 GAME_VERSION_DEFINE = f"-DGAME_VERSION=GAME_VERSION_{GAME_VERSION.upper()}"
 
-IDO_DEFS = f"-D_LANGUAGE_C -D_DEBUG -DF3D_GBI {GAME_VERSION_DEFINE} -DBUILD_VERSION=VERSION_H"
+IDO_DEFS = f"-D_LANGUAGE_C $defs -DF3D_GBI {GAME_VERSION_DEFINE} -DBUILD_VERSION=VERSION_H"
 COMMON_INCLUDES = "-I include -I src -I ultralib/include -I ultralib/include/PR -I ultralib/src"
-
-# Stock libultra_d.a version H IDO flags from ultralib/makefiles/ido.mk
-LIBULTRA_INCLUDES = "-I include -I ultralib/include -I ultralib/include/compiler/ido -I ultralib/include/PR -I ultralib/src"
-LIBULTRA_CFLAGS = "-c -Wab,-r4300_mul -G 0 -nostdinc -Xcpluscomm -fullwarn -woff 516,649,838,712"
-LIBULTRA_ASFLAGS = "-c -Wab,-r4300_mul -G 0 -nostdinc -woff 516,649,838,712"
-LIBULTRA_VERSION_DEFS = "-DBUILD_VERSION=VERSION_H -DBUILD_VERSION_STRING=\\\"2.0H\\\""
-LIBULTRA_DEFAULT_DEFS = f"-D_MIPS_SZLONG=32 -DF3DEX_GBI {LIBULTRA_VERSION_DEFS} -non_shared -D_DEBUG"
-LIBULTRA_NODEBUG_DEFS = f"-D_MIPS_SZLONG=32 -DF3DEX_GBI {LIBULTRA_VERSION_DEFS} -non_shared -DNDEBUG"
-LIBULTRA_DEFAULT_OPT_FLAGS = "-O1 -g2"
-LIBULTRA_DEFAULT_ASOPT_FLAGS = "-O0 -g2"
-LIBULTRA_DEFAULT_MIPS_FLAGS = "-mips2 -o32"
-LIBULTRA_MIPS3_FLAGS = "-mips3 -32"
-LIBULTRA_MATCHING_MIPS2_G1_FLAGS = "-mips2 -g1 -32"
-LIBULTRA_O3_DIRS = ["audio", "gt", "gu", "mgu", "rg", "sched", "sp"]
 
 CROSS_AS = preferred_tool(["mips-linux-gnu-as", "mips64-linux-gnu-as", "mips64-elf-as"])
 CROSS = CROSS_AS.removesuffix("as")
 CROSS_LD = f"{CROSS}ld"
-CROSS_STRIP = f"{CROSS}strip"
 CROSS_OBJCOPY = f"{CROSS}objcopy"
 CPP = preferred_tool([f"{CROSS}cpp", "clang", "cpp"])
 CPP_FLAGS = "-E -P -x c" if CPP == "clang" else "-P"
@@ -335,169 +319,20 @@ def generate_trouble_asset_headers():
     )
 
 
-def get_libultra_c_flags(c_path: Path) -> Dict[str, str]:
-    opt_level = LIBULTRA_DEFAULT_OPT_FLAGS
-    mips = LIBULTRA_DEFAULT_MIPS_FLAGS
-
-    parts = c_path.parts
-    if "libc" in parts:
-        opt_level = "-O3"
-
-        if c_path.stem in ["ll", "llbit", "llcvt"]:
-            opt_level = LIBULTRA_DEFAULT_OPT_FLAGS
-            mips = LIBULTRA_MIPS3_FLAGS
-        # Matching exceptions observed in the ROM
-        elif c_path.stem in ["ldiv", "sprintf", "syncprintf", "xldtob", "xlitob", "xprintf"]:
-            opt_level = "-O2 -g2"
-            mips = "-mips2 -32"
-        elif c_path.stem == "string":
-            opt_level = "-g2"
-    elif "ultralib" in parts:
-        source_dir = c_path.parent.name
-
-        if (source_dir == "audio" and c_path.stem in ["bnkf", "heapalloc", "heapinit"]) or (
-            source_dir == "io" and c_path.stem == "aisetfreq"
-        ):
-            opt_level = ""
-            mips = LIBULTRA_MATCHING_MIPS2_G1_FLAGS
-        elif source_dir == "audio" and c_path.stem == "csplayer":
-            opt_level = ""
-            mips = "-mips1 -g1 -32"
-        elif source_dir == "audio" and c_path.stem == "seqplayer":
-            opt_level = "-O1 -g2"
-        elif source_dir == "audio" and c_path.stem in [
-            "seqpsetbank",
-            "seqpsetvol",
-            "seqpsetfxmix",
-            "seqpgetstate",
-            "seqpsetseq",
-            "seqpplay",
-            "seqpstop",
-            "seqpsetchlvol",
-            "seqpsetpan",
-        ]:
-            opt_level = "-O2 -g2"
-            mips = "-mips2 -32"
-        elif source_dir == "audio" and c_path.stem in [
-            "auxbus",
-            "cents2ratio",
-            "copy",
-            "cseq",
-            "drvrnew",
-            "event",
-            "env",
-            "filter",
-            "load",
-            "mainbus",
-            "reverb",
-            "resample",
-            "save",
-            "seq",
-            "sl",
-            "synallocvoice",
-            "synallocfx",
-            "synstartvoiceparam",
-            "syndelete",
-            "synfreevoice",
-            "synsetfxmix",
-            "synsetpitch",
-            "synsetpan",
-            "synsetpriority",
-            "synsetvol",
-            "synstopvoice",
-            "synthesizer",
-        ]:
-            opt_level = "-O1 -g2"
-        elif source_dir == "sp" and c_path.stem in ["sprite", "clearattribute", "setattribute", "color", "spscale"]:
-            opt_level = "-g2"
-        elif source_dir == "gu" and c_path.stem in [
-            "perspective",
-            "ortho",
-            "rotate",
-            "scale",
-            "translate",
-            "lookat",
-            "mtxutil",
-            "normalize",
-        ]:
-            opt_level = "-g2"
-        elif source_dir == "gu" and c_path.stem in ["cosf", "sinf"]:
-            opt_level = "-g2"
-        elif source_dir in LIBULTRA_O3_DIRS:
-            opt_level = "-O3"
-        elif c_path.stem == "initialize_isv":
-            opt_level = "-O2"
-
-    return {"opt_flags": opt_level, "mips": mips}
-
-
-def get_libultra_c_defs(c_path: Path) -> str:
-    if "ultralib" in c_path.parts and c_path.parent.name == "audio" and c_path.stem == "csplayer":
-        return LIBULTRA_NODEBUG_DEFS
-
-    if "ultralib" in c_path.parts and c_path.parent.name == "sp" and c_path.stem == "sprite":
-        return LIBULTRA_DEFAULT_DEFS.replace("-DF3DEX_GBI", "-DF3D_GBI")
-
-    return LIBULTRA_DEFAULT_DEFS
-
-
-def build_c_segment(entry: any, build):
-    opt_level = OPT_FLAGS
-
-    c_path = entry.src_paths[0]
-    if "libc" in c_path.parts or "ultralib" in c_path.parts:
-        libultra_flags = get_libultra_c_flags(c_path)
-        build(
-            entry.object_path,
-            entry.src_paths,
-            "cc_libultra",
-            variables={
-                "opt_flags": libultra_flags["opt_flags"],
-                "mips": libultra_flags["mips"],
-                "defs": get_libultra_c_defs(c_path),
-                "ido": IDO_CC,
-            },
-        )
-    else:
-        build(
-            entry.object_path,
-            entry.src_paths,
-            "cc",
-            implicit=[ASM_PROCESSOR_PRELUDE],
-            variables={"flags": opt_level},
-        )
-
-def create_build_script(linker_entries: List[LinkerEntry]):
+def create_build_script(linker_entries: List[LinkerEntry], ninja: ninja_syntax.Writer):
     built_objects: Set[Path] = set()
+    archives: Set[Path] = set()
 
-    def build(
-        object_paths: Union[Path, List[Path]],
-        src_paths: List[Path],
-        task: str,
-        variables: Dict[str, str] = {},
-        implicit: List[str] = [],
-        implicit_outputs: List[str] = [],
-    ):
-        if not isinstance(object_paths, list):
-            object_paths = [object_paths]
+    ninja.rule(
+        "libultra",
+        description="build $target 2.0H",
+        command=(
+            f"make -B -j{min(os.cpu_count() or 1, 8)} -C ultralib VERSION=H MODERN_LD=1"
+            " BUILD_ROOT=../build/ultralib BASE_DIR=../build/ultralib/extracted"
+            f' CROSS={CROSS} COMPILER_DIR="{IDO_CC.resolve().parent}" TARGET=$target BUILD_AR=../$out'
+        ),
+    )
 
-        object_strs = [str(obj) for obj in object_paths]
-
-        for object_path in object_paths:
-            if object_path.suffix == ".o":
-                built_objects.add(object_path)
-            ninja.build(
-                outputs=object_strs,
-                rule=task,
-                inputs=[str(s) for s in src_paths],
-                implicit=implicit,
-                variables=variables,
-                implicit_outputs=implicit_outputs,
-            )
-
-    ninja = ninja_syntax.Writer(open(str(ROOT / "build.ninja"), "w"), width=96)
-
-    # Rules
     ninja.rule(
         "bin",
         description="bin $in",
@@ -511,31 +346,22 @@ def create_build_script(linker_entries: List[LinkerEntry]):
     )
 
     ninja.rule(
-        "as_libultra",
-        description="as $in",
-        command=f"{IDO_CC} {LIBULTRA_ASFLAGS} {LIBULTRA_DEFAULT_MIPS_FLAGS} {LIBULTRA_DEFAULT_DEFS} {LIBULTRA_DEFAULT_ASOPT_FLAGS} $in {LIBULTRA_INCLUDES} -o $out && {O32_TOOL} $out && {CROSS_STRIP} $out -N asdasdasdasd"
-    )
-
-    ninja.rule(
         "cc",
         description="cc $in",
         command=(
             f"{CPP} {CPP_FLAGS} {COMMON_INCLUDES} {IDO_DEFS} -MM -MF $out.d -MT $out $in"
-            f" && {PYTHON} tools/asm_processor/build.py --input-enc=utf-8 --output-enc=EUC-JP --asm-prelude {ASM_PROCESSOR_PRELUDE} {IDO_CC} -- {CROSS_AS} {AS_FLAGS} -- -G 0 -non_shared -fullwarn {GAME_WARNING_SUPPRESSIONS} -verbose -Xcpluscomm -nostdinc -Wab,-r4300_mul $flags {MIPS_FLAGS} {COMMON_INCLUDES} {IDO_DEFS} -c -o $out $in"
+            f" && {PYTHON} tools/asm_processor/build.py --input-enc=utf-8 --output-enc=EUC-JP"
+            f" --asm-prelude {ASM_PROCESSOR_PRELUDE} {IDO_CC} -- {CROSS_AS} {AS_FLAGS} --"
+            f" -G 0 -non_shared -fullwarn {GAME_WARNING_SUPPRESSIONS} -verbose -Xcpluscomm -nostdinc"
+            f" -Wab,-r4300_mul $flags {MIPS_FLAGS} {COMMON_INCLUDES} {IDO_DEFS} -c -o $out $in"
         ),
         depfile="$out.d"
     )
 
     ninja.rule(
-        "cc_libultra",
-        description="cc $in",
-        command=f"$ido {LIBULTRA_CFLAGS} $mips $defs $opt_flags $in {LIBULTRA_INCLUDES} -o $out && {O32_TOOL} $out"
-    )
-
-    ninja.rule(
         "ld",
         description="link $out",
-        command=f"{CROSS_LD} -T versions/{GAME_VERSION}/undefined_syms.txt -Map $mapfile -T $in -o $out",
+        command=f"{CROSS_LD} -Map {MAP_PATH} -T $in -o $out",
     )
 
     ninja.rule(
@@ -545,56 +371,60 @@ def create_build_script(linker_entries: List[LinkerEntry]):
     )
 
     ninja.rule(
-        "elf",
-        description="elf $out",
-        command=f"{CROSS_OBJCOPY} $in $out -O binary",
-    )
-
-    ninja.rule(
         "z64",
         description="rom $out",
         command=f"{CROSS_OBJCOPY} $in $out -O binary",
     )
 
     for entry in linker_entries:
-        seg = entry.segment
-
-        if entry.object_path is None:
+        if entry.object_path is None or entry.object_path in built_objects:
             continue
 
-        if entry.object_path in built_objects:
+        source = entry.src_paths[0]
+        if entry.segment.type == "lib":
+            archives.add(source.with_suffix(".a"))
             continue
 
-        if seg.type[0] == ".":
-            if entry.src_paths and entry.src_paths[0].suffix == ".c":
-                build_c_segment(entry, build)
-            elif entry.src_paths and entry.src_paths[0].suffix == ".s":
-                build(entry.object_path, entry.src_paths, "as")
-            continue
-
-        if isinstance(seg, splat.segtypes.n64.header.N64SegHeader):
-            build(entry.object_path, entry.src_paths, "as")
-        elif isinstance(seg, splat.segtypes.common.asm.CommonSegAsm) or isinstance(
-            seg, splat.segtypes.common.data.CommonSegData
-        ):
-            build(entry.object_path, entry.src_paths, "as")
-        elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
-            build_c_segment(entry, build)
-        elif isinstance(seg, splat.segtypes.common.textbin.CommonSegTextbin):
-            if seg.sibling is None:
-                build(entry.object_path, entry.src_paths, "as")
-        elif isinstance(seg, splat.segtypes.common.bin.CommonSegBin):
-            build(entry.object_path, entry.src_paths, "bin")
+        built_objects.add(entry.object_path)
+        obj = str(entry.object_path)
+        if source.suffix == ".c":
+            if source == Path("src/ultralib/audio/csplayer.c"):
+                variables = {"flags": "-O1 -g1", "defs": "-DNDEBUG"}
+            else:
+                variables = {"flags": OPT_FLAGS, "defs": "-D_DEBUG"}
+            ninja.build(obj, "cc", str(source), implicit=[ASM_PROCESSOR_PRELUDE, str(IDO_CC)], variables=variables)
+        elif source.suffix == ".s":
+            ninja.build(obj, "as", str(source), implicit=str(O32_TOOL))
+        elif source.suffix == ".bin":
+            ninja.build(obj, "bin", str(source))
         else:
-            print(f"ERROR: Unsupported build segment type {seg.type}")
-            sys.exit(1)
+            sys.exit(f"Unsupported source: {source}")
+
+    sdk_sources = sorted(
+        str(path)
+        for directory in ("ultralib/src", "ultralib/include")
+        for path in Path(directory).rglob("*")
+        if path.suffix in (".c", ".s", ".h", ".inc")
+    )
+    for archive in sorted(archives):
+        manifest = Path("ultralib/base/H") / f"{archive.stem}.txt"
+        if not manifest.is_file():
+            sys.exit(f"Missing {manifest}")
+        ninja.build(
+            str(archive), "libultra",
+            implicit=[
+                "ultralib/Makefile", "ultralib/makefiles/ido.mk",
+                "ultralib/tools/compile_sjis.py", "ultralib/tools/shiftjis_conv.py",
+                str(O32_TOOL), str(IDO_CC), str(manifest), *sdk_sources,
+            ],
+            variables={"target": archive.stem},
+        )
 
     ninja.build(
         ELF_PATH,
         "ld",
-        LD_PATH,
-        implicit=[str(obj) for obj in sorted(built_objects)] + [f"versions/{GAME_VERSION}/undefined_syms.txt"],
-        variables={"mapfile": MAP_PATH},
+        [LD_PATH, *map(str, sorted(archives))],
+        implicit=[str(obj) for obj in sorted(built_objects)],
     )
 
     ninja.build(
@@ -683,7 +513,8 @@ if __name__ == "__main__":
             generate_trouble_asset_headers()
 
         linker_entries = split.linker_writer.entries
-        create_build_script(linker_entries)
+        with (ROOT / "build.ninja").open("w") as f:
+            create_build_script(linker_entries, ninja_syntax.Writer(f, width=96))
         write_permuter_settings()
 
     if args.build:

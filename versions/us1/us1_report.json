@@ -1,15 +1,15 @@
 {
   "measures": {
     "fuzzy_match_percent": 100.0,
-    "total_code": "1994304",
-    "matched_code": "1994304",
+    "total_code": "1994400",
+    "matched_code": "1994400",
     "matched_code_percent": 100.0,
     "matched_data_percent": 100.0,
-    "total_functions": 4707,
-    "matched_functions": 4707,
+    "total_functions": 4700,
+    "matched_functions": 4700,
     "matched_functions_percent": 100.0,
     "complete_data_percent": 100.0,
-    "total_units": 354
+    "total_units": 356
   },
   "units": [
     {
@@ -16793,7 +16793,7 @@
       }
     },
     {
-      "name": "ultralib/io/viblack",
+      "name": "libultra_d.a(viblack.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "128",
@@ -16834,7 +16834,7 @@
       }
     },
     {
-      "name": "ultralib/io/viswapbuf",
+      "name": "libultra_d.a(viswapbuf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -16882,15 +16882,15 @@
       }
     },
     {
-      "name": "ultralib/os/initialize",
+      "name": "libultra_d.a(initialize.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1312",
         "matched_code": "1312",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
@@ -16920,11 +16920,19 @@
       ],
       "functions": [
         {
-          "name": "__osInitialize_common",
-          "size": "1312",
+          "name": "osInitialize",
+          "size": "1296",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148110160"
+          }
+        },
+        {
+          "name": "ptstart",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148111456"
           }
         }
       ],
@@ -16937,7 +16945,7 @@
       }
     },
     {
-      "name": "ultralib/os/createthread",
+      "name": "libultra_d.a(createthread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "432",
@@ -16978,7 +16986,7 @@
       }
     },
     {
-      "name": "ultralib/os/startthread",
+      "name": "libultra_d.a(startthread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "416",
@@ -17019,7 +17027,7 @@
       }
     },
     {
-      "name": "ultralib/io/vimgr",
+      "name": "libultra_d.a(vimgr.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1024",
@@ -17074,7 +17082,48 @@
       }
     },
     {
-      "name": "ultralib/io/visetmode",
+      "name": "libultra_d.a(parameters.o)",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148113344"
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "$_static_symbol_80099BC0_build/lib/libultra_d.a(parameters.o)_.text",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148113344"
+          }
+        }
+      ],
+      "metadata": {
+        "module_name": ".main",
+        "module_id": 2,
+        "progress_categories": [
+          "segment_main"
+        ]
+      }
+    },
+    {
+      "name": "libultra_d.a(visetmode.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "208",
@@ -17122,7 +17171,7 @@
       }
     },
     {
-      "name": "ultralib/io/pimgr",
+      "name": "libultra_d.a(pimgr.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "816",
@@ -17177,7 +17226,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmonmain",
+      "name": "libultra_d.a(rmonmain.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1088",
@@ -17263,7 +17312,7 @@
       }
     },
     {
-      "name": "ultralib/os/setthreadpri",
+      "name": "libultra_d.a(setthreadpri.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "304",
@@ -17304,7 +17353,7 @@
       }
     },
     {
-      "name": "ultralib/os/virtualtophysical",
+      "name": "libultra_d.a(virtualtophysical.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -17345,7 +17394,7 @@
       }
     },
     {
-      "name": "ultralib/os/createmesgqueue",
+      "name": "libultra_d.a(createmesgqueue.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -17386,7 +17435,7 @@
       }
     },
     {
-      "name": "ultralib/os/seteventmesg",
+      "name": "libultra_d.a(seteventmesg.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -17434,7 +17483,7 @@
       }
     },
     {
-      "name": "ultralib/io/visetspecial",
+      "name": "libultra_d.a(visetspecial.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "544",
@@ -17475,7 +17524,7 @@
       }
     },
     {
-      "name": "ultralib/io/visetevent",
+      "name": "libultra_d.a(visetevent.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "208",
@@ -17523,7 +17572,7 @@
       }
     },
     {
-      "name": "ultralib/io/contreaddata",
+      "name": "libultra_d.a(contreaddata.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "656",
@@ -17572,7 +17621,7 @@
       }
     },
     {
-      "name": "ultralib/os/recvmesg",
+      "name": "libultra_d.a(recvmesg.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "400",
@@ -17613,7 +17662,7 @@
       }
     },
     {
-      "name": "ultralib/os/writebackdcacheall",
+      "name": "libultra_d.a(writebackdcacheall.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -17654,7 +17703,7 @@
       }
     },
     {
-      "name": "ultralib/io/sptask",
+      "name": "libultra_d.a(sptask.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1040",
@@ -17685,7 +17734,7 @@
       ],
       "functions": [
         {
-          "name": "$_static_symbol_8009AED0_build/src/ultralib/io/sptask.c.o_.text",
+          "name": "$_static_symbol_8009AED0_build/lib/libultra_d.a(sptask.o)_.text",
           "size": "324",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -17718,7 +17767,7 @@
       }
     },
     {
-      "name": "ultralib/io/controller",
+      "name": "libultra_d.a(controller.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1024",
@@ -17789,7 +17838,7 @@
       }
     },
     {
-      "name": "ultralib/os/invaldcache",
+      "name": "libultra_d.a(invaldcache.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -17830,7 +17879,7 @@
       }
     },
     {
-      "name": "ultralib/io/pidma",
+      "name": "libultra_d.a(pidma.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "576",
@@ -17871,7 +17920,7 @@
       }
     },
     {
-      "name": "ultralib/debug/assert",
+      "name": "libultra_d.a(assert.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -17919,7 +17968,7 @@
       }
     },
     {
-      "name": "ultralib/audio/sl",
+      "name": "libultra_d.a(sl.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "272",
@@ -17991,7 +18040,7 @@
       }
     },
     {
-      "name": "ultralib/audio/heapalloc",
+      "name": "libultra_d.a(heapalloc.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "336",
@@ -18039,7 +18088,7 @@
       }
     },
     {
-      "name": "ultralib/audio/heapinit",
+      "name": "libultra_d.a(heapinit.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -18080,15 +18129,15 @@
       }
     },
     {
-      "name": "ultralib/audio/bnkf",
+      "name": "libultra_d.a(bnkf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1136",
         "matched_code": "1136",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 6,
-        "matched_functions": 6,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
@@ -18113,42 +18162,10 @@
         },
         {
           "name": "alBnkfNew",
-          "size": "240",
+          "size": "1036",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148121924"
-          }
-        },
-        {
-          "name": "_bnkfPatchBank",
-          "size": "280",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148122164"
-          }
-        },
-        {
-          "name": "_bnkfPatchInst",
-          "size": "196",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148122444"
-          }
-        },
-        {
-          "name": "_bnkfPatchSound",
-          "size": "160",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148122640"
-          }
-        },
-        {
-          "name": "_bnkfPatchWaveTable",
-          "size": "160",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148122800"
           }
         }
       ],
@@ -18161,7 +18178,7 @@
       }
     },
     {
-      "name": "ultralib/io/aisetfreq",
+      "name": "libultra_d.a(aisetfreq.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "720",
@@ -18258,7 +18275,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpsetbank",
+      "name": "libultra_d.a(seqpsetbank.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -18299,7 +18316,7 @@
       }
     },
     {
-      "name": "ultralib/os/sendmesg",
+      "name": "libultra_d.a(sendmesg.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "400",
@@ -18340,7 +18357,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpsetvol",
+      "name": "libultra_d.a(seqpsetvol.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -18381,7 +18398,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpsetfxmix",
+      "name": "libultra_d.a(seqpsetfxmix.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -18422,7 +18439,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synthesizer",
+      "name": "libultra_d.a(synthesizer.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2352",
@@ -18518,7 +18535,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpgetstate",
+      "name": "libultra_d.a(seqpgetstate.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -18559,7 +18576,7 @@
       }
     },
     {
-      "name": "ultralib/audio/cseq",
+      "name": "libultra_d.a(cseq.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "3856",
@@ -18671,7 +18688,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpsetseq",
+      "name": "libultra_d.a(seqpsetseq.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -18712,7 +18729,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpplay",
+      "name": "libultra_d.a(seqpplay.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -18753,7 +18770,7 @@
       }
     },
     {
-      "name": "ultralib/io/aisetnextbuf",
+      "name": "libultra_d.a(aisetnextbuf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "272",
@@ -18801,7 +18818,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpstop",
+      "name": "libultra_d.a(seqpstop.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -18842,7 +18859,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpsetchlvol",
+      "name": "libultra_d.a(seqpsetchlvol.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -18883,7 +18900,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqpsetpan",
+      "name": "libultra_d.a(seqpsetpan.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -18924,7 +18941,7 @@
       }
     },
     {
-      "name": "ultralib/sp/sprite",
+      "name": "libultra_d.a(sprite.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16656",
@@ -19026,7 +19043,7 @@
       }
     },
     {
-      "name": "ultralib/sp/clearattribute",
+      "name": "libultra_d.a(clearattribute.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -19067,7 +19084,7 @@
       }
     },
     {
-      "name": "ultralib/sp/setattribute",
+      "name": "libultra_d.a(setattribute.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -19108,7 +19125,7 @@
       }
     },
     {
-      "name": "ultralib/sp/color",
+      "name": "libultra_d.a(color.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -19149,7 +19166,7 @@
       }
     },
     {
-      "name": "ultralib/sp/spscale",
+      "name": "libultra_d.a(spscale.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -19190,7 +19207,7 @@
       }
     },
     {
-      "name": "libc/ll",
+      "name": "libultra_d.a(ll.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "880",
@@ -19303,7 +19320,7 @@
       }
     },
     {
-      "name": "ultralib/io/conteepprobe",
+      "name": "libultra_d.a(conteepprobe.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "128",
@@ -19344,7 +19361,7 @@
       }
     },
     {
-      "name": "ultralib/io/conteeplongread",
+      "name": "libultra_d.a(conteeplongread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "336",
@@ -19385,7 +19402,7 @@
       }
     },
     {
-      "name": "ultralib/io/conteeplongwrite",
+      "name": "libultra_d.a(conteeplongwrite.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "336",
@@ -19426,7 +19443,7 @@
       }
     },
     {
-      "name": "ultralib/gu/perspective",
+      "name": "libultra_d.a(perspective.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "768",
@@ -19482,7 +19499,7 @@
       }
     },
     {
-      "name": "ultralib/gu/ortho",
+      "name": "libultra_d.a(ortho.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "480",
@@ -19531,7 +19548,7 @@
       }
     },
     {
-      "name": "ultralib/gu/translate",
+      "name": "libultra_d.a(translate.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -19580,7 +19597,7 @@
       }
     },
     {
-      "name": "ultralib/gu/rotate",
+      "name": "libultra_d.a(rotate.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "624",
@@ -19636,7 +19653,7 @@
       }
     },
     {
-      "name": "ultralib/gu/scale",
+      "name": "libultra_d.a(scale.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -19685,7 +19702,7 @@
       }
     },
     {
-      "name": "ultralib/gu/lookat",
+      "name": "libultra_d.a(lookat.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1136",
@@ -19734,7 +19751,7 @@
       }
     },
     {
-      "name": "libc/sprintf",
+      "name": "libultra_d.a(sprintf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "208",
@@ -19775,7 +19792,7 @@
       }
     },
     {
-      "name": "ultralib/gu/sqrtf",
+      "name": "libultra_d.a(sqrtf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -19816,7 +19833,7 @@
       }
     },
     {
-      "name": "ultralib/os/gettime",
+      "name": "libultra_d.a(gettime.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "208",
@@ -19857,7 +19874,7 @@
       }
     },
     {
-      "name": "libc/syncprintf",
+      "name": "libultra_d.a(syncprintf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1088",
@@ -19888,7 +19905,7 @@
       ],
       "functions": [
         {
-          "name": "$_static_symbol_800A57F0_build/src/libc/syncprintf.c.o_.text",
+          "name": "$_static_symbol_800A57F0_build/lib/libultra_d.a(syncprintf.o)_.text",
           "size": "836",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -19921,7 +19938,7 @@
       }
     },
     {
-      "name": "libc/string",
+      "name": "libultra_d.a(string.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "256",
@@ -19978,7 +19995,7 @@
       }
     },
     {
-      "name": "ultralib/io/vi",
+      "name": "libultra_d.a(vi.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "352",
@@ -20026,7 +20043,7 @@
       }
     },
     {
-      "name": "ultralib/os/interrupt",
+      "name": "libultra_d.a(interrupt.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -20075,7 +20092,7 @@
       }
     },
     {
-      "name": "ultralib/error/errorasm",
+      "name": "libultra_d.a(errorasm.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -20116,15 +20133,15 @@
       }
     },
     {
-      "name": "ultralib/os/exceptasm",
+      "name": "libultra_d.a(exceptasm.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "3744",
         "matched_code": "3744",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 10,
-        "matched_functions": 10,
+        "total_functions": 11,
+        "matched_functions": 11,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
@@ -20187,10 +20204,18 @@
         },
         {
           "name": "send_mesg",
-          "size": "252",
+          "size": "196",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148166036"
+          }
+        },
+        {
+          "name": "handle_CpU",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148166232"
           }
         },
         {
@@ -20243,7 +20268,7 @@
       }
     },
     {
-      "name": "ultralib/os/setsr",
+      "name": "libultra_d.a(setsr.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -20284,7 +20309,7 @@
       }
     },
     {
-      "name": "ultralib/os/getsr",
+      "name": "libultra_d.a(getsr.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -20325,7 +20350,7 @@
       }
     },
     {
-      "name": "ultralib/os/setfpccsr",
+      "name": "libultra_d.a(setfpccsr.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -20366,7 +20391,7 @@
       }
     },
     {
-      "name": "ultralib/io/sirawread",
+      "name": "libultra_d.a(sirawread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -20414,7 +20439,7 @@
       }
     },
     {
-      "name": "ultralib/io/sirawwrite",
+      "name": "libultra_d.a(sirawwrite.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -20462,7 +20487,7 @@
       }
     },
     {
-      "name": "ultralib/os/writebackdcache",
+      "name": "libultra_d.a(writebackdcache.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "128",
@@ -20503,7 +20528,7 @@
       }
     },
     {
-      "name": "ultralib/os/invalicache",
+      "name": "libultra_d.a(invalicache.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "128",
@@ -20544,7 +20569,7 @@
       }
     },
     {
-      "name": "ultralib/os/maptlbrdb",
+      "name": "libultra_d.a(maptlbrdb.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -20585,7 +20610,7 @@
       }
     },
     {
-      "name": "ultralib/io/pirawread",
+      "name": "libultra_d.a(pirawread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -20633,7 +20658,7 @@
       }
     },
     {
-      "name": "libc/bzero",
+      "name": "libultra_d.a(bzero.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -20657,7 +20682,7 @@
       ],
       "functions": [
         {
-          "name": "bzero",
+          "name": "blkclr",
           "size": "192",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -20674,7 +20699,7 @@
       }
     },
     {
-      "name": "ultralib/os/thread",
+      "name": "libultra_d.a(thread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -20722,7 +20747,7 @@
       }
     },
     {
-      "name": "ultralib/os/timerintr",
+      "name": "libultra_d.a(timerintr.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1456",
@@ -20801,7 +20826,7 @@
       }
     },
     {
-      "name": "ultralib/os/getthreadpri",
+      "name": "libultra_d.a(getthreadpri.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -20842,7 +20867,7 @@
       }
     },
     {
-      "name": "ultralib/io/vigetcurrcontext",
+      "name": "libultra_d.a(vigetcurrcontext.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -20883,7 +20908,7 @@
       }
     },
     {
-      "name": "ultralib/io/viswapcontext",
+      "name": "libultra_d.a(viswapcontext.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "896",
@@ -20924,7 +20949,7 @@
       }
     },
     {
-      "name": "ultralib/os/getcount",
+      "name": "libultra_d.a(getcount.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -20965,7 +20990,7 @@
       }
     },
     {
-      "name": "ultralib/io/cartrominit",
+      "name": "libultra_d.a(cartrominit.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "272",
@@ -21013,7 +21038,7 @@
       }
     },
     {
-      "name": "ultralib/io/leodiskinit",
+      "name": "libultra_d.a(leodiskinit.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "288",
@@ -21061,7 +21086,7 @@
       }
     },
     {
-      "name": "ultralib/io/piacs",
+      "name": "libultra_d.a(piacs.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -21132,7 +21157,7 @@
       }
     },
     {
-      "name": "ultralib/io/pirawdma",
+      "name": "libultra_d.a(pirawdma.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "480",
@@ -21173,7 +21198,7 @@
       }
     },
     {
-      "name": "ultralib/io/epirawdma",
+      "name": "libultra_d.a(epirawdma.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "928",
@@ -21214,7 +21239,7 @@
       }
     },
     {
-      "name": "ultralib/io/devmgr",
+      "name": "libultra_d.a(devmgr.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1232",
@@ -21262,7 +21287,7 @@
       }
     },
     {
-      "name": "ultralib/os/rdbsend",
+      "name": "libultra_d.a(rdbsend.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "784",
@@ -21310,7 +21335,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmonmisc",
+      "name": "libultra_d.a(rmonmisc.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "432",
@@ -21389,7 +21414,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmonsio",
+      "name": "libultra_d.a(rmonsio.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "592",
@@ -21461,7 +21486,7 @@
       }
     },
     {
-      "name": "ultralib/io/sprawread",
+      "name": "libultra_d.a(sprawread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -21509,7 +21534,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmonmem",
+      "name": "libultra_d.a(rmonmem.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2528",
@@ -21644,7 +21669,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmonbrk",
+      "name": "libultra_d.a(rmonbrk.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "3200",
@@ -21682,7 +21707,7 @@
       ],
       "functions": [
         {
-          "name": "$_static_symbol_800A9B00_build/src/ultralib/rmon/rmonbrk.c.o_.text",
+          "name": "$_static_symbol_800A9B00_build/lib/libultra_d.a(rmonbrk.o)_.text",
           "size": "492",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -21771,7 +21796,7 @@
       }
     },
     {
-      "name": "ultralib/os/probetlb",
+      "name": "libultra_d.a(probetlb.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -21812,7 +21837,7 @@
       }
     },
     {
-      "name": "ultralib/io/siacs",
+      "name": "libultra_d.a(siacs.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -21883,7 +21908,7 @@
       }
     },
     {
-      "name": "ultralib/io/sirawdma",
+      "name": "libultra_d.a(sirawdma.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "240",
@@ -21931,7 +21956,7 @@
       }
     },
     {
-      "name": "libc/bcopy",
+      "name": "libultra_d.a(bcopy.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "864",
@@ -21972,7 +21997,7 @@
       }
     },
     {
-      "name": "ultralib/io/spsetstat",
+      "name": "libultra_d.a(spsetstat.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -22013,7 +22038,7 @@
       }
     },
     {
-      "name": "ultralib/io/spsetpc",
+      "name": "libultra_d.a(spsetpc.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -22054,7 +22079,7 @@
       }
     },
     {
-      "name": "ultralib/io/sprawdma",
+      "name": "libultra_d.a(sprawdma.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "304",
@@ -22102,7 +22127,7 @@
       }
     },
     {
-      "name": "ultralib/io/sp",
+      "name": "libultra_d.a(sp.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -22143,7 +22168,7 @@
       }
     },
     {
-      "name": "ultralib/os/settimer",
+      "name": "libultra_d.a(settimer.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "272",
@@ -22184,7 +22209,7 @@
       }
     },
     {
-      "name": "ultralib/os/jammesg",
+      "name": "libultra_d.a(jammesg.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "400",
@@ -22225,7 +22250,7 @@
       }
     },
     {
-      "name": "ultralib/io/pigetcmdq",
+      "name": "libultra_d.a(pigetcmdq.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -22266,7 +22291,7 @@
       }
     },
     {
-      "name": "ultralib/debug/assertbreak",
+      "name": "libultra_d.a(assertbreak.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -22307,7 +22332,7 @@
       }
     },
     {
-      "name": "ultralib/audio/syndelete",
+      "name": "libultra_d.a(syndelete.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -22348,7 +22373,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seqplayer",
+      "name": "libultra_d.a(seqplayer.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "9456",
@@ -22516,22 +22541,22 @@
       }
     },
     {
-      "name": "ultralib/audio/event",
+      "name": "libultra_d.a(event.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "1168",
-        "matched_code": "1168",
+        "total_code": "1056",
+        "matched_code": "1056",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 6,
-        "matched_functions": 6,
+        "total_functions": 5,
+        "matched_functions": 5,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1168",
+          "size": "1056",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148194112"
@@ -22578,7 +22603,40 @@
           "metadata": {
             "virtual_address": "2148194960"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "module_name": ".main",
+        "module_id": 2,
+        "progress_categories": [
+          "segment_main"
+        ]
+      }
+    },
+    {
+      "name": "libultra_d.a(synaddplayer.o)",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148195168"
+          }
+        }
+      ],
+      "functions": [
         {
           "name": "alSynAddPlayer",
           "size": "112",
@@ -22597,7 +22655,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synstopvoice",
+      "name": "libultra_d.a(synstopvoice.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "208",
@@ -22638,7 +22696,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synfreevoice",
+      "name": "libultra_d.a(synfreevoice.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "256",
@@ -22679,7 +22737,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synsetvol",
+      "name": "libultra_d.a(synsetvol.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "240",
@@ -22720,7 +22778,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synsetpitch",
+      "name": "libultra_d.a(synsetpitch.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -22761,7 +22819,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synallocvoice",
+      "name": "libultra_d.a(synallocvoice.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "864",
@@ -22810,7 +22868,7 @@
       }
     },
     {
-      "name": "ultralib/audio/cents2ratio",
+      "name": "libultra_d.a(cents2ratio.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -22858,7 +22916,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synstartvoiceparam",
+      "name": "libultra_d.a(synstartvoiceparam.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "336",
@@ -22899,7 +22957,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synsetpan",
+      "name": "libultra_d.a(synsetpan.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -22940,7 +22998,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synsetfxmix",
+      "name": "libultra_d.a(synsetfxmix.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "256",
@@ -22981,7 +23039,7 @@
       }
     },
     {
-      "name": "ultralib/os/setintmask",
+      "name": "libultra_d.a(setintmask.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -23029,7 +23087,7 @@
       }
     },
     {
-      "name": "ultralib/audio/drvrnew",
+      "name": "libultra_d.a(drvrnew.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2720",
@@ -23140,7 +23198,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synallocfx",
+      "name": "libultra_d.a(synallocfx.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "256",
@@ -23181,7 +23239,7 @@
       }
     },
     {
-      "name": "ultralib/audio/mainbus",
+      "name": "libultra_d.a(mainbus.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "560",
@@ -23230,15 +23288,15 @@
       }
     },
     {
-      "name": "ultralib/audio/load",
+      "name": "libultra_d.a(load.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "4576",
         "matched_code": "4576",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
-        "matched_functions": 4,
+        "total_functions": 3,
+        "matched_functions": 3,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
@@ -23271,18 +23329,10 @@
         },
         {
           "name": "alLoadParam",
-          "size": "784",
+          "size": "1276",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148205044"
-          }
-        },
-        {
-          "name": "_decodeChunk",
-          "size": "492",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148205828"
           }
         }
       ],
@@ -23295,7 +23345,7 @@
       }
     },
     {
-      "name": "ultralib/audio/resample",
+      "name": "libultra_d.a(resample.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1120",
@@ -23351,15 +23401,15 @@
       }
     },
     {
-      "name": "ultralib/audio/env",
+      "name": "libultra_d.a(env.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "4864",
         "matched_code": "4864",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 7,
-        "matched_functions": 7,
+        "total_functions": 4,
+        "matched_functions": 4,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
@@ -23398,18 +23448,10 @@
         },
         {
           "name": "alEnvmixerParam",
-          "size": "428",
+          "size": "1516",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148209368"
-          }
-        },
-        {
-          "name": "_pullSubFrame",
-          "size": "1088",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148209796"
           }
         },
         {
@@ -23422,26 +23464,10 @@
         },
         {
           "name": "_ldexpf",
-          "size": "72",
+          "size": "1076",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148211228"
-          }
-        },
-        {
-          "name": "_getRate",
-          "size": "760",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148211300"
-          }
-        },
-        {
-          "name": "_getVol",
-          "size": "244",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148212060"
           }
         }
       ],
@@ -23454,7 +23480,7 @@
       }
     },
     {
-      "name": "ultralib/audio/auxbus",
+      "name": "libultra_d.a(auxbus.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "416",
@@ -23503,7 +23529,7 @@
       }
     },
     {
-      "name": "ultralib/audio/save",
+      "name": "libultra_d.a(save.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "480",
@@ -23559,7 +23585,7 @@
       }
     },
     {
-      "name": "ultralib/io/ai",
+      "name": "libultra_d.a(ai.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -23600,15 +23626,15 @@
       }
     },
     {
-      "name": "ultralib/io/conteepwrite",
+      "name": "libultra_d.a(conteepwrite.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1312",
         "matched_code": "1312",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
-        "matched_functions": 3,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
@@ -23625,18 +23651,10 @@
       "functions": [
         {
           "name": "osEepromWrite",
-          "size": "452",
+          "size": "732",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148213280"
-          }
-        },
-        {
-          "name": "__osPackEepWriteData",
-          "size": "280",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148213732"
           }
         },
         {
@@ -23657,15 +23675,15 @@
       }
     },
     {
-      "name": "ultralib/io/conteepread",
+      "name": "libultra_d.a(conteepread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "800",
         "matched_code": "800",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
-        "matched_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
         "matched_functions_percent": 100.0,
         "total_units": 1
       },
@@ -23689,18 +23707,10 @@
       "functions": [
         {
           "name": "osEepromRead",
-          "size": "520",
+          "size": "800",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148214592"
-          }
-        },
-        {
-          "name": "__osPackEepReadData",
-          "size": "280",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "virtual_address": "2148215112"
           }
         }
       ],
@@ -23713,7 +23723,7 @@
       }
     },
     {
-      "name": "ultralib/gu/mtxutil",
+      "name": "libultra_d.a(mtxutil.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "832",
@@ -23778,7 +23788,7 @@
       }
     },
     {
-      "name": "ultralib/gu/cosf",
+      "name": "libultra_d.a(cosf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "576",
@@ -23826,7 +23836,7 @@
       }
     },
     {
-      "name": "ultralib/gu/sinf",
+      "name": "libultra_d.a(sinf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "640",
@@ -23857,7 +23867,7 @@
       ],
       "functions": [
         {
-          "name": "__sinf",
+          "name": "fsin",
           "size": "640",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -23874,7 +23884,7 @@
       }
     },
     {
-      "name": "ultralib/gu/normalize",
+      "name": "libultra_d.a(normalize.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -23915,7 +23925,7 @@
       }
     },
     {
-      "name": "libc/xprintf",
+      "name": "libultra_d.a(xprintf.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "4672",
@@ -23970,7 +23980,7 @@
       }
     },
     {
-      "name": "ultralib/error/error",
+      "name": "libultra_d.a(error.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -24008,7 +24018,7 @@
       ],
       "functions": [
         {
-          "name": "$_static_symbol_800B4550_build/src/ultralib/error/error.c.o_.text",
+          "name": "$_static_symbol_800B4550_build/lib/libultra_d.a(error.o)_.text",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24025,7 +24035,7 @@
       }
     },
     {
-      "name": "ultralib/debug/kdebugserver",
+      "name": "libultra_d.a(kdebugserver.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "864",
@@ -24063,7 +24073,7 @@
       ],
       "functions": [
         {
-          "name": "$_static_symbol_800B45B0_build/src/ultralib/debug/kdebugserver.c.o_.text",
+          "name": "$_static_symbol_800B45B0_build/lib/libultra_d.a(kdebugserver.o)_.text",
           "size": "588",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24088,7 +24098,7 @@
       }
     },
     {
-      "name": "ultralib/host/readhost",
+      "name": "libultra_d.a(readhost.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "240",
@@ -24143,7 +24153,7 @@
       }
     },
     {
-      "name": "ultralib/os/initrdb",
+      "name": "libultra_d.a(initrdb.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -24191,7 +24201,7 @@
       }
     },
     {
-      "name": "ultralib/io/leointerrupt",
+      "name": "libultra_d.a(leointerrupt.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2400",
@@ -24239,7 +24249,7 @@
       }
     },
     {
-      "name": "ultralib/os/stopthread",
+      "name": "libultra_d.a(destroythread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "288",
@@ -24263,7 +24273,7 @@
       ],
       "functions": [
         {
-          "name": "osStopThread",
+          "name": "osDestroyThread",
           "size": "288",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24280,7 +24290,7 @@
       }
     },
     {
-      "name": "ultralib/io/si",
+      "name": "libultra_d.a(si.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -24321,7 +24331,7 @@
       }
     },
     {
-      "name": "ultralib/os/setcompare",
+      "name": "libultra_d.a(setcompare.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -24362,7 +24372,7 @@
       }
     },
     {
-      "name": "ultralib/os/resetglobalintmask",
+      "name": "libultra_d.a(resetglobalintmask.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -24403,7 +24413,7 @@
       }
     },
     {
-      "name": "ultralib/io/epirawwrite",
+      "name": "libultra_d.a(epirawwrite.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -24444,7 +24454,7 @@
       }
     },
     {
-      "name": "ultralib/io/epirawread",
+      "name": "libultra_d.a(epirawread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -24492,7 +24502,7 @@
       }
     },
     {
-      "name": "ultralib/os/setglobalintmask",
+      "name": "libultra_d.a(setglobalintmask.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -24533,7 +24543,7 @@
       }
     },
     {
-      "name": "ultralib/os/yieldthread",
+      "name": "libultra_d.a(yieldthread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -24574,7 +24584,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmoncmds",
+      "name": "libultra_d.a(rmoncmds.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -24605,7 +24615,7 @@
       ],
       "functions": [
         {
-          "name": "$_static_symbol_800B5840_build/src/ultralib/rmon/rmoncmds.c.o_.text",
+          "name": "$_static_symbol_800B5840_build/lib/libultra_d.a(rmoncmds.o)_.text",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24630,7 +24640,7 @@
       }
     },
     {
-      "name": "ultralib/io/sprawwrite",
+      "name": "libultra_d.a(sprawwrite.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -24678,7 +24688,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmonregs",
+      "name": "libultra_d.a(rmonregs.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "3312",
@@ -24716,7 +24726,7 @@
       ],
       "functions": [
         {
-          "name": "$_static_symbol_800B5990_build/src/ultralib/rmon/rmonregs.c.o_.text",
+          "name": "$_static_symbol_800B5990_build/lib/libultra_d.a(rmonregs.o)_.text",
           "size": "648",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24805,7 +24815,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmontask",
+      "name": "libultra_d.a(rmontask.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2928",
@@ -24909,7 +24919,7 @@
       }
     },
     {
-      "name": "ultralib/os/getactivequeue",
+      "name": "libultra_d.a(getactivequeue.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -24950,7 +24960,7 @@
       }
     },
     {
-      "name": "ultralib/audio/seq",
+      "name": "libultra_d.a(seq.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2624",
@@ -25062,7 +25072,7 @@
       }
     },
     {
-      "name": "ultralib/audio/synsetpriority",
+      "name": "libultra_d.a(synsetpriority.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -25103,7 +25113,7 @@
       }
     },
     {
-      "name": "ultralib/audio/copy",
+      "name": "libultra_d.a(copy.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -25144,7 +25154,7 @@
       }
     },
     {
-      "name": "ultralib/audio/filter",
+      "name": "libultra_d.a(filter.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -25185,7 +25195,7 @@
       }
     },
     {
-      "name": "ultralib/audio/reverb",
+      "name": "libultra_d.a(reverb.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "4752",
@@ -25296,7 +25306,7 @@
       }
     },
     {
-      "name": "libc/xlitob",
+      "name": "libultra_d.a(xlitob.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "816",
@@ -25344,7 +25354,7 @@
       }
     },
     {
-      "name": "libc/xldtob",
+      "name": "libultra_d.a(xldtob.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "3792",
@@ -25392,7 +25402,7 @@
       }
     },
     {
-      "name": "ultralib/log/log",
+      "name": "libultra_d.a(log.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1216",
@@ -25471,7 +25481,7 @@
       }
     },
     {
-      "name": "ultralib/os/getcause",
+      "name": "libultra_d.a(getcause.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -25512,7 +25522,7 @@
       }
     },
     {
-      "name": "ultralib/rmon/rmonrcp",
+      "name": "libultra_d.a(rmonrcp.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -25577,7 +25587,7 @@
       }
     },
     {
-      "name": "ultralib/os/destroythread",
+      "name": "libultra_d.a(stopthread.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -25601,7 +25611,7 @@
       ],
       "functions": [
         {
-          "name": "osDestroyThread",
+          "name": "osStopThread",
           "size": "224",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -25618,7 +25628,7 @@
       }
     },
     {
-      "name": "libc/ldiv",
+      "name": "libultra_d.a(ldiv.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "496",
@@ -26031,7 +26041,7 @@
       }
     },
     {
-      "name": "ultralib/io/vitbl",
+      "name": "libultra_d.a(vitbl.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -26057,7 +26067,7 @@
       }
     },
     {
-      "name": "ultralib/vimodes/vimodentsclan1",
+      "name": "libultra_d.a(vimodentsclan1.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -26083,7 +26093,7 @@
       }
     },
     {
-      "name": "ultralib/vimodes/vimodepallan1",
+      "name": "libultra_d.a(vimodepallan1.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -26109,7 +26119,7 @@
       }
     },
     {
-      "name": "ultralib/vimodes/vimodempallan1",
+      "name": "libultra_d.a(vimodempallan1.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -26135,7 +26145,7 @@
       }
     },
     {
-      "name": "ultralib/gu/libm_vals",
+      "name": "libultra_d.a(libm_vals.o)",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -26145,7 +26155,7 @@
       },
       "sections": [
         {
-          "name": ".rdata",
+          "name": ".rodata",
           "size": "16",
           "metadata": {
             "virtual_address": "2148460960"
@@ -51024,15 +51034,15 @@
       "name": "Main segment",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "772208",
-        "matched_code": "772208",
+        "total_code": "772304",
+        "matched_code": "772304",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2159,
-        "matched_functions": 2159,
+        "total_functions": 2152,
+        "matched_functions": 2152,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
-        "total_units": 242
+        "total_units": 244
       }
     },
     {
