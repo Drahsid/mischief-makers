@@ -472,7 +472,7 @@ void Sound_Update(void) {
     gAudioTask->t.type = M_AUDTASK;
     gAudioTask->t.flags = 0;
     gAudioTask->t.ucode_boot = (u64*)rspbootTextStart;
-    gAudioTask->t.ucode_boot_size = (s32)gspFast3DTextStart - (s32)rspbootTextStart;
+    gAudioTask->t.ucode_boot_size = (u32)rspbootTextEnd - (u32)rspbootTextStart;
     gAudioTask->t.ucode = (u64*)aspMainTextStart;
     gAudioTask->t.ucode_data = (u64*)aspMainDataStart;
     gAudioTask->t.ucode_size = 0x1000;

@@ -9,7 +9,7 @@
     "matched_functions": 4700,
     "matched_functions_percent": 100.0,
     "complete_data_percent": 100.0,
-    "total_units": 356
+    "total_units": 354
   },
   "units": [
     {
@@ -25738,6 +25738,13 @@
           "metadata": {
             "virtual_address": "2148248240"
           }
+        },
+        {
+          "name": ".data",
+          "size": "2048",
+          "metadata": {
+            "virtual_address": "2148461072"
+          }
         }
       ],
       "functions": [
@@ -25778,6 +25785,13 @@
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148253360"
+          }
+        },
+        {
+          "name": ".data",
+          "size": "704",
+          "metadata": {
+            "virtual_address": "2148463120"
           }
         }
       ],
@@ -26159,58 +26173,6 @@
           "size": "16",
           "metadata": {
             "virtual_address": "2148460960"
-          }
-        }
-      ],
-      "metadata": {
-        "module_name": ".main",
-        "module_id": 2,
-        "progress_categories": [
-          "segment_main"
-        ]
-      }
-    },
-    {
-      "name": "rsp/gspFast3DData",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".data",
-          "size": "2048",
-          "metadata": {
-            "virtual_address": "2148461072"
-          }
-        }
-      ],
-      "metadata": {
-        "module_name": ".main",
-        "module_id": 2,
-        "progress_categories": [
-          "segment_main"
-        ]
-      }
-    },
-    {
-      "name": "rsp/aspMainData",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".data",
-          "size": "704",
-          "metadata": {
-            "virtual_address": "2148463120"
           }
         }
       ],
@@ -51042,7 +51004,7 @@
         "matched_functions": 2152,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
-        "total_units": 244
+        "total_units": 242
       }
     },
     {

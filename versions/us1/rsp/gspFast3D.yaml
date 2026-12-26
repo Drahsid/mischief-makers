@@ -1,0 +1,80 @@
+sha1: 811709c6473f74cbf283aa61f056e1de3046ec73
+options:
+  basename: gspFast3D
+  base_path: ../../..
+  target_path: baserom.us1.z64
+  platform: n64
+
+  asm_path: src/rsp
+  ld_script_path: build/rsp/gspFast3D.ld
+  auto_link_sections: []
+  subalign: 8
+
+  add_set_gp_64: False
+  generate_asm_macros_files: False
+  generated_s_preamble: '.include "rsp.inc"'
+  asm_nonmatching_label_macro: ""
+  create_undefined_funcs_auto: False
+  create_undefined_syms_auto: False
+  symbol_name_format: $VRAM_$ROM
+
+segments:
+  - name: text
+    type: code
+    start: 0x0BB6B0
+    vram: 0x04001080
+    align: 8
+    exclusive_ram_id: rsp
+    prioritized_segments: [ovl1]
+    subsegments:
+      - [0x0BB6B0, rsp, gspFast3D]
+
+  - name: ovl1
+    type: code
+    start: 0x0BC608
+    vram: 0x04001000
+    align: 8
+    exclusive_ram_id: rsp
+    subsegments:
+      - [0x0BC608, rsp, gspFast3D_ovl1]
+
+  - name: ovl2
+    type: code
+    start: 0x0BC690
+    vram: 0x04001768
+    align: 8
+    exclusive_ram_id: rsp
+    prioritized_segments: [text, ovl1]
+    subsegments:
+      - [0x0BC690, rsp, gspFast3D_ovl2]
+
+  - name: ovl3
+    type: code
+    start: 0x0BC8B0
+    vram: 0x04001768
+    align: 8
+    exclusive_ram_id: rsp
+    prioritized_segments: [text]
+    subsegments:
+      - [0x0BC8B0, rsp, gspFast3D_ovl3]
+
+  - name: ovl4
+    type: code
+    start: 0x0BCA48
+    vram: 0x04001768
+    align: 8
+    exclusive_ram_id: rsp
+    prioritized_segments: [text]
+    subsegments:
+      - [0x0BCA48, rsp, gspFast3D_ovl4]
+
+  - [0x0BCAB0]
+
+  - name: data
+    type: code
+    start: 0x0EF610
+    vram: 0x04000000
+    pair_segment: text
+    subsegments:
+      - [0x0EF610, .data, gspFast3D]
+  - [0x0EFE10]

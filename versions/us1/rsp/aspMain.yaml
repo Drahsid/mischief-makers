@@ -1,0 +1,36 @@
+sha1: 811709c6473f74cbf283aa61f056e1de3046ec73
+options:
+  basename: aspMain
+  base_path: ../../..
+  target_path: baserom.us1.z64
+  platform: n64
+
+  asm_path: src/rsp
+  ld_script_path: build/rsp/aspMain.ld
+  auto_link_sections: []
+
+  add_set_gp_64: False
+  generate_asm_macros_files: False
+  generated_s_preamble: '.include "rsp.inc"'
+  asm_nonmatching_label_macro: ""
+  create_undefined_funcs_auto: False
+  create_undefined_syms_auto: False
+  symbol_name_format: $VRAM_$ROM
+
+segments:
+  - name: text
+    type: code
+    start: 0x0BCAB0
+    vram: 0x04001080
+    subsegments:
+      - [0x0BCAB0, rsp, aspMain]
+  - [0x0BD8D0]
+
+  - name: data
+    type: code
+    start: 0x0EFE10
+    vram: 0x04000000
+    pair_segment: text
+    subsegments:
+      - [0x0EFE10, .data, aspMain]
+  - [0x0F00D0]

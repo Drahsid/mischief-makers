@@ -13,6 +13,7 @@ options:
   src_path: ../../src
   asset_path: ../../assets
   build_path: ../../build
+  o_path: ../..
   lib_path: ../../build/lib
   create_asm_dependencies: True
   disassemble_all: True
@@ -41,9 +42,8 @@ options:
 
   symbol_addrs_path:
     - symbol_addrs_rsp.txt
-  reloc_addrs_path:
-    - reloc_addrs.txt
 
+  create_undefined_funcs_auto: False
   create_undefined_syms_auto: False
 
   # string_encoding: ASCII
@@ -294,9 +294,9 @@ segments:
       - [0x0BB260, lib, libultra_d, rmonrcp]
       - [0x0BB310, lib, libultra_d, stopthread]
       - [0x0BB3F0, lib, libultra_d, ldiv]
-      - [0x0BB5E0, textbin, rsp/rspboot]
-      - [0x0BB6B0, textbin, rsp/gspFast3D]
-      - [0x0BCAB0, textbin, rsp/aspMain]
+      - [0x0BB5E0, o, rsp/rspboot]
+      - [0x0BB6B0, o, rsp/gspFast3D]
+      - [0x0BCAB0, o, rsp/aspMain]
       # data
       - [0x0BD8D0, .data, cosine_table]
       - [0x0BE8D0, .data, cosine_table_unused]
@@ -446,8 +446,8 @@ segments:
       - [0x0EF550, lib, libultra_d, reverb, .rodata]
       - [0x0EF5A0, lib, libultra_d, libm_vals, .rodata]
       - [0x0EF5B0, lib, libultra_d, xldtob, .rodata]
-      - { start: 0xEF610, type: databin, name: rsp/gspFast3DData, linker_section_order: .rodata }
-      - { start: 0xEFE10, type: databin, name: rsp/aspMainData, linker_section_order: .rodata }
+      - { start: 0xEF610, type: o, name: rsp/gspFast3D, section: .data, linker_section_order: .rodata }
+      - { start: 0xEFE10, type: o, name: rsp/aspMain, section: .data, linker_section_order: .rodata }
       # bss
       - { name: game_globals, type: .bss, vram: 0x800EF4D0 } # bss start
       - { name: stacks, type: .bss, vram: 0x80122670 }

@@ -1,0 +1,27 @@
+sha1: 811709c6473f74cbf283aa61f056e1de3046ec73
+options:
+  basename: rspboot
+  base_path: ../../..
+  target_path: baserom.us1.z64
+  platform: n64
+
+  asm_path: src/rsp
+  ld_script_path: build/rsp/rspboot.ld
+  auto_link_sections: []
+
+  add_set_gp_64: False
+  generate_asm_macros_files: False
+  generated_s_preamble: '.include "rsp.inc"'
+  asm_nonmatching_label_macro: ""
+  create_undefined_funcs_auto: False
+  create_undefined_syms_auto: False
+  symbol_name_format: $VRAM_$ROM
+
+segments:
+  - name: text
+    type: code
+    start: 0x0BB5E0
+    vram: 0x04001000
+    subsegments:
+      - [0x0BB5E0, rsp, rspboot]
+  - [0x0BB6B0]

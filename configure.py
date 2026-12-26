@@ -14,7 +14,8 @@ import requests
 import splat.scripts.split as split
 from splat.segtypes.common.codesubsegment import CommonSegCodeSubsegment
 from splat.segtypes.linker_entry import LinkerEntry
-from splat.util import options as splat_options
+from splat.segtypes.n64.rsp import N64SegRsp
+from splat.util import options as splat_options, symbols
 from tools import trouble_asset_tool
 
 ROOT = Path(__file__).parent.relative_to(os.getcwd())
@@ -74,6 +75,7 @@ def asmtu_should_emit_sibling(parent, sibling):
 
 
 CommonSegCodeSubsegment.split_as_asmtu_file = split_as_asmtu_file_with_dot_siblings
+N64SegRsp.split_as_asm_file = split_as_asmtu_file_with_dot_siblings
 
 def preferred_tool(programs: List[str]) -> str:
     """determine which if any executable is available in PATH"""
@@ -100,6 +102,7 @@ COMMON_INCLUDES = "-I include -I src -I ultralib/include -I ultralib/include/PR 
 CROSS_AS = preferred_tool(["mips-linux-gnu-as", "mips64-linux-gnu-as", "mips64-elf-as"])
 CROSS = CROSS_AS.removesuffix("as")
 CROSS_LD = f"{CROSS}ld"
+CROSS_ELFEDIT = f"{CROSS}elfedit"
 CROSS_OBJCOPY = f"{CROSS}objcopy"
 CPP = preferred_tool([f"{CROSS}cpp", "clang", "cpp"])
 CPP_FLAGS = "-E -P -x c" if CPP == "clang" else "-P"
@@ -109,6 +112,9 @@ MIPS_FLAGS = "-mips1 -32"
 
 IDO_VER = "5.3"
 IDO_CC = TOOLS_DIR / f"ido{IDO_VER}" / "cc"
+
+EXE_SUFFIX = ".exe" if sys.platform == "win32" else ""
+RSP_AS_PATH = TOOLS_DIR / "rsp-binutils" / f"rsp-as{EXE_SUFFIX}"
 
 O32_TOOL = ROOT / "ultralib/tools/set_o32abi_bit.py"
 ASM_PROCESSOR_PRELUDE = "include/asm_processor_prelude.inc"
@@ -175,48 +181,44 @@ def fullclean(verbose: bool = False):
     clean(verbose)
     remove_assets(preserve_generated=False, verbose=verbose)
 
-def obtain_ido_recomp(version: str):
-    download_dir = TOOLS_DIR / f"ido{version}"
 
-    if download_dir.exists():
-        print(
-            f"IDO {version} already exists at {download_dir}, removing and re-downloading"
-        )
-        shutil.rmtree(download_dir)
+def download_tool(url: str, path: Path):
+    print(f"Downloading {url}")
+    response = requests.get(url, timeout=120)
+    response.raise_for_status()
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(response.content)
 
-    IDO_RECOMP_VERSION = "v1.2"
 
-    host_arch = ""
-    if sys.platform == "darwin":
-        ido_os = "macos"
-    elif sys.platform == "linux":
-        ido_os = "linux"
-        if platform.machine() == "aarch64":
-            host_arch = "-arm"
-    elif sys.platform == "win32":
-        ido_os = "windows"
-    else:
-        print(f"Unsupported platform {sys.platform}")
-        sys.exit(1)
-
-    ido_tar_name = f"ido-{version}-recomp-{ido_os}{host_arch}.tar.gz"
+def obtain_ido_recomp(version: str, ido_os: str):
+    IDO_RECOMP_VERSION = "v1.5"
+    ido_tar_name = f"ido-{version}-recomp-{ido_os}.tar.gz"
     url = f"https://github.com/decompals/ido-static-recomp/releases/download/{IDO_RECOMP_VERSION}/{ido_tar_name}"
     target_path = TOOLS_DIR / ido_tar_name
+    download_tool(url, target_path)
 
-    print(f"Downloading IDO {version}: {url}")
-    response = requests.get(url)
-    if response.status_code != requests.codes.OK:
-        print(f"Failed to download IDO tarball from {url}")
-        sys.exit(1)
-    with open(target_path, "wb") as f:
-        f.write(response.content)
+    download_dir = TOOLS_DIR / f"ido{version}"
+    if download_dir.exists():
+        shutil.rmtree(download_dir)
 
     shutil.unpack_archive(target_path, download_dir)
     os.remove(target_path)
 
 
 def setup():
-    obtain_ido_recomp(IDO_VER)
+    system = {"darwin": "macos", "linux": "linux", "win32": "windows"}.get(sys.platform)
+    machine = platform.machine().lower()
+    arch = {"amd64": "x86_64", "aarch64": "arm64"}.get(machine, machine)
+    if not system or arch not in ("x86_64", "arm64"):
+        sys.exit(f"Unsupported platform {sys.platform} {machine}")
+
+    ido_os = "linux-arm" if system == "linux" and arch == "arm64" else system
+    rsp_arch = "x86_64" if system == "windows" else arch
+    obtain_ido_recomp(IDO_VER, ido_os)
+
+    name = f"rsp-as-{system}-{rsp_arch}{EXE_SUFFIX}"
+    download_tool(f"https://github.com/Drahsid/binutils-rsp/releases/download/v1.0-2.42.50.20240704/{name}", RSP_AS_PATH)
+    RSP_AS_PATH.chmod(0o755)
     print("Setup complete!")
 
 
@@ -319,6 +321,23 @@ def generate_trouble_asset_headers():
     )
 
 
+def build_rsp(ninja: ninja_syntax.Writer, obj: Path):
+    config = Path(YAML_FILE).parent / "rsp" / f"{obj.stem}.yaml"
+    symbols.reset_symbols()
+    split.main([config], modes=["all"], verbose=False, use_cache=False)
+
+    objects = []
+    for entry in split.linker_writer.entries:
+        if isinstance(entry.segment, N64SegRsp):
+            output = str(entry.object_path)
+            ninja.build(output, "rsp", str(entry.src_paths[0]), implicit=str(RSP_AS_PATH))
+            objects.append(output)
+
+    elf = str(obj.with_suffix(".elf"))
+    ninja.build(elf, "rsp_ld", str(splat_options.opts.ld_script_path), implicit=objects)
+    ninja.build(str(obj), "rsp_obj", ["tools/rsp.ld", elf], variables={"name": obj.stem})
+
+
 def create_build_script(linker_entries: List[LinkerEntry], ninja: ninja_syntax.Writer):
     built_objects: Set[Path] = set()
     archives: Set[Path] = set()
@@ -343,6 +362,25 @@ def create_build_script(linker_entries: List[LinkerEntry], ninja: ninja_syntax.W
         "as",
         description="as $in",
         command=f"{CPP} {CPP_FLAGS} {COMMON_INCLUDES} -D_LANGUAGE_ASSEMBLY {GAME_VERSION_DEFINE} $in -o - | iconv -t EUC-JP | {CROSS_AS} -G0 {COMMON_INCLUDES} -EB -mtune=vr4300 -march=vr4300 -o $out && {O32_TOOL} $out",
+    )
+
+    ninja.rule(
+        "rsp",
+        description="rsp $in",
+        command=f"{RSP_AS_PATH.as_posix()} -march=rsp -EB -G0 -I include --no-pad-sections --MD $out.d -o $out $in",
+        depfile="$out.d",
+    )
+
+    ninja.rule(
+        "rsp_ld",
+        description="link $out",
+        command=f"{CROSS_LD} -n -s -T $in -o $out && {CROSS_ELFEDIT} --output-type rel $out",
+    )
+
+    ninja.rule(
+        "rsp_obj",
+        description="link $out",
+        command=f"{CROSS_LD} -r -T $in -o $out && {CROSS_OBJCOPY} --prefix-symbols=$name $out",
     )
 
     ninja.rule(
@@ -397,6 +435,8 @@ def create_build_script(linker_entries: List[LinkerEntry], ninja: ninja_syntax.W
             ninja.build(obj, "as", str(source), implicit=str(O32_TOOL))
         elif source.suffix == ".bin":
             ninja.build(obj, "bin", str(source))
+        elif entry.segment.type == "o" and source.parent == Path("rsp"):
+            build_rsp(ninja, entry.object_path)
         else:
             sys.exit(f"Unsupported source: {source}")
 

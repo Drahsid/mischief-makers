@@ -13,32 +13,11 @@ import decomp_settings
 import mapfile_parser
 
 
-MATCHED_ASM_PREFIXES = (
-    "build/asm/data/rsp/",
-)
-
 ANSI_RESET = "\033[0m"
 ANSI_BOLD_YELLOW = "\033[1;33m"
 ANSI_RED = "\033[31m"
 ANSI_MAGENTA = "\033[35m"
 ANSI_CYAN = "\033[36m"
-
-
-def markMatchedAsm(mapFile: mapfile_parser.MapFile):
-    for segment in mapFile.copySegmentList():
-        for section in segment:
-            filepath = section.filepath.as_posix()
-            if not any(filepath.startswith(prefix) for prefix in MATCHED_ASM_PREFIXES):
-                continue
-
-            if hasattr(section, "_symbols"):
-                section._symbols = [
-                    symbol for symbol in section._symbols
-                    if not symbol.name.endswith(".NON_MATCHING")
-                ]
-
-            for symbol in section:
-                symbol.nonmatchingSymExists = False
 
 
 def findCategoryWarnings(report, categories):
@@ -148,7 +127,6 @@ def doThing(
     )
 
     mapFile = mapfile_parser.MapFile.newFromMapFile(mapPath)
-    markMatchedAsm(mapFile)
 
     mapFile.writeObjdiffReportToFile(
         outputPath,
